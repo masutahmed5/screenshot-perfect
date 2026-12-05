@@ -1,5 +1,11 @@
 # Tasks
 
+## Requested home-page adjustments
+- [x] Check conditional Organization/WebSite JSON-LD; skip because no logo image URL exists in the project.
+- [x] Move the home-page spreadsheet slightly right and keep “interactive exercises” together on wider screens.
+- [x] Apply the Browse all Excel lessons button's existing hover colors at rest.
+- [x] Verify desktop/mobile layout, spreadsheet interaction, and unchanged button destination — four viewport sizes checked; SUM returns 347; Browse opens /learn; seven spreadsheet tests pass.
+
 ## Practice appearance update
 - [x] Use pure-white light-mode practice surfaces and neutral spreadsheet headers, replacing blue practice accents with green without changing landing styles.
 - [x] Add direct landing-page access and narrow the default Learn pane to 28%, retaining resizing and mobile views.
