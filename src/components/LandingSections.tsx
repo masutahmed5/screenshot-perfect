@@ -129,7 +129,7 @@ export function ClosingSection() {
             <Link to="/try-lessons">Try the first lesson <ArrowRight aria-hidden className="transition-transform group-hover:translate-x-1" /></Link>
           </Button>
         </div>
-        <p className="mt-6 text-sm font-semibold text-primary">No sign-up needed to start. Practice in your browser.</p>
+        <p className="mt-6 text-sm font-semibold text-primary">No sign-up needed to start. Practice Excel online in your browser.</p>
       </div>
     </section>
   );
