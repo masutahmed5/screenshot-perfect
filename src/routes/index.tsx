@@ -6,6 +6,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Logo } from "@/components/Logo";
 import { Sheet } from "@/components/Sheet";
 import { LandingStory } from "@/components/LandingStory";
+import { HowItWorksSection } from "@/components/HowItWorksSection";
 import { Workbook } from "@/lib/formula";
 import { JSON_TRACK_LESSONS } from "@/lib/jsonLessons";
 import { SKILL_TRACKS } from "@/lib/skill-tracks";
@@ -125,6 +126,8 @@ function Landing() {
           ))}
         </div>
       </section>
+
+      <HowItWorksSection />
 
       <LandingStory />
 
