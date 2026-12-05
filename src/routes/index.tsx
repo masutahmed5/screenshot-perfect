@@ -88,11 +88,11 @@ function Landing() {
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 pb-24 pt-16 lg:grid-cols-[0.95fr_1.15fr]">
           <div className="animate-rise">
             <span className="inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1 text-xs text-muted-foreground"><span className="size-1.5 rounded-full bg-primary" />No sign-up needed</span>
-            <h1 className="mt-6 font-serif text-6xl leading-[1.02] tracking-tight md:text-7xl">Become confident in Excel <em className="text-primary">in days.</em></h1>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">Practice Excel online with interactive exercises in a real spreadsheet, not through boring videos. Learn Excel formulas, functions, and keyboard shortcuts as you work through practical challenges. Every formula is checked instantly, with helpful feedback that shows you exactly what went wrong.</p>
+            <h1 className="mt-6 font-serif text-6xl leading-[1.02] tracking-tight md:text-7xl">Practice Excel online with <em className="text-primary">interactive exercises</em></h1>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">Learn Excel by doing, not just watching. Practice Excel formulas, functions and keyboard shortcuts in a real spreadsheet, get instant checking, and use up to three hints when you&apos;re stuck. Any correct formula is accepted. No sign-up needed to start.</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button asChild size="lg"><Link to="/try-lessons">Try the first lesson <ArrowRight /></Link></Button>
-              <Button asChild size="lg" variant="ghost"><Link to="/learn">See all skills</Link></Button>
+              <Button asChild size="lg" variant="ghost"><Link to="/learn">Browse all Excel lessons</Link></Button>
             </div>
             <p className="mt-8 text-sm text-muted-foreground">{JSON_TRACK_LESSONS.length} lessons · {SKILL_TRACKS.length} {SKILL_TRACKS.length === 1 ? "track" : "tracks"} · 3–7 minute sessions</p>
           </div>
