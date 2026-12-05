@@ -13,13 +13,17 @@ import { SKILL_TRACKS } from "@/lib/skill-tracks";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Gridwise · Learn Excel by doing, in a real spreadsheet" },
-      { name: "description", content: "Become confident in Excel in days. Practice formulas, lookups and data cleaning in a real spreadsheet with instant feedback." },
-      { property: "og:title", content: "Gridwise · Learn Excel by doing" },
-      { property: "og:description", content: "Practice in a real spreadsheet, not through videos. Instant, specific feedback on every formula." },
+      { title: "Excel Practice Online: Formula Exercises | Gridwise" },
+      { name: "description", content: "Practice Excel online in a real spreadsheet. Type formulas, get instant checking and step-by-step hints. 86 lessons. No sign-up needed to start." },
+      { property: "og:title", content: "Excel Practice Online: Formula Exercises | Gridwise" },
+      { property: "og:description", content: "Practice Excel online in a real spreadsheet. Type formulas, get instant checking and step-by-step hints. 86 lessons. No sign-up needed to start." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://gridwise-formula-playground.lovable.app/" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Excel Practice Online: Formula Exercises | Gridwise" },
+      { name: "twitter:description", content: "Practice Excel online in a real spreadsheet. Type formulas, get instant checking and step-by-step hints. 86 lessons. No sign-up needed to start." },
     ],
+    links: [{ rel: "canonical", href: "https://gridwise-formula-playground.lovable.app/" }],
   }),
   component: Landing,
 });
