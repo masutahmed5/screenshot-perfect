@@ -27,9 +27,9 @@ function useSectionReveal() {
 const tracks = SKILL_TRACKS;
 
 const principles = [
-  ["Learn by doing", "Every concept is a short exercise in a real spreadsheet."],
-  ["Instant, specific feedback", "Know exactly what went wrong, not just that it did."],
-  ["3-7 minute sessions", "Small enough to fit a coffee break. Consistent enough to stick."],
+  ["Learn by doing", "Every concept is a short exercise in a real spreadsheet, not a video to watch."],
+  ["Specific feedback and hints", "Know exactly what went wrong, with three levels of hints, the last one revealing the solution."],
+  ["3–7 minute sessions", "Small enough for a coffee break, consistent enough to stick."],
 ];
 
 export function LearningPathSection() {
@@ -88,7 +88,7 @@ export function WhyGridwiseSection({ founderNote }: { founderNote: string }) {
         <div className="mx-auto max-w-2xl text-center">
           <p className="gw-premium-eyebrow">Why Gridwise</p>
           <h2 id="gw-why-heading" className="gw-premium-heading mt-4">We built the practice <em className="text-primary">we wished existed.</em></h2>
-          <p className="mt-6 leading-relaxed text-muted-foreground">Gridwise started with one simple belief: you don't learn Excel by watching someone else use it — you learn by doing it yourself. That's why we created a practical way to learn Excel online through short, interactive Excel exercises in a real spreadsheet. Practice formulas, explore useful functions, and solve spreadsheet challenges with instant feedback on every answer. No long videos, no endless tutorials, just hands-on Excel practice that helps you build skills through experience.</p>
+          <p className="mt-6 leading-relaxed text-muted-foreground">Gridwise started with one simple belief: you don&apos;t learn Excel by watching someone else use it — you learn by doing it yourself. That&apos;s why we created a practical way to learn Excel online through short, interactive Excel exercises in a real spreadsheet, where you type the formula, get checked instantly, and fix mistakes on the spot. Any correct formula is accepted, so you can solve each problem your own way. No downloads, no setup, and no sign-up needed to start.</p>
           <FormulaProof />
           {founderNote && <blockquote className="mt-8 font-serif text-xl italic">{founderNote}</blockquote>}
         </div>
