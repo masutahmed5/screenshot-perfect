@@ -46,8 +46,8 @@ export function LandingStory() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 lg:grid-cols-2">
           <div data-gw-reveal>
             <p className={eyebrow}>Hands-on practice</p>
-            <h2 className={`${h2} mt-4`}>Learn Excel with <em className="text-primary">your own hands.</em></h2>
-            <p className="mt-6 max-w-md leading-relaxed text-muted-foreground">Every lesson puts you in a real spreadsheet. You type the actual formula, see the result instantly, and learn what went wrong the moment it does. One skill at a time, repeated just enough that it sticks.</p>
+            <h2 className={`${h2} mt-4`}>Practice Excel formulas with <em className="text-primary">instant, specific feedback.</em></h2>
+            <p className="mt-6 max-w-md leading-relaxed text-muted-foreground">Every lesson puts you in a real spreadsheet. You type the actual formula, see the result instantly, and learn what went wrong the moment it does. Any correct formula is accepted, so you can solve each problem your own way.</p>
             <ul className="mt-8 space-y-3 text-sm">
               {["Type real formulas", "Instant feedback on every answer", "One skill at a time"].map((x) => (
                 <li key={x} className="flex items-center gap-2"><Check className="size-4 text-primary" />{x}</li>
