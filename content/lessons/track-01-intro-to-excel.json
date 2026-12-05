@@ -7595,7 +7595,7 @@
       "A new sheet is added next to the sheet you are on, so check which tab is open first.",
       "Sheet names cannot be empty and cannot contain : \\ / ? * [ ]."
     ],
-    "recap": "You can now manage the sheets in a workbook. Next, Track 02 starts with formulas, where every calculation begins with an equals sign.",
+    "recap": "You can now manage the sheets in a workbook. Next, Module 02 starts with formulas, where every calculation begins with an equals sign.",
     "steps": [
       {
         "id": "L013-S1",
@@ -8041,7 +8041,7 @@
     "number": null,
     "track": "01-intro-to-excel",
     "level": "beginner",
-    "title": "Track 01 Checkpoint: Intro to Excel",
+    "title": "Module 01 Checkpoint: Intro to Excel",
     "about": "Three problems, one per level. Passing a level unlocks the next. Easy has hints on, Medium offers a hint only after a wrong attempt, and Hard has no hints.",
     "steps": [
       {

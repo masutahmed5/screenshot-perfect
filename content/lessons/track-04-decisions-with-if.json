@@ -3250,7 +3250,7 @@
       "Count your brackets. Each IF needs its own closing bracket, and nested IFs close at the end.",
       "For more than three outcomes, IFS is easier to read than a long nest of IF."
     ],
-    "recap": "You can now build real decision formulas. Next, Track 05 turns to lookups: finding values in tables with VLOOKUP, XLOOKUP and INDEX/MATCH.",
+    "recap": "You can now build real decision formulas. Next, Module 05 turns to lookups: finding values in tables with VLOOKUP, XLOOKUP and INDEX/MATCH.",
     "steps": [
       {
         "id": "L042-S1",
@@ -3744,7 +3744,7 @@
     "number": null,
     "track": "04-decisions-with-if",
     "level": "intermediate",
-    "title": "Track 04 Checkpoint: Decisions with IF",
+    "title": "Module 04 Checkpoint: Decisions with IF",
     "about": "Three problems, one per level. Passing a level unlocks the next. Easy has hints on, Medium offers a hint only after a wrong attempt, and Hard has no hints.",
     "steps": [
       {

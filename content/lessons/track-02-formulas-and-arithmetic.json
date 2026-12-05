@@ -5100,7 +5100,7 @@
       "ODD(0) is 1, because zero is even and ODD must return an odd number.",
       "ISEVEN and ISODD ignore decimals, so ISEVEN(2.9) is TRUE."
     ],
-    "recap": "You can now round to odd and even numbers and test for them. Next, Track 03 turns to summary functions such as SUM, COUNT and AVERAGE.",
+    "recap": "You can now round to odd and even numbers and test for them. Next, Module 03 turns to summary functions such as SUM, COUNT and AVERAGE.",
     "steps": [
       {
         "id": "L023-S1",
@@ -5488,7 +5488,7 @@
     "number": null,
     "track": "02-formulas-and-arithmetic",
     "level": "beginner",
-    "title": "Track 02 Checkpoint: Formulas & arithmetic",
+    "title": "Module 02 Checkpoint: Formulas & arithmetic",
     "about": "Three problems, one per level. Passing a level unlocks the next. Easy has hints on, Medium offers a hint only after a wrong attempt, and Hard has no hints.",
     "steps": [
       {

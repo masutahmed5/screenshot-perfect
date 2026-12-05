@@ -8481,7 +8481,7 @@
   "objectives": [
    "By the end you can choose between DATE, DATEDIF, DAYS and date arithmetic and combine them in one formula."
   ],
-  "about": "This lesson brings together the date skills from the track, with no new material. You will build a date, count whole years, count days, and use a fixed today date in a decision. In the last step you will combine DATE, DAYS and IF in one formula. Choose the tool for the question. Use DATE to build or move a date, DATEDIF for whole years and months, and DAYS or subtraction for plain day counts. In these exercises today's date sits in H1. Check one answer by counting on a calendar.",
+  "about": "This lesson brings together the date skills from the module, with no new material. You will build a date, count whole years, count days, and use a fixed today date in a decision. In the last step you will combine DATE, DAYS and IF in one formula. Choose the tool for the question. Use DATE to build or move a date, DATEDIF for whole years and months, and DAYS or subtraction for plain day counts. In these exercises today's date sits in H1. Check one answer by counting on a calendar.",
   "syntax": "DATE(y, m, d) · DATEDIF(start, end, \"Y\") · DAYS(end, start) · date - date",
   "examples": [
    {
@@ -9051,7 +9051,7 @@
    "Both functions skip only Saturday and Sunday unless you give a holiday list. Holidays must be real dates, not text.",
    "In EOMONTH, 0 is this month, 1 is next month and -1 is last month. The result is a number, so format it as a date."
   ],
-  "recap": "You can now work with working days and month ends. Next comes the Track 06 checkpoint.",
+  "recap": "You can now work with working days and month ends. Next comes the Module 06 checkpoint.",
   "steps": [
    {
     "id": "L077-S1",
@@ -9519,7 +9519,7 @@
   "number": null,
   "track": "06-clean-reshape",
   "level": "intermediate",
-  "title": "Track 06 Checkpoint: Clean & reshape text",
+  "title": "Module 06 Checkpoint: Clean & reshape text",
   "about": "Three problems, one per level. Passing a level unlocks the next. Easy has hints on, Medium offers a hint only after a wrong attempt, and Hard has no hints.",
   "steps": [
    {

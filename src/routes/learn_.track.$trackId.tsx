@@ -14,9 +14,9 @@ export const Route = createFileRoute("/learn_/track/$trackId")({
     return { id: track.id, title: track.title, summary: track.summary };
   },
   head: ({ loaderData }) => ({ meta: [
-    { title: `${loaderData?.title ?? "Unavailable track"} · Gridwise` },
+    { title: `${loaderData?.title ?? "Unavailable module"} · Gridwise` },
     { name: "description", content: loaderData?.summary ?? "Explore Excel skill tracks on Gridwise." },
-    { property: "og:title", content: `${loaderData?.title ?? "Unavailable track"} · Gridwise` },
+    { property: "og:title", content: `${loaderData?.title ?? "Unavailable module"} · Gridwise` },
     { property: "og:description", content: loaderData?.summary ?? "Explore Excel skill tracks on Gridwise." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -30,12 +30,12 @@ function TrackLessons() {
   const lessons = useMemo(() => track?.lessons.filter((lesson) => `${lesson.id} ${lesson.title}`.toLowerCase().includes(query.trim().toLowerCase())) ?? [], [track, query]);
   if (!track) return null;
   return <AppShell><div className="mx-auto max-w-5xl px-6 py-10">
-    <Button asChild variant="ghost" className="mb-6"><Link to="/learn"><ArrowLeft aria-hidden className="size-4" />All tracks</Link></Button>
-    <p className="font-mono text-xs text-primary">Track {track.id}</p>
+    <Button asChild variant="ghost" className="mb-6"><Link to="/learn"><ArrowLeft aria-hidden className="size-4" />All modules</Link></Button>
+    <p className="font-mono text-xs text-primary">Module {track.id}</p>
     <h1 className="mt-3 font-serif text-4xl">{track.title}</h1>
     <p className="mt-3 text-muted-foreground">{track.summary}</p>
     <div className="mt-7 flex flex-wrap items-center justify-between gap-4"><p className="text-sm text-muted-foreground">{track.lessons.length} {track.lessons.length === 1 ? "lesson" : "lessons"} · <span className="capitalize">{track.level}</span></p>
-      {track.lessons.length > 0 && <div className="relative w-full sm:w-64"><Search aria-hidden className="absolute left-3 top-3 size-4 text-muted-foreground" /><Input aria-label="Search track lessons" placeholder="Search lessons" value={query} onChange={(event) => setQuery(event.target.value)} className="pl-9" /></div>}
+      {track.lessons.length > 0 && <div className="relative w-full sm:w-64"><Search aria-hidden className="absolute left-3 top-3 size-4 text-muted-foreground" /><Input aria-label="Search module lessons" placeholder="Search lessons" value={query} onChange={(event) => setQuery(event.target.value)} className="pl-9" /></div>}
     </div>
     <div className="mt-4 divide-y border-y">
       {lessons.map((lesson) => <Button key={lesson.id} asChild variant="ghost" className="h-auto w-full justify-start gap-4 whitespace-normal rounded-none px-3 py-5 text-left">

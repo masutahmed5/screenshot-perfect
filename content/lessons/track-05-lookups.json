@@ -8679,7 +8679,7 @@
       "Say the plan first: where is the key, where is the answer, one-way or two-way?",
       "Build and check the MATCH first, then wrap INDEX around it."
     ],
-    "recap": "You can now solve real INDEX and MATCH problems. A summary lesson follows, and then the Track 05 checkpoint.",
+    "recap": "You can now solve real INDEX and MATCH problems. A summary lesson follows, and then the Module 05 checkpoint.",
     "steps": [
       {
         "id": "L057-S1",
@@ -9238,7 +9238,7 @@
     "objectives": [
       "By the end you can choose between VLOOKUP, XLOOKUP and INDEX with MATCH, and build each one correctly for a real task."
     ],
-    "about": "This lesson brings together every lookup skill from the track, with no new material. You will use INDEX and MATCH for a one-way lookup and a two-way table. You will use XLOOKUP when a task asks for it. You will use INDEX with MATCH when the answer sits to the left. You will guard against a missing value, and multiply a band rate by sales. Choose the tool for the layout. VLOOKUP needs the key in the first column. XLOOKUP and INDEX with MATCH can look in any direction. Check each answer against the table by eye.",
+    "about": "This lesson brings together every lookup skill from the module, with no new material. You will use INDEX and MATCH for a one-way lookup and a two-way table. You will use XLOOKUP when a task asks for it. You will use INDEX with MATCH when the answer sits to the left. You will guard against a missing value, and multiply a band rate by sales. Choose the tool for the layout. VLOOKUP needs the key in the first column. XLOOKUP and INDEX with MATCH can look in any direction. Check each answer against the table by eye.",
     "syntax": "VLOOKUP(key, table, col, FALSE) · XLOOKUP(key, lookup, return, [not_found]) · INDEX(return, MATCH(key, lookup, 0))",
     "examples": [
       {
@@ -9291,7 +9291,7 @@
       "Choose by layout and version: VLOOKUP for key-first tables, XLOOKUP in Excel 2021 or later, INDEX with MATCH everywhere.",
       "Test a missing value as well as a good one before you trust a lookup."
     ],
-    "recap": "You have now covered all the lookup functions. Next comes the Track 05 checkpoint, then Track 06 on cleaning text and dates.",
+    "recap": "You have now covered all the lookup functions. Next comes the Module 05 checkpoint, then Module 06 on cleaning text and dates.",
     "steps": [
       {
         "id": "L058-S1",
@@ -9834,7 +9834,7 @@
     "number": null,
     "track": "05-lookups",
     "level": "intermediate",
-    "title": "Track 05 Checkpoint: Lookups",
+    "title": "Module 05 Checkpoint: Lookups",
     "about": "Three problems, one per level. Passing a level unlocks the next. Easy has hints on, Medium offers a hint only after a wrong attempt, and Hard has no hints.",
     "steps": [
       {

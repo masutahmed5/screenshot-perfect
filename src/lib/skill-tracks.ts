@@ -37,7 +37,7 @@ export function buildSkillTracks(entries: LessonIndexEntry[]) {
     const lessons = entries.filter((lesson) => lesson.track === id).sort((a, b) => a.number - b.number);
     const definition = definitions.find((track) => track.id === id);
     return {
-      id, title: definition?.title ?? `Excel skills · Track ${id}`,
+      id, title: definition?.title ?? `Excel skills · Module ${id}`,
       summary: definition?.summary ?? lessons.map((lesson) => lesson.title).slice(0, 3).join(" · "),
       level: lessons[0]?.level ?? "beginner", lessons,
     };

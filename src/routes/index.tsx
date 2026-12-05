@@ -95,7 +95,7 @@ function Landing() {
               <Button asChild size="lg"><Link to="/try-lessons">Try the first lesson <ArrowRight /></Link></Button>
               <Button asChild size="lg" variant="ghost"><Link to="/learn">Browse all Excel lessons</Link></Button>
             </div>
-            <p className="mt-8 text-sm text-muted-foreground">{JSON_TRACK_LESSONS.length} lessons · {SKILL_TRACKS.length} {SKILL_TRACKS.length === 1 ? "track" : "tracks"} · 3–7 minute sessions</p>
+            <p className="mt-8 text-sm text-muted-foreground">{JSON_TRACK_LESSONS.length} lessons · {SKILL_TRACKS.length} {SKILL_TRACKS.length === 1 ? "module" : "modules"} · 3–7 minute sessions</p>
           </div>
 
           <div className="animate-rise [animation-delay:80ms] w-full">

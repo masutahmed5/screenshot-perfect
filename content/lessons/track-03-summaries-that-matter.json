@@ -5949,7 +5949,7 @@
       "MODE works on numbers only. It cannot find the most common word.",
       "Mean, median and mode can all differ. One extreme value moves the mean, but the median and mode stay put."
     ],
-    "recap": "You can now describe a list with total, count, average, extremes, median and mode. Next, Track 04 turns to decisions with IF.",
+    "recap": "You can now describe a list with total, count, average, extremes, median and mode. Next, Module 04 turns to decisions with IF.",
     "steps": [
       {
         "id": "L035-S1",
@@ -6400,7 +6400,7 @@
     "number": null,
     "track": "03-summaries-that-matter",
     "level": "beginner",
-    "title": "Track 03 Checkpoint: Summaries that matter",
+    "title": "Module 03 Checkpoint: Summaries that matter",
     "about": "Three problems, one per level. Passing a level unlocks the next. Easy has hints on, Medium offers a hint only after a wrong attempt, and Hard has no hints.",
     "steps": [
       {

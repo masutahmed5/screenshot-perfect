@@ -7204,7 +7204,7 @@
    "Count and Sum are different. Count tells you how many rows, and Sum adds the amounts. Check the label in the pivot.",
    "A pivot does not update when you edit the data. Refresh it every time the list changes."
   ],
-  "recap": "You can now reshape and refresh a pivot. Next comes the Track 08 checkpoint.",
+  "recap": "You can now reshape and refresh a pivot. Next comes the Module 08 checkpoint.",
   "steps": [
    {
     "id": "L090-S1",
@@ -7737,7 +7737,7 @@
   "number": null,
   "track": "08-conditional-summaries",
   "level": "intermediate",
-  "title": "Track 08 Checkpoint: Conditional summaries",
+  "title": "Module 08 Checkpoint: Conditional summaries",
   "about": "Three problems, one per level. Passing a level unlocks the next. Easy has hints on, Medium offers a hint only after a wrong attempt, and Hard has no hints.",
   "steps": [
    {

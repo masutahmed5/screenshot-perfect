@@ -60,7 +60,7 @@ export function LearningPathSection() {
         </div>
         <div className="mt-10 flex justify-center">
           <Button asChild size="lg">
-            <Link to="/try-lessons">Start your first lesson <ArrowRight aria-hidden className="ml-1" /></Link>
+            <Link to="/try-lessons">Try the first lesson <ArrowRight aria-hidden className="ml-1" /></Link>
           </Button>
         </div>
       </div>
