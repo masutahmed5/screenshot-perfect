@@ -1,0 +1,6348 @@
+[
+ {
+  "id": "L092",
+  "number": 92,
+  "track": "07-debug-clean",
+  "level": "advanced",
+  "title": "Error codes decoded (#N/A, #REF!, #VALUE!, #DIV/0!, #NAME?)",
+  "version_badge": null,
+  "legacy_number": null,
+  "estimated_minutes": 8,
+  "objectives": [
+   "By the end you can read the five common error codes, trace an error back to the cell that caused it, and fix that cell."
+  ],
+  "about": "An error code is how Excel says a formula cannot produce a result. It always starts with #, and each code points to a different cause. #DIV/0! means a division by zero or by an empty cell. #N/A means a lookup found no match. #VALUE! means a formula met text where it needed a number. #REF! means a reference points to a cell or column that no longer exists. #NAME? means Excel does not recognise a function or name, usually because of a typo. Errors spread: every formula that uses an error cell shows the same error. So find the first cell in the chain, the one whose own formula or input is wrong, and fix that.",
+  "syntax": "#DIV/0! divide by zero or blank · #N/A no match · #VALUE! text where a number is needed · #REF! reference does not exist · #NAME? name not recognised",
+  "examples": [
+   {
+    "scenario": "A clerk divides revenue by units, but the units cell is empty.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Revenue",
+     "C1": "Units",
+     "A2": "Pens",
+     "B2": 120
+    },
+    "start_cell": "D2",
+    "formula": "=B2/C2",
+    "result": "#DIV/0!",
+    "why": "An empty cell counts as zero, and Excel cannot divide by zero."
+   },
+   {
+    "scenario": "A buyer looks up a code that is not in the price table.",
+    "cells": {
+     "F1": "Code",
+     "G1": "Price",
+     "F2": "P-101",
+     "G2": 4,
+     "F3": "P-102",
+     "G3": 6,
+     "A1": "Order",
+     "A2": "P-109"
+    },
+    "start_cell": "B2",
+    "formula": "=VLOOKUP(A2,F2:G3,2,FALSE)",
+    "result": "#N/A",
+    "why": "An exact lookup returns #N/A when the code is not in the first column of the table."
+   },
+   {
+    "scenario": "A supervisor multiplies hours by a rate, but the hours cell holds text.",
+    "cells": {
+     "A1": "Name",
+     "B1": "Hours",
+     "C1": "Rate",
+     "A2": "Amina",
+     "B2": "7 hrs",
+     "C2": 15
+    },
+    "start_cell": "D2",
+    "formula": "=B2*C2",
+    "result": "#VALUE!",
+    "why": "The text 7 hrs is not a number, so the multiplication fails."
+   },
+   {
+    "scenario": "An analyst misspells a function name.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Amount",
+     "A2": "Pens",
+     "B2": 100,
+     "A3": "Paper",
+     "B3": 50
+    },
+    "start_cell": "D2",
+    "formula": "=SUMM(B2:B3)",
+    "result": "#NAME?",
+    "why": "SUMM is not a function Excel knows, so it looks for a name called SUMM."
+   }
+  ],
+  "watch_out": [
+   "An error spreads. The cell that shows the error is often not the cell that caused it, so trace the chain back to the first bad cell.",
+   "Do not hide an error just to make a sheet look clean. Fix the cause first. Hiding errors on purpose is covered in Track 09.",
+   "#N/A from a lookup is often a hidden space or a text number, not a missing product."
+  ],
+  "recap": "You can now read the five common error codes. Next, numbers stored as text, a quiet cause of wrong totals.",
+  "steps": [
+   {
+    "id": "L092-S1",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "A price list works out the price per unit. The Ink row shows #DIV/0!, and the average price in F2 shows the same error. First select the cell that causes the error. Then fix it.",
+    "diagnose": {
+     "prompt": "Select the cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "D4"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=F2",
+       "message": "F2 only shows the error because it uses D4. The cause is further back, in the Ink row."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Revenue",
+        "C1": "Units",
+        "D1": "Price per unit",
+        "F1": "Average price",
+        "A2": "Pens",
+        "B2": 120,
+        "C2": 40,
+        "D2": "=B2/C2",
+        "F2": "=AVERAGE(D2:D5)",
+        "A3": "Paper",
+        "B3": 90,
+        "C3": 30,
+        "D3": "=B3/C3",
+        "A4": "Ink",
+        "B4": 150,
+        "C4": 50,
+        "D4": "=B4/E4",
+        "A5": "Tape",
+        "B5": 60,
+        "C5": 20,
+        "D5": "=B5/C5"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D4"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "D4",
+     "target_cells": [
+      "D4",
+      "F2"
+     ],
+     "accepted_values": {
+      "D4": 3,
+      "F2": 3
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "D4": "=B4/C4"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "C4": 25
+       },
+       "expect": {
+        "D4": 6,
+        "F2": 3.75
+       }
+      },
+      {
+       "change": {
+        "B2": 200
+       },
+       "expect": {
+        "D4": 3,
+        "F2": 3.5
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "Which cell does the Ink formula divide by? Is it the Units column?",
+     "#DIV/0! means a division by zero or by an empty cell. Click D4 and look at the highlighted cells. The divisor points at an empty column.",
+     "D4 divides by E4, which is empty. Type =B4/C4 in D4, so it divides revenue by units like the rows above. The average in F2 then recovers."
+    ],
+    "explanation": "The formula divided by an empty cell in column E. Pointing it at the units fixes D4, and F2 recovers because it only inherited the error.",
+    "common_mistakes": [
+     {
+      "pattern": "D4==IF(E4=0,0,B4/E4)",
+      "message": "That hides the error with 0, but the formula still divides by the empty column E. Point it at the units in C4.",
+      "example_formula": "=IF(E4=0,0,B4/E4)",
+      "cell": "D4",
+      "example_edits": {
+       "D4": "=IF(E4=0,0,B4/E4)"
+      }
+     },
+     {
+      "pattern": "D4==C4/B4",
+      "message": "The division is upside down. Revenue goes on top and units below.",
+      "example_formula": "=C4/B4",
+      "cell": "D4",
+      "example_edits": {
+       "D4": "=C4/B4"
+      }
+     },
+     {
+      "pattern": "D4=3",
+      "message": "A typed 3 does not follow the data. Fix the formula so it reads C4.",
+      "example_formula": "3",
+      "cell": "D4",
+      "example_edits": {
+       "D4": 3
+      }
+     },
+     {
+      "pattern": "D4==B4/D4",
+      "message": "D4 cannot divide by itself. Divide by the units in C4.",
+      "example_formula": "=B4/D4",
+      "cell": "D4",
+      "example_edits": {
+       "D4": "=B4/D4"
+      }
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L092-S2",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "A price sheet adds tax to each item and totals the gross amounts in F2. The total shows #NAME?. The tax rate is in H1. First select the cell that causes the error. Then fix it.",
+    "diagnose": {
+     "prompt": "Select the cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "C4"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=F2",
+       "message": "F2 and D4 only pass the error along. Look for the formula that uses a name Excel does not know."
+      },
+      {
+       "pattern": "selected=D4",
+       "message": "D4 only passes the error along. The first cell in the chain is in column C."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Net",
+        "C1": "Tax",
+        "D1": "Gross",
+        "F1": "Total gross",
+        "G1": "Tax rate",
+        "H1": 0.1,
+        "A2": "Pens",
+        "B2": 100,
+        "C2": "=B2*$H$1",
+        "D2": "=B2+C2",
+        "F2": "=SUM(D2:D5)",
+        "A3": "Paper",
+        "B3": 200,
+        "C3": "=B3*$H$1",
+        "D3": "=B3+C3",
+        "A4": "Ink",
+        "B4": 300,
+        "C4": "=B4*TAXRATE",
+        "D4": "=B4+C4",
+        "A5": "Tape",
+        "B5": 400,
+        "C5": "=B5*$H$1",
+        "D5": "=B5+C5"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "C4"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "C4",
+     "target_cells": [
+      "C4",
+      "D4",
+      "F2"
+     ],
+     "accepted_values": {
+      "C4": 30,
+      "D4": 330,
+      "F2": 1100
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "C4": "=B4*$H$1"
+      },
+      {
+       "C4": "=B4*H1"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "H1": 0.2
+       },
+       "expect": {
+        "C4": 60,
+        "D4": 360,
+        "F2": 1200
+       }
+      },
+      {
+       "change": {
+        "B4": 500
+       },
+       "expect": {
+        "C4": 50,
+        "D4": 550,
+        "F2": 1320
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "Which formula uses a word that Excel does not recognise?",
+     "#NAME? means Excel does not know a name or function. The error travels through D4 and F2, so find the first cell in the chain, whose own formula contains TAXRATE.",
+     "C4 uses TAXRATE, which is not defined. Type =B4*$H$1 in C4, so it multiplies the net amount by the rate in H1, like the other rows."
+    ],
+    "explanation": "C4 used a name that does not exist. Pointing it at the rate in H1 fixes C4, and D4 and F2 recover.",
+    "common_mistakes": [
+     {
+      "pattern": "C4==B4*0.1",
+      "message": "Typing the rate 0.1 works today but ignores H1. Point the formula at the rate cell.",
+      "example_formula": "=B4*0.1",
+      "cell": "C4",
+      "example_edits": {
+       "C4": "=B4*0.1"
+      }
+     },
+     {
+      "pattern": "C4==B4*\"TAXRATE\"",
+      "message": "Quotation marks turn TAXRATE into text, which gives #VALUE!. Use the cell H1.",
+      "example_formula": "=B4*\"TAXRATE\"",
+      "cell": "C4",
+      "example_edits": {
+       "C4": "=B4*\"TAXRATE\""
+      }
+     },
+     {
+      "pattern": "C4==B4",
+      "message": "That leaves out the tax. Multiply by the rate in H1.",
+      "example_formula": "=B4",
+      "cell": "C4",
+      "example_edits": {
+       "C4": "=B4"
+      }
+     }
+    ],
+    "engine_support": "supported"
+   },
+   {
+    "id": "L092-S3",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "An order sheet looks up each code's price and totals the cost in H2. The total shows #N/A, although P-104 is in the price table. First select the cell that causes the problem. Then fix the sheet.",
+    "diagnose": {
+     "prompt": "Select the cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "A4"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=H2",
+       "message": "H2 only passes the error on. Find where the lookup first fails."
+      },
+      {
+       "pattern": "selected=G5",
+       "message": "The price table is fine. The code typed in the order has a hidden problem."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Code",
+        "B1": "Qty",
+        "C1": "Price",
+        "D1": "Cost",
+        "F1": "Code",
+        "G1": "Price",
+        "H1": "Total cost",
+        "A2": "P-101",
+        "B2": 5,
+        "C2": "=VLOOKUP(A2,$F$2:$G$5,2,FALSE)",
+        "D2": "=B2*C2",
+        "F2": "P-101",
+        "G2": 4,
+        "H2": "=SUM(D2:D5)",
+        "A3": "P-103",
+        "B3": 3,
+        "C3": "=VLOOKUP(A3,$F$2:$G$5,2,FALSE)",
+        "D3": "=B3*C3",
+        "F3": "P-102",
+        "G3": 6,
+        "A4": "P-104 ",
+        "B4": 2,
+        "C4": "=VLOOKUP(A4,$F$2:$G$5,2,FALSE)",
+        "D4": "=B4*C4",
+        "F4": "P-103",
+        "G4": 8,
+        "A5": "P-102",
+        "B5": 4,
+        "C5": "=VLOOKUP(A5,$F$2:$G$5,2,FALSE)",
+        "D5": "=B5*C5",
+        "F5": "P-104",
+        "G5": 10
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "A4"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "A4",
+     "target_cells": [
+      "C4",
+      "D4",
+      "H2"
+     ],
+     "accepted_values": {
+      "C4": 10,
+      "D4": 20,
+      "H2": 88
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "A4": "P-104"
+      },
+      {
+       "C4": "=VLOOKUP(TRIM(A4),$F$2:$G$5,2,FALSE)"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "G5": 12
+       },
+       "expect": {
+        "C4": 12,
+        "D4": 24,
+        "H2": 92
+       }
+      },
+      {
+       "change": {
+        "B4": 3
+       },
+       "expect": {
+        "C4": 10,
+        "D4": 30,
+        "H2": 98
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "The code looks right but the lookup fails. What could be hiding inside the code cell?",
+     "A lookup needs an exact match. Click A4 and compare it with the other codes: a trailing space makes P-104 different. Retype the code, or trim it inside the lookup.",
+     "A4 holds P-104 with a space after it. Retype P-104 in A4, or type =VLOOKUP(TRIM(A4),$F$2:$G$5,2,FALSE) in C4. The cost and total then calculate."
+    ],
+    "explanation": "A hidden trailing space made the code differ from the table. Removing it, or trimming it in the lookup, gives the match.",
+    "common_mistakes": [
+     {
+      "pattern": "C4=10",
+      "message": "Typing 10 matches today but ignores the price table. Fix the code or the lookup.",
+      "example_formula": "10",
+      "cell": "C4",
+      "example_edits": {
+       "C4": 10
+      }
+     },
+     {
+      "pattern": "C4==VLOOKUP(A4,$F$2:$G$5,2,FALSE)",
+      "message": "That is the original formula, and the hidden space still blocks the match. Trim the code or retype it.",
+      "example_formula": "=VLOOKUP(A4,$F$2:$G$5,2,FALSE)",
+      "cell": "C4",
+      "example_edits": {
+       "C4": "=VLOOKUP(A4,$F$2:$G$5,2,FALSE)"
+      }
+     },
+     {
+      "pattern": "C4==VLOOKUP(A3,$F$2:$G$5,2,FALSE)",
+      "message": "That looks up the code in row 3, P-103, and returns its price. Row 4 needs the code in A4.",
+      "example_formula": "=VLOOKUP(A3,$F$2:$G$5,2,FALSE)",
+      "cell": "C4",
+      "example_edits": {
+       "C4": "=VLOOKUP(A3,$F$2:$G$5,2,FALSE)"
+      }
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L092-S4",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "A timesheet works out pay as hours times rate, and F2 totals the pay. The total shows #VALUE!. First select the cell that causes the problem. Then fix the sheet.",
+    "diagnose": {
+     "prompt": "Select the cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "B3"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=D3",
+       "message": "D3 shows the error, but its formula is fine. Look at the numbers it multiplies."
+      },
+      {
+       "pattern": "selected=F2",
+       "message": "F2 only passes the error on. Find the first cell in the chain."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Name",
+        "B1": "Hours",
+        "C1": "Rate",
+        "D1": "Pay",
+        "F1": "Total pay",
+        "A2": "Amina",
+        "B2": 8,
+        "C2": 15,
+        "D2": "=B2*C2",
+        "F2": "=SUM(D2:D5)",
+        "A3": "Daniel",
+        "B3": "7 hrs",
+        "C3": 15,
+        "D3": "=B3*C3",
+        "A4": "Priya",
+        "B4": 6,
+        "C4": 20,
+        "D4": "=B4*C4",
+        "A5": "Leila",
+        "B5": 8,
+        "C5": 18,
+        "D5": "=B5*C5"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "B3"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "B3",
+     "target_cells": [
+      "D3",
+      "F2"
+     ],
+     "accepted_values": {
+      "D3": 105,
+      "F2": 489
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "B3": 7
+      },
+      {
+       "D3": "=VALUE(LEFT(B3,FIND(\" \",B3)-1))*C3"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "C3": 16
+       },
+       "expect": {
+        "D3": 112,
+        "F2": 496
+       }
+      },
+      {
+       "change": {
+        "B2": 9
+       },
+       "expect": {
+        "D3": 105,
+        "F2": 504
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "Which cell holds something that is not a number?",
+     "#VALUE! means a formula met text where it needed a number. Click the hours cells and compare them: one has a word after the digit.",
+     "B3 holds the text 7 hrs. Type the number 7 in B3, so the pay formula can multiply it. D3 and the total in F2 then work."
+    ],
+    "explanation": "The text 7 hrs could not be multiplied. A plain 7 in B3 fixes D3, and F2 recovers.",
+    "common_mistakes": [
+     {
+      "pattern": "B3=7 HRS",
+      "message": "The text 7 hrs cannot be multiplied. Type the number 7 alone.",
+      "example_formula": "7 hrs",
+      "cell": "B3",
+      "example_edits": {
+       "B3": "7 hrs"
+      }
+     },
+     {
+      "pattern": "D3=105",
+      "message": "A typed 105 does not follow the hours or the rate. Fix the cause.",
+      "example_formula": "105",
+      "cell": "D3",
+      "example_edits": {
+       "D3": 105
+      }
+     },
+     {
+      "pattern": "D3==B3+C3",
+      "message": "Adding still meets the text 7 hrs and fails. Fix the hours cell, or pull the digit out of the text.",
+      "example_formula": "=B3+C3",
+      "cell": "D3",
+      "example_edits": {
+       "D3": "=B3+C3"
+      }
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L092-S5",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "apply",
+    "prompt": "Someone deleted a column from the price table, and now every price in column C shows #REF!. The table in F1:G5 now has two columns, code and price. First select the first cell that needs fixing. Then fix its formula so it works for every row.",
+    "diagnose": {
+     "prompt": "Select the first cell that needs fixing.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "C2"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=D2",
+       "message": "D2 only passes the error on. The lookup formulas in column C are the cause."
+      },
+      {
+       "pattern": "selected=H2",
+       "message": "H2 only passes the error on. Find the formula that returns the price."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Code",
+        "B1": "Qty",
+        "C1": "Price",
+        "D1": "Cost",
+        "F1": "Code",
+        "G1": "Price",
+        "H1": "Total cost",
+        "A2": "P-103",
+        "B2": 2,
+        "C2": "=VLOOKUP(A2,$F$2:$G$5,3,FALSE)",
+        "D2": "=B2*C2",
+        "F2": "P-101",
+        "G2": 4,
+        "H2": "=SUM(D2:D5)",
+        "A3": "P-101",
+        "B3": 5,
+        "C3": "=VLOOKUP(A3,$F$2:$G$5,3,FALSE)",
+        "D3": "=B3*C3",
+        "F3": "P-102",
+        "G3": 6,
+        "A4": "P-104",
+        "B4": 4,
+        "C4": "=VLOOKUP(A4,$F$2:$G$5,3,FALSE)",
+        "D4": "=B4*C4",
+        "F4": "P-103",
+        "G4": 8,
+        "A5": "P-102",
+        "B5": 3,
+        "C5": "=VLOOKUP(A5,$F$2:$G$5,3,FALSE)",
+        "D5": "=B5*C5",
+        "F5": "P-104",
+        "G5": 10
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "C2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "C2",
+     "target_cells": [
+      "C2",
+      "D2"
+     ],
+     "accepted_values": {
+      "C2": 8,
+      "D2": 16
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "C2": "=VLOOKUP(A2,$F$2:$G$5,2,FALSE)"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "G2": 9
+       },
+       "expect": {
+        "C2": 8,
+        "D2": 16
+       }
+      },
+      {
+       "change": {
+        "B2": 6
+       },
+       "expect": {
+        "C2": 8,
+        "D2": 48
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "C2",
+      "to": "C5",
+      "direction": "down",
+      "expect": {
+       "C3": 4,
+       "C4": 10,
+       "C5": 6
+      }
+     }
+    },
+    "hints": [
+     "The formulas ask for a column that is no longer there. Which column holds the price now?",
+     "#REF! appears when the column number is larger than the table is wide. The table now has two columns, so the price is in column 2. Fix the first formula, then fill down.",
+     "The formulas ask for column 3 of a two-column table. Type =VLOOKUP(A2,$F$2:$G$5,2,FALSE) in C2 and fill down to C5. Keep the $ locks on the table."
+    ],
+    "explanation": "The table lost a column, so the column number must drop from 3 to 2. Filling down repairs every row.",
+    "common_mistakes": [
+     {
+      "pattern": "C2==VLOOKUP(A2,$F$2:$G$5,1,FALSE)",
+      "message": "Column 1 returns the code itself, not the price. The price is in column 2.",
+      "example_formula": "=VLOOKUP(A2,$F$2:$G$5,1,FALSE)",
+      "cell": "C2",
+      "example_edits": {
+       "C2": "=VLOOKUP(A2,$F$2:$G$5,1,FALSE)"
+      }
+     },
+     {
+      "pattern": "C2==VLOOKUP(A2,F2:G5,2,FALSE)",
+      "message": "Without $, the table slides down when you fill, and the lower rows miss their codes. Lock the table.",
+      "example_formula": "=VLOOKUP(A2,F2:G5,2,FALSE)",
+      "cell": "C2",
+      "example_edits": {
+       "C2": "=VLOOKUP(A2,F2:G5,2,FALSE)"
+      }
+     },
+     {
+      "pattern": "C2==INDEX($G$2:$G$5,2)",
+      "message": "INDEX with a fixed 2 returns the second price in every row. Use a lookup that follows the code.",
+      "example_formula": "=INDEX($G$2:$G$5,2)",
+      "cell": "C2",
+      "example_edits": {
+       "C2": "=INDEX($G$2:$G$5,2)"
+      }
+     }
+    ],
+    "engine_support": "needs_engine"
+   }
+  ]
+ },
+ {
+  "id": "L093",
+  "number": 93,
+  "track": "07-debug-clean",
+  "level": "advanced",
+  "title": "Numbers stored as text",
+  "version_badge": null,
+  "legacy_number": null,
+  "estimated_minutes": 8,
+  "objectives": [
+   "By the end you can spot numbers stored as text and convert them with retyping, a double minus or SUMPRODUCT."
+  ],
+  "about": "A number stored as text looks like a number, but Excel treats it as a word. It often comes from an import or from a leading apostrophe. Text numbers are usually left-aligned. SUM, AVERAGE and SUMIF ignore them without any error, so a total is simply too small. To convert them, retype the cell or use Data > Text to Columns. A double minus also works: --B2 turns the text 40 into the number 40. =SUMPRODUCT(--B2:B6) adds a whole range of text numbers in one formula. Changing the cell format to Number does not convert text that is already in the cell. Arithmetic such as =B2*C2 converts text numbers quietly, which can hide the problem.",
+  "syntax": "VALUE(text) · --B2 · SUMPRODUCT(--range) · Data > Text to Columns > Finish",
+  "examples": [
+   {
+    "scenario": "A manager adds a column where one amount is stored as text.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Amount",
+     "A2": "Pens",
+     "B2": 100,
+     "A3": "Paper",
+     "B3": "40",
+     "A4": "Ink",
+     "B4": 10
+    },
+    "start_cell": "D2",
+    "formula": "=SUM(B2:B4)",
+    "result": "110",
+    "why": "SUM skips the text 40 and shows 110. The true total is 150."
+   },
+   {
+    "scenario": "The same column, added with a double minus.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Amount",
+     "A2": "Pens",
+     "B2": 100,
+     "A3": "Paper",
+     "B3": "40",
+     "A4": "Ink",
+     "B4": 10
+    },
+    "start_cell": "D2",
+    "formula": "=SUMPRODUCT(--B2:B4)",
+    "result": "150",
+    "why": "The double minus turns each text number into a real number, so the total is 150."
+   },
+   {
+    "scenario": "A clerk converts one cell with VALUE.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Amount",
+     "A2": "Pens",
+     "B2": 100,
+     "A3": "Paper",
+     "B3": "40"
+    },
+    "start_cell": "D2",
+    "formula": "=B2+VALUE(B3)",
+    "result": "140",
+    "why": "VALUE turns the text 40 into the number 40, so the sum is 140."
+   },
+   {
+    "scenario": "An analyst multiplies a text number without noticing.",
+    "cells": {
+     "A1": "Units",
+     "B1": "Price",
+     "A2": "12",
+     "B2": 5
+    },
+    "start_cell": "C2",
+    "formula": "=A2*B2",
+    "result": "60",
+    "why": "Arithmetic converts the text 12 quietly, so the product works. A SUM of column A would have skipped it."
+   }
+  ],
+  "watch_out": [
+   "Text numbers are ignored by SUM, AVERAGE and SUMIF with no error. A total that looks too small is the clue.",
+   "Formatting a cell as Number does not convert text already in it. Retype it, or use Text to Columns.",
+   "-- and VALUE give #VALUE! for text that is not a number, such as n/a."
+  ],
+  "recap": "You can now find and convert text numbers. Next, remove duplicates and blanks from a list.",
+  "steps": [
+   {
+    "id": "L093-S1",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "A cost list adds up its amounts in D2, but the total looks too small. First select the cell that causes the problem. Then fix the sheet.",
+    "diagnose": {
+     "prompt": "Select the cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "B4"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=D2",
+       "message": "D2 adds correctly what it can. One amount is not a real number."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Amount",
+        "D1": "Total",
+        "A2": "Pens",
+        "B2": 100,
+        "D2": "=SUM(B2:B6)",
+        "A3": "Paper",
+        "B3": 50,
+        "A4": "Ink",
+        "B4": "40",
+        "A5": "Tape",
+        "B5": 30,
+        "A6": "Folders",
+        "B6": 20
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 240
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "D2": "=SUMPRODUCT(--B2:B6)"
+      },
+      {
+       "B4": 40
+      },
+      {
+       "D2": "=SUMPRODUCT(B2:B6*1)"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B2": 120
+       },
+       "expect": {
+        "D2": 260
+       }
+      },
+      {
+       "change": {
+        "B3": 70
+       },
+       "expect": {
+        "D2": 260
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "Which amount is not a real number? How can you tell?",
+     "Excel treats a number typed as text like a word, and SUM skips it without a warning. A text number is usually left-aligned. Convert it, or let a formula convert the range.",
+     "B4 holds the text 40. Retype it as the number 40, or type =SUMPRODUCT(--B2:B6) in D2, where the double minus turns each text number into a real number."
+    ],
+    "explanation": "SUM ignored the text 40. Converting it, or using the double minus, brings it into the total.",
+    "common_mistakes": [
+     {
+      "pattern": "D2==SUM(B2:B6)",
+      "message": "That is the original formula, and SUM still skips the text number. Convert the cell or use the double minus.",
+      "example_formula": "=SUM(B2:B6)",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUM(B2:B6)"
+      }
+     },
+     {
+      "pattern": "D2=240",
+      "message": "A typed total does not follow the data. Fix the cause.",
+      "example_formula": "240",
+      "cell": "D2",
+      "example_edits": {
+       "D2": 240
+      }
+     },
+     {
+      "pattern": "D2==SUMPRODUCT(B2:B6)",
+      "message": "SUMPRODUCT on its own also skips text. Add -- to convert: SUMPRODUCT(--B2:B6).",
+      "example_formula": "=SUMPRODUCT(B2:B6)",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUMPRODUCT(B2:B6)"
+      }
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L093-S2",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "A class sheet averages four test scores in D2, but the average looks wrong. First select the cell that causes the problem. Then fix the sheet.",
+    "diagnose": {
+     "prompt": "Select the cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "B3"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=D2",
+       "message": "D2 averages what it can. One score is not a real number."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Student",
+        "B1": "Score",
+        "D1": "Average",
+        "A2": "Amina",
+        "B2": 80,
+        "D2": "=AVERAGE(B2:B5)",
+        "A3": "Daniel",
+        "B3": "70",
+        "A4": "Priya",
+        "B4": 90,
+        "A5": "Leila",
+        "B5": 60
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "B3"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "B3",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 75
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "B3": 70
+      },
+      {
+       "D2": "=SUMPRODUCT(--B2:B5)/COUNTA(B2:B5)"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B2": 100
+       },
+       "expect": {
+        "D2": 80
+       }
+      },
+      {
+       "change": {
+        "B5": 50
+       },
+       "expect": {
+        "D2": 72.5
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "AVERAGE skips something. Which score is stored as text?",
+     "AVERAGE ignores text numbers, so it averages only three scores. Click each score and look for the left-aligned one. Convert it to a real number.",
+     "B3 holds the text 70. Retype it as the number 70, and the average uses all four scores: 80 + 70 + 90 + 60 gives 75."
+    ],
+    "explanation": "AVERAGE skipped the text 70 and divided by three. Converting it makes the average use all four scores.",
+    "common_mistakes": [
+     {
+      "pattern": "D2==AVERAGE(B2:B5)",
+      "message": "That is the original formula, and AVERAGE still skips the text score. Convert the cell.",
+      "example_formula": "=AVERAGE(B2:B5)",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=AVERAGE(B2:B5)"
+      }
+     },
+     {
+      "pattern": "D2=75",
+      "message": "A typed 75 does not follow the scores. Fix the cause.",
+      "example_formula": "75",
+      "cell": "D2",
+      "example_edits": {
+       "D2": 75
+      }
+     },
+     {
+      "pattern": "D2==SUM(B2:B5)/4",
+      "message": "SUM also skips the text score, so this divides a short total by 4. Convert the score first.",
+      "example_formula": "=SUM(B2:B5)/4",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUM(B2:B5)/4"
+      }
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L093-S3",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "A sales sheet multiplies units by price and totals the revenue in F2, but it shows 0. The units were imported as text. First select a cell that causes the problem. Then fix the sheet.",
+    "diagnose": {
+     "prompt": "Select a cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "B2",
+       "B3",
+       "B4",
+       "B5"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=F2",
+       "message": "F2 shows the 0, but the units column is the cause."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Product",
+        "B1": "Units",
+        "C1": "Price",
+        "F1": "Total revenue",
+        "A2": "Pens",
+        "B2": "12",
+        "C2": 5,
+        "F2": "=SUMPRODUCT(B2:B5,C2:C5)",
+        "A3": "Paper",
+        "B3": "8",
+        "C3": 10,
+        "A4": "Ink",
+        "B4": "5",
+        "C4": 20,
+        "A5": "Tape",
+        "B5": "10",
+        "C5": 6
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "F2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "F2",
+     "target_cells": [
+      "F2"
+     ],
+     "accepted_values": {
+      "F2": 300
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "F2": "=SUMPRODUCT(--B2:B5,C2:C5)"
+      },
+      {
+       "F2": "=SUMPRODUCT(B2:B5*1,C2:C5)"
+      },
+      {
+       "B2": 12,
+       "B3": 8,
+       "B4": 5,
+       "B5": 10
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "C2": 6
+       },
+       "expect": {
+        "F2": 312
+       }
+      },
+      {
+       "change": {
+        "C3": 12
+       },
+       "expect": {
+        "F2": 316
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "SUMPRODUCT treats text as zero. How can you turn the units into numbers inside the formula?",
+     "SUMPRODUCT skips text in its ranges, so every product is zero. A double minus in front of the units range converts the text numbers, and then it multiplies them.",
+     "Type =SUMPRODUCT(--B2:B5,C2:C5) in F2. The double minus makes the four units real numbers, so the revenue is 60 + 80 + 100 + 60."
+    ],
+    "explanation": "The units were text, so SUMPRODUCT counted them as zero. The double minus converts them.",
+    "common_mistakes": [
+     {
+      "pattern": "F2==SUMPRODUCT(B2:B5,C2:C5)",
+      "message": "That is the original formula, and the text units still count as zero. Add -- before the units range.",
+      "example_formula": "=SUMPRODUCT(B2:B5,C2:C5)",
+      "cell": "F2",
+      "example_edits": {
+       "F2": "=SUMPRODUCT(B2:B5,C2:C5)"
+      }
+     },
+     {
+      "pattern": "F2=300",
+      "message": "A typed total does not follow the data. Fix the cause.",
+      "example_formula": "300",
+      "cell": "F2",
+      "example_edits": {
+       "F2": 300
+      }
+     },
+     {
+      "pattern": "F2==SUMPRODUCT(--B2:B5)",
+      "message": "That adds the units and ignores the price. Keep both ranges.",
+      "example_formula": "=SUMPRODUCT(--B2:B5)",
+      "cell": "F2",
+      "example_edits": {
+       "F2": "=SUMPRODUCT(--B2:B5)"
+      }
+     },
+     {
+      "pattern": "F2==SUM(B2:B5)*SUM(C2:C5)",
+      "message": "SUM skips the text units, so this multiplies 0 by the prices. Convert the units first.",
+      "example_formula": "=SUM(B2:B5)*SUM(C2:C5)",
+      "cell": "F2",
+      "example_edits": {
+       "F2": "=SUM(B2:B5)*SUM(C2:C5)"
+      }
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L093-S4",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "A region sheet totals the East sales in D2, but one East sale is missing from the total. First select the cell that causes the problem. Then fix the sheet.",
+    "diagnose": {
+     "prompt": "Select the cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "B4"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=D2",
+       "message": "D2 adds what it can. One East amount is not a real number."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Region",
+        "B1": "Sales",
+        "D1": "East total",
+        "A2": "East",
+        "B2": 120,
+        "D2": "=SUMIF(A2:A6,\"East\",B2:B6)",
+        "A3": "West",
+        "B3": 80,
+        "A4": "East",
+        "B4": "150",
+        "A5": "North",
+        "B5": 60,
+        "A6": "East",
+        "B6": 100
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "B4"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "B4",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 370
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "B4": 150
+      },
+      {
+       "D2": "=SUMPRODUCT((A2:A6=\"East\")*B2:B6)"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B2": 200
+       },
+       "expect": {
+        "D2": 450
+       }
+      },
+      {
+       "change": {
+        "A5": "East"
+       },
+       "expect": {
+        "D2": 430
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "SUMIF skips text numbers. Which East sale is stored as text?",
+     "SUMIF ignores text amounts without an error. Find the left-aligned East amount and convert it, or use SUMPRODUCT, whose multiplication converts text numbers.",
+     "B4 holds the text 150. Retype it as the number 150, and SUMIF adds all three East sales: 120 + 150 + 100 gives 370."
+    ],
+    "explanation": "SUMIF skipped the text 150. Converting it brings the third East sale into the total.",
+    "common_mistakes": [
+     {
+      "pattern": "D2==SUMIF(A2:A6,\"EAST\",B2:B6)",
+      "message": "That is the original formula, and SUMIF still skips the text number. Convert the cell.",
+      "example_formula": "=SUMIF(A2:A6,\"East\",B2:B6)",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUMIF(A2:A6,\"East\",B2:B6)"
+      }
+     },
+     {
+      "pattern": "D2=370",
+      "message": "A typed total does not follow the data. Fix the cause.",
+      "example_formula": "370",
+      "cell": "D2",
+      "example_edits": {
+       "D2": 370
+      }
+     },
+     {
+      "pattern": "D2==SUMIFS(B2:B6,A2:A6,\"EAST\")",
+      "message": "SUMIFS also skips text numbers. Convert the amount in B4.",
+      "example_formula": "=SUMIFS(B2:B6,A2:A6,\"East\")",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUMIFS(B2:B6,A2:A6,\"East\")"
+      }
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L093-S5",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "apply",
+    "prompt": "A stock sheet totals counts in D2. Part of the list was pasted from another system, and one count has not been entered yet. First select a count that is stored as text. Then fix the total.",
+    "diagnose": {
+     "prompt": "Select a count that is stored as text.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "B3",
+       "B6"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=B4",
+       "message": "B4 is empty, which is fine. Look for the left-aligned counts."
+      },
+      {
+       "pattern": "selected=D2",
+       "message": "D2 adds what it can. Some counts are not real numbers."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Count",
+        "D1": "Total",
+        "A2": "Pens",
+        "B2": 12,
+        "D2": "=SUM(B2:B7)",
+        "A3": "Paper",
+        "B3": "8",
+        "A4": "Ink",
+        "A5": "Tape",
+        "B5": 5,
+        "A6": "Folders",
+        "B6": "10",
+        "A7": "Glue",
+        "B7": 7
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 42
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "D2": "=SUMPRODUCT(--B2:B7)"
+      },
+      {
+       "B3": 8,
+       "B6": 10
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B2": 20
+       },
+       "expect": {
+        "D2": 50
+       }
+      },
+      {
+       "change": {
+        "B4": 3
+       },
+       "expect": {
+        "D2": 45
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "Some counts are text and one is blank. Which approach handles both?",
+     "A double minus converts text numbers, and it turns a blank cell into 0. Put it in front of the whole range inside SUMPRODUCT, so one formula adds everything.",
+     "Type =SUMPRODUCT(--B2:B7) in D2. The double minus converts the text 8 and 10, treats the blank as 0, and the total is 42."
+    ],
+    "explanation": "The double minus converts the text counts and treats the blank as zero, so the whole list is added.",
+    "common_mistakes": [
+     {
+      "pattern": "D2==SUM(B2:B7)",
+      "message": "That is the original formula, and SUM still skips the text counts. Convert them.",
+      "example_formula": "=SUM(B2:B7)",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUM(B2:B7)"
+      }
+     },
+     {
+      "pattern": "D2==SUMPRODUCT(B2:B7)",
+      "message": "SUMPRODUCT on its own skips text. Add -- before the range.",
+      "example_formula": "=SUMPRODUCT(B2:B7)",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUMPRODUCT(B2:B7)"
+      }
+     },
+     {
+      "pattern": "D2==SUMPRODUCT(--B2:B6)",
+      "message": "The range stops at row 6 and misses the count in B7. Cover B2:B7.",
+      "example_formula": "=SUMPRODUCT(--B2:B6)",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUMPRODUCT(--B2:B6)"
+      }
+     }
+    ],
+    "engine_support": "needs_engine"
+   }
+  ]
+ },
+ {
+  "id": "L094",
+  "number": 94,
+  "track": "07-debug-clean",
+  "level": "advanced",
+  "title": "Remove duplicates & blanks",
+  "version_badge": null,
+  "legacy_number": null,
+  "estimated_minutes": 8,
+  "objectives": [
+   "By the end you can remove repeated rows by chosen columns, delete blank rows, and clean hidden spaces first."
+  ],
+  "about": "Duplicates and blank rows quietly distort counts and totals. Remove Duplicates deletes repeated rows from a list and keeps the first one. You choose which columns decide whether two rows are the same. It ignores capitals, but a trailing space makes two entries different, so clean the spaces first. Blank rows need another tool. Select the range, choose Go To Special > Blanks, then delete the sheet rows. Both actions change your data for good, so keep a copy first. Tick My data has headers, so the header row is not treated as data.",
+  "syntax": "Remove Duplicates: Data > Data Tools > Remove Duplicates (Mac: Data > Remove Duplicates) · Blank rows: Home > Find & Select > Go To Special > Blanks, then Home > Delete > Delete Sheet Rows (Mac: Edit > Go To > Special)",
+  "examples": [
+   {
+    "scenario": "A clerk removes repeated customer names.",
+    "cells": {
+     "A1": "Customer",
+     "A2": "Amina",
+     "A3": "Daniel",
+     "A4": "Amina",
+     "A5": "Priya"
+    },
+    "start_cell": "A1",
+    "formula": "Select A1:A5, then Data > Remove Duplicates > My data has headers > OK",
+    "result": "Amina, Daniel and Priya remain in A2:A4, and A5 is empty",
+    "why": "The second Amina row is deleted. The first one stays."
+   },
+   {
+    "scenario": "A coordinator compares two columns at once.",
+    "cells": {
+     "A1": "Customer",
+     "B1": "City",
+     "A2": "Amina",
+     "B2": "Leeds",
+     "A3": "Amina",
+     "B3": "Hull",
+     "A4": "Amina",
+     "B4": "Leeds"
+    },
+    "start_cell": "A1",
+    "formula": "Select A1:B4, then Data > Remove Duplicates, tick both columns > OK",
+    "result": "Amina Leeds and Amina Hull remain in rows 2 and 3",
+    "why": "A row is a duplicate only when both columns match, so Amina in Hull stays."
+   },
+   {
+    "scenario": "An analyst decides by one column and ignores the others.",
+    "cells": {
+     "A1": "Email",
+     "B1": "Score",
+     "A2": "a@x.com",
+     "B2": 80,
+     "A3": "b@x.com",
+     "B3": 70,
+     "A4": "a@x.com",
+     "B4": 90
+    },
+    "start_cell": "A1",
+    "formula": "Select A1:B4, then Data > Remove Duplicates, tick only Email > OK",
+    "result": "a@x.com 80 and b@x.com 70 remain",
+    "why": "The second a@x.com row goes, even though its score differs."
+   },
+   {
+    "scenario": "A clerk deletes the blank rows in a list.",
+    "cells": {
+     "A1": "Item",
+     "A2": "Pens",
+     "A4": "Paper"
+    },
+    "start_cell": "A1",
+    "formula": "Select A2:A4, then Home > Find & Select > Go To Special > Blanks > OK, then Home > Delete > Delete Sheet Rows",
+    "result": "Pens and Paper remain in A2:A3",
+    "why": "Only the rows with a blank cell in the selection are deleted."
+   }
+  ],
+  "watch_out": [
+   "Remove Duplicates keeps the first row and deletes the later ones. Sort first if you want to keep the newest or largest.",
+   "A trailing space or a text number makes two matching entries look different. Clean them first.",
+   "These actions overwrite the data. Keep a copy of the original, because Undo is lost once you save."
+  ],
+  "recap": "You can now clean a list of repeats and gaps. Next, Conditional Formatting makes problems stand out.",
+  "steps": [
+   {
+    "id": "L094-S1",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "A mailing list in A1:A8 has customers who appear more than once. Remove the repeats so each customer appears once, keeping the first.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Customer",
+        "A2": "Amina",
+        "A3": "Daniel",
+        "A4": "Amina",
+        "A5": "Priya",
+        "A6": "Daniel",
+        "A7": "Leila",
+        "A8": "Amina"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "A1"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "A1",
+     "target_cells": [
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "A8"
+     ],
+     "accepted_values": {
+      "A2": "Amina",
+      "A3": "Daniel",
+      "A4": "Priya",
+      "A5": "Leila",
+      "A6": "",
+      "A7": "",
+      "A8": ""
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null
+    },
+    "hints": [
+     "Which tool on the Data tab deletes repeated rows?",
+     "Select A1:A8, choose Data > Remove Duplicates, keep My data has headers ticked, and press OK. Excel keeps the first of each customer.",
+     "Select A1:A8 and open Data > Remove Duplicates. Tick My data has headers and press OK. Four customers remain in A2:A5."
+    ],
+    "explanation": "Remove Duplicates kept the first of each customer and deleted the repeats.",
+    "common_mistakes": [
+     {
+      "pattern": "A6=Amina",
+      "message": "A repeat is still there. Select the whole list, including the header, and run Remove Duplicates."
+     },
+     {
+      "pattern": "A2=Customer",
+      "message": "The header was treated as data. Tick My data has headers."
+     }
+    ],
+    "engine_support": "menu_only"
+   },
+   {
+    "id": "L094-S2",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "A list in A1:B7 shows customers and cities. The same customer can appear in different cities. Remove only the rows where both the customer and the city repeat.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Customer",
+        "B1": "City",
+        "A2": "Amina",
+        "B2": "Leeds",
+        "A3": "Daniel",
+        "B3": "York",
+        "A4": "Amina",
+        "B4": "Leeds",
+        "A5": "Amina",
+        "B5": "Hull",
+        "A6": "Priya",
+        "B6": "York",
+        "A7": "Daniel",
+        "B7": "York"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "A1"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "A1",
+     "target_cells": [
+      "A2",
+      "B2",
+      "A3",
+      "B3",
+      "A4",
+      "B4",
+      "A5",
+      "B5",
+      "A6",
+      "B6",
+      "A7",
+      "B7"
+     ],
+     "accepted_values": {
+      "A2": "Amina",
+      "B2": "Leeds",
+      "A3": "Daniel",
+      "B3": "York",
+      "A4": "Amina",
+      "B4": "Hull",
+      "A5": "Priya",
+      "B5": "York",
+      "A6": "",
+      "B6": "",
+      "A7": "",
+      "B7": ""
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null
+    },
+    "hints": [
+     "Two columns together decide what a repeat is. Where do you choose them?",
+     "Select A1:B7 and choose Data > Remove Duplicates. Keep both Customer and City ticked, so a row repeats only when both match.",
+     "Select A1:B7, open Data > Remove Duplicates, tick My data has headers, keep both columns ticked, and press OK. Four rows remain."
+    ],
+    "explanation": "With both columns ticked, only rows that match in both are removed, so Amina in Hull stays.",
+    "common_mistakes": [
+     {
+      "pattern": "A5=Amina",
+      "message": "Too many rows were removed or kept. Keep both columns ticked so Amina in Hull stays."
+     },
+     {
+      "pattern": "A6=Daniel",
+      "message": "A repeated row is still there. Keep both Customer and City ticked."
+     }
+    ],
+    "engine_support": "menu_only"
+   },
+   {
+    "id": "L094-S3",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "A sign-up list in A1:C6 holds emails, names and scores. Keep only the first row for each email address, even if the name or score differs.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Email",
+        "B1": "Name",
+        "C1": "Score",
+        "A2": "a@x.com",
+        "B2": "Amina",
+        "C2": 80,
+        "A3": "b@x.com",
+        "B3": "Daniel",
+        "C3": 70,
+        "A4": "a@x.com",
+        "B4": "Amina R.",
+        "C4": 90,
+        "A5": "c@x.com",
+        "B5": "Priya",
+        "C5": 60,
+        "A6": "b@x.com",
+        "B6": "Daniel",
+        "C6": 75
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "A1"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "A1",
+     "target_cells": [
+      "A2",
+      "B2",
+      "C2",
+      "A3",
+      "B3",
+      "C3",
+      "A4",
+      "B4",
+      "C4",
+      "A5",
+      "B5",
+      "C5",
+      "A6",
+      "B6",
+      "C6"
+     ],
+     "accepted_values": {
+      "A2": "a@x.com",
+      "B2": "Amina",
+      "C2": 80,
+      "A3": "b@x.com",
+      "B3": "Daniel",
+      "C3": 70,
+      "A4": "c@x.com",
+      "B4": "Priya",
+      "C4": 60,
+      "A5": "",
+      "B5": "",
+      "C5": "",
+      "A6": "",
+      "B6": "",
+      "C6": ""
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null
+    },
+    "hints": [
+     "Only one column should decide what a repeat is. Which one?",
+     "Select A1:C6 and choose Data > Remove Duplicates. Untick Name and Score, and leave only Email ticked, so the email alone decides.",
+     "Select A1:C6, open Data > Remove Duplicates, tick My data has headers, untick Name and Score so only Email is ticked, and press OK. Three rows remain."
+    ],
+    "explanation": "With only Email ticked, the second row for each address is deleted, whatever its name or score.",
+    "common_mistakes": [
+     {
+      "pattern": "A5=a@x.com",
+      "message": "A repeated email is still there. Tick only the Email column and run Remove Duplicates."
+     },
+     {
+      "pattern": "C3=90",
+      "message": "The wrong row was kept. Remove Duplicates keeps the first row for each email."
+     }
+    ],
+    "engine_support": "menu_only"
+   },
+   {
+    "id": "L094-S4",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "A stock list in A1:B7 has blank rows between the records. Delete the blank rows, so the records sit together under the header.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Qty",
+        "A2": "Pens",
+        "B2": 10,
+        "A4": "Paper",
+        "B4": 5,
+        "A6": "Ink",
+        "B6": 8,
+        "A7": "Tape",
+        "B7": 3
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "A1"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "A1",
+     "target_cells": [
+      "A2",
+      "B2",
+      "A3",
+      "B3",
+      "A4",
+      "B4",
+      "A5",
+      "B5",
+      "A6",
+      "B6",
+      "A7",
+      "B7"
+     ],
+     "accepted_values": {
+      "A2": "Pens",
+      "B2": 10,
+      "A3": "Paper",
+      "B3": 5,
+      "A4": "Ink",
+      "B4": 8,
+      "A5": "Tape",
+      "B5": 3,
+      "A6": "",
+      "B6": "",
+      "A7": "",
+      "B7": ""
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null
+    },
+    "hints": [
+     "Blank rows need a different tool. How can you select all the blanks at once?",
+     "Select A2:B7, choose Go To Special, pick Blanks, then delete the sheet rows from the Home tab. Only the blank rows are removed.",
+     "Select A2:B7. Press Home > Find & Select > Go To Special, choose Blanks, then Home > Delete > Delete Sheet Rows. The four records move up together."
+    ],
+    "explanation": "Go To Special selected only the blank cells, and Delete Sheet Rows removed their rows.",
+    "common_mistakes": [
+     {
+      "pattern": "A3=",
+      "message": "A blank row is still in the list. Select the blanks with Go To Special, then delete the sheet rows."
+     },
+     {
+      "pattern": "A2=",
+      "message": "Clearing the cells leaves the rows in place. Delete the sheet rows instead."
+     }
+    ],
+    "engine_support": "menu_only"
+   },
+   {
+    "id": "L094-S5",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "apply",
+    "prompt": "A name list in A1:A7 has repeats that hide behind a trailing space, and one repeat in different capitals. Clean the spaces, then remove the repeats, so each name appears once.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Name",
+        "A2": "Amina",
+        "A3": "Amina ",
+        "A4": "Daniel",
+        "A5": "daniel",
+        "A6": "Priya",
+        "A7": "Amina"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "A1"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "A1",
+     "target_cells": [
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7"
+     ],
+     "accepted_values": {
+      "A2": "Amina",
+      "A3": "Daniel",
+      "A4": "Priya",
+      "A5": "",
+      "A6": "",
+      "A7": ""
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null
+    },
+    "hints": [
+     "Remove Duplicates sees Amina and Amina with a space as different. What should happen first?",
+     "Remove the trailing spaces first, for example with Find and Replace or by trimming and pasting the values back. Then run Remove Duplicates. It ignores capitals.",
+     "Replace the trailing spaces with nothing using Find & Replace, then select A1:A7 and run Data > Remove Duplicates. Amina, Daniel and Priya remain."
+    ],
+    "explanation": "Cleaning the spaces first lets Remove Duplicates see the matches, and it already ignores capitals.",
+    "common_mistakes": [
+     {
+      "pattern": "A3=Amina",
+      "message": "Amina with a trailing space survived as a separate entry. Clean the spaces before you remove duplicates."
+     },
+     {
+      "pattern": "A4=daniel",
+      "message": "daniel and Daniel are the same to Remove Duplicates, so only one should remain. Run it after cleaning the spaces."
+     }
+    ],
+    "engine_support": "menu_only"
+   }
+  ]
+ },
+ {
+  "id": "L095",
+  "number": 95,
+  "track": "07-debug-clean",
+  "level": "advanced",
+  "title": "Conditional Formatting",
+  "version_badge": null,
+  "legacy_number": 71,
+  "estimated_minutes": 8,
+  "objectives": [
+   "By the end you can colour cells by a value, a word or a duplicate, and colour whole rows with a formula rule."
+  ],
+  "about": "Conditional formatting changes how a cell looks when a rule is true, so problems stand out without changing the data. You choose the cells, then a rule, then a format such as a red fill. Simple rules test a cell value: greater than a number, equal to a word, or duplicate values. A formula rule can colour a whole row. It must return TRUE or FALSE for the first row of the range. A $ before the column letter locks the column, so every cell in the row looks at the same cell. Rules update by themselves when the data changes. Use them to spot errors, duplicates and late items.",
+  "syntax": "Home > Conditional Formatting > Highlight Cells Rules · Duplicate Values · New Rule > Use a formula to determine which cells to format (Mac: Home > Conditional Formatting)",
+  "examples": [
+   {
+    "scenario": "A manager highlights large sales.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Sales",
+     "A2": "Pens",
+     "B2": 120,
+     "A3": "Paper",
+     "B3": 80,
+     "A4": "Ink",
+     "B4": 150
+    },
+    "start_cell": "B2",
+    "formula": "Select B2:B4, then Home > Conditional Formatting > Highlight Cells Rules > Greater Than > 100 > Light Red Fill",
+    "result": "B2 and B4 turn red",
+    "why": "Only the cells above 100 change colour."
+   },
+   {
+    "scenario": "A clerk highlights overdue invoices.",
+    "cells": {
+     "A1": "Invoice",
+     "B1": "Status",
+     "A2": "INV-1",
+     "B2": "Paid",
+     "A3": "INV-2",
+     "B3": "Overdue",
+     "A4": "INV-3",
+     "B4": "Open"
+    },
+    "start_cell": "B2",
+    "formula": "Select B2:B4, then Home > Conditional Formatting > Highlight Cells Rules > Equal To > Overdue > Light Red Fill",
+    "result": "B3 turns red",
+    "why": "The rule matches the word Overdue, whatever the capitals."
+   },
+   {
+    "scenario": "An analyst finds repeated order numbers.",
+    "cells": {
+     "A1": "Order",
+     "A2": 1001,
+     "A3": 1002,
+     "A4": 1001
+    },
+    "start_cell": "A2",
+    "formula": "Select A2:A4, then Home > Conditional Formatting > Highlight Cells Rules > Duplicate Values > OK",
+    "result": "A2 and A4 turn red",
+    "why": "Every cell whose value appears more than once is marked."
+   },
+   {
+    "scenario": "A coordinator colours a whole row from one column.",
+    "cells": {
+     "A1": "Invoice",
+     "B1": "Amount",
+     "C1": "Status",
+     "A2": "INV-1",
+     "B2": 120,
+     "C2": "Paid",
+     "A3": "INV-2",
+     "B3": 80,
+     "C3": "Overdue"
+    },
+    "start_cell": "A2",
+    "formula": "Select A2:C3, then Home > Conditional Formatting > New Rule > Use a formula, type =$C2=\"Overdue\", choose a red fill > OK",
+    "result": "A3, B3 and C3 turn red",
+    "why": "The $ locks column C, so every cell in the row looks at the status."
+   }
+  ],
+  "watch_out": [
+   "In a formula rule, write the formula for the first cell of the selected range. Excel adjusts it for the other cells.",
+   "Without a $ before the column, the rule shifts across the row. Use $C2 so every cell in the row looks at column C.",
+   "A rule changes only how cells look. The values stay the same, and filters and formulas do not read the colour."
+  ],
+  "recap": "You can now make problems stand out. Next, you will debug a SUM that gives the wrong total.",
+  "steps": [
+   {
+    "id": "L095-S1",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "Sales are in B2:B9. Highlight the sales that are above 100 with a red fill. A sale of exactly 100 must not be highlighted.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Sales",
+        "A2": "Pens",
+        "B2": 120,
+        "A3": "Paper",
+        "B3": 80,
+        "A4": "Ink",
+        "B4": 100,
+        "A5": "Tape",
+        "B5": 150,
+        "A6": "Glue",
+        "B6": 60,
+        "A7": "Pins",
+        "B7": 90,
+        "A8": "Clips",
+        "B8": 200,
+        "A9": "Tags",
+        "B9": 50
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "B2"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "B2",
+     "target_cells": [],
+     "accepted_values": {},
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null,
+     "expected_rules": [
+      {
+       "range": "B2:B9",
+       "type": "cell_value",
+       "operator": "greater_than",
+       "value": 100,
+       "format": {
+        "fill": "red"
+       }
+      }
+     ],
+     "expected_highlight": [
+      "B2",
+      "B5",
+      "B8"
+     ]
+    },
+    "hints": [
+     "Which Conditional Formatting rule compares a cell with a number?",
+     "Select B2:B9, then choose Home > Conditional Formatting > Highlight Cells Rules > Greater Than. Type 100 and pick a red fill.",
+     "Select B2:B9. Open Home > Conditional Formatting > Highlight Cells Rules > Greater Than, type 100, choose Light Red Fill, and press OK. The sales 120, 150 and 200 turn red."
+    ],
+    "explanation": "The Greater Than rule highlights only values above 100, so exactly 100 stays plain.",
+    "common_mistakes": [
+     {
+      "pattern": "range=A2:A9",
+      "message": "The rule is on the item names. Select the sales in B2:B9 first."
+     },
+     {
+      "pattern": "operator=greater_than_or_equal",
+      "message": "That also highlights 100. The task says above 100, so use Greater Than."
+     },
+     {
+      "pattern": "highlight=B4",
+      "message": "The sale of exactly 100 is highlighted. Use Greater Than, not Greater Than Or Equal To."
+     }
+    ],
+    "engine_support": "menu_only"
+   },
+   {
+    "id": "L095-S2",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "Invoice statuses are in B2:B7. Highlight every status that says Overdue with a red fill.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Invoice",
+        "B1": "Status",
+        "A2": "INV-1",
+        "B2": "Paid",
+        "A3": "INV-2",
+        "B3": "Overdue",
+        "A4": "INV-3",
+        "B4": "Paid",
+        "A5": "INV-4",
+        "B5": "Overdue",
+        "A6": "INV-5",
+        "B6": "Open",
+        "A7": "INV-6",
+        "B7": "Paid"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "B2"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "B2",
+     "target_cells": [],
+     "accepted_values": {},
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null,
+     "expected_rules": [
+      {
+       "range": "B2:B7",
+       "type": "cell_value",
+       "operator": "equal_to",
+       "value": "Overdue",
+       "format": {
+        "fill": "red"
+       }
+      }
+     ],
+     "expected_highlight": [
+      "B3",
+      "B5"
+     ]
+    },
+    "hints": [
+     "The rule compares a cell with a word. Which rule type fits?",
+     "Select B2:B7, then choose Home > Conditional Formatting > Highlight Cells Rules > Equal To. Type Overdue and pick a red fill.",
+     "Select B2:B7. Open Home > Conditional Formatting > Highlight Cells Rules > Equal To, type Overdue, choose Light Red Fill, and press OK. B3 and B5 turn red."
+    ],
+    "explanation": "The Equal To rule matches the word Overdue in the status column.",
+    "common_mistakes": [
+     {
+      "pattern": "range=A2:A7",
+      "message": "The rule is on the invoice numbers. Select the statuses in B2:B7 first."
+     },
+     {
+      "pattern": "value=Paid",
+      "message": "The rule highlights Paid instead of Overdue. Type Overdue in the rule."
+     },
+     {
+      "pattern": "highlight=",
+      "message": "Nothing is highlighted. Check that the rule is Equal To and the word is Overdue."
+     }
+    ],
+    "engine_support": "menu_only"
+   },
+   {
+    "id": "L095-S3",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "Order numbers are in A2:A9, and some were entered twice. Highlight every order number that appears more than once with a red fill.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Order",
+        "A2": 1001,
+        "A3": 1002,
+        "A4": 1003,
+        "A5": 1002,
+        "A6": 1004,
+        "A7": 1001,
+        "A8": 1005,
+        "A9": 1006
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "A2"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "A2",
+     "target_cells": [],
+     "accepted_values": {},
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null,
+     "expected_rules": [
+      {
+       "range": "A2:A9",
+       "type": "duplicate_values",
+       "format": {
+        "fill": "red"
+       }
+      }
+     ],
+     "expected_highlight": [
+      "A2",
+      "A3",
+      "A5",
+      "A7"
+     ]
+    },
+    "hints": [
+     "Excel has a built-in rule for repeated values. Where is it?",
+     "Select A2:A9, then choose Home > Conditional Formatting > Highlight Cells Rules > Duplicate Values. Keep Duplicate selected and pick a red fill.",
+     "Select A2:A9. Open Home > Conditional Formatting > Highlight Cells Rules > Duplicate Values, keep Duplicate, choose Light Red Fill, and press OK. Four cells turn red."
+    ],
+    "explanation": "The Duplicate Values rule marks every cell whose value appears more than once.",
+    "common_mistakes": [
+     {
+      "pattern": "type=unique_values",
+      "message": "That highlights the values that appear once. Choose Duplicate in the rule."
+     },
+     {
+      "pattern": "highlight=A3",
+      "message": "Both copies of each repeated value should be highlighted. Use the Duplicate Values rule."
+     },
+     {
+      "pattern": "range=A2",
+      "message": "The rule covers one cell only. Select A2:A9 first."
+     }
+    ],
+    "engine_support": "menu_only"
+   },
+   {
+    "id": "L095-S4",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "Invoices are in A2:C7 with the status in column C. Highlight the whole row, in columns A to C, for every invoice whose status is Overdue.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Invoice",
+        "B1": "Amount",
+        "C1": "Status",
+        "A2": "INV-1",
+        "B2": 120,
+        "C2": "Paid",
+        "A3": "INV-2",
+        "B3": 80,
+        "C3": "Overdue",
+        "A4": "INV-3",
+        "B4": 150,
+        "C4": "Paid",
+        "A5": "INV-4",
+        "B5": 60,
+        "C5": "Overdue",
+        "A6": "INV-5",
+        "B6": 90,
+        "C6": "Open",
+        "A7": "INV-6",
+        "B7": 200,
+        "C7": "Paid"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "A2"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "A2",
+     "target_cells": [],
+     "accepted_values": {},
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null,
+     "expected_rules": [
+      {
+       "range": "A2:C7",
+       "type": "formula",
+       "formula": "=$C2=\"Overdue\"",
+       "format": {
+        "fill": "red"
+       }
+      }
+     ],
+     "expected_highlight": [
+      "A3",
+      "B3",
+      "C3",
+      "A5",
+      "B5",
+      "C5"
+     ]
+    },
+    "hints": [
+     "A whole row must follow one column. Which kind of rule can look at another cell?",
+     "Select A2:C7, choose New Rule > Use a formula, and type a test for the status in column C. Lock the column with a $, and write it for row 2.",
+     "Select A2:C7. Open Home > Conditional Formatting > New Rule > Use a formula, type =$C2=\"Overdue\", choose a red fill, and press OK. Rows 3 and 5 turn red across A to C."
+    ],
+    "explanation": "The $ locks column C, so every cell in a row checks the same status.",
+    "common_mistakes": [
+     {
+      "pattern": "formula=C2=\"Overdue\"",
+      "message": "Without $, the rule shifts across the row and only column C highlights. Use $C2."
+     },
+     {
+      "pattern": "range=C2:C7",
+      "message": "Only the status column is formatted. Apply the rule to A2:C7 to colour the whole row."
+     },
+     {
+      "pattern": "formula=$C$2=\"Overdue\"",
+      "message": "Locking the row too makes every row look at C2. Lock only the column: $C2."
+     }
+    ],
+    "engine_support": "menu_only"
+   },
+   {
+    "id": "L095-S5",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "apply",
+    "prompt": "Sales are in A2:C8 with the amount in column C, and the target is in H1. Highlight the whole row, in columns A to C, whenever the amount is below the target. Use the cell H1, so the rule follows the target.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Rep",
+        "B1": "Region",
+        "C1": "Sales",
+        "G1": "Target",
+        "H1": 100,
+        "A2": "Amina",
+        "B2": "East",
+        "C2": 120,
+        "A3": "Daniel",
+        "B3": "West",
+        "C3": 80,
+        "A4": "Priya",
+        "B4": "North",
+        "C4": 100,
+        "A5": "Leila",
+        "B5": "South",
+        "C5": 150,
+        "A6": "Omar",
+        "B6": "East",
+        "C6": 60,
+        "A7": "Sofia",
+        "B7": "West",
+        "C7": 90,
+        "A8": "Yuki",
+        "B8": "North",
+        "C8": 200
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "A2"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "A2",
+     "target_cells": [],
+     "accepted_values": {},
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null,
+     "expected_rules": [
+      {
+       "range": "A2:C8",
+       "type": "formula",
+       "formula": "=$C2<$H$1",
+       "format": {
+        "fill": "red"
+       }
+      }
+     ],
+     "expected_highlight": [
+      "A3",
+      "B3",
+      "C3",
+      "A6",
+      "B6",
+      "C6",
+      "A7",
+      "B7",
+      "C7"
+     ]
+    },
+    "hints": [
+     "The target lives in a cell. How can the rule compare each amount with it, and stay on that cell?",
+     "Use a formula rule for A2:C8 that compares the amount in column C with H1. Lock the column of C and lock H1 completely, so neither moves.",
+     "Select A2:C8, open New Rule > Use a formula, type =$C2<$H$1, choose a red fill, and press OK. Rows 3, 6 and 7 turn red. The 100 in row 4 is equal to the target, so it stays plain."
+    ],
+    "explanation": "The $ locks column C and the target cell, so every row compares its own amount with H1.",
+    "common_mistakes": [
+     {
+      "pattern": "formula=$C2<H1",
+      "message": "Without $ before H1 the rule slides down and reads H2, H3 and so on. Lock it as $H$1."
+     },
+     {
+      "pattern": "formula=$C2<=$H$1",
+      "message": "An amount equal to the target is not below it. Use < and not <=."
+     },
+     {
+      "pattern": "formula=$C2<100",
+      "message": "Typing 100 ignores the target cell. Point the rule at $H$1, so it follows changes."
+     }
+    ],
+    "engine_support": "menu_only"
+   }
+  ]
+ },
+ {
+  "id": "L096",
+  "number": 96,
+  "track": "07-debug-clean",
+  "level": "advanced",
+  "title": "Debugging SUM Functions",
+  "version_badge": null,
+  "legacy_number": 78,
+  "estimated_minutes": 8,
+  "objectives": [
+   "By the end you can find why a SUM total is wrong when no error shows, and fix the range, the manual add or the double counting."
+  ],
+  "about": "A total can be wrong without showing an error. Four causes are common. The range stops one row short, so new rows are missed. A manual sum such as =B2+B3+B5 skips a cell. A subtotal row sits inside the range, so those amounts count twice. And text numbers are ignored. To debug, click the total and look at the range Excel highlights. Then compare the total with a quick estimate. SUMIF can leave subtotals out: =SUMIF(A2:A8,\"<>Subtotal\",B2:B8) adds every row whose label is not Subtotal. Fix the cause, not the number. Never type over a total.",
+  "syntax": "SUM(number1, [number2], ...) · SUMIF(range, \"<>Subtotal\", sum_range)",
+  "examples": [
+   {
+    "scenario": "A manager adds a list that grew by one row.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Amount",
+     "A2": "Pens",
+     "B2": 100,
+     "A3": "Paper",
+     "B3": 50,
+     "A4": "Ink",
+     "B4": 40,
+     "A5": "Tape",
+     "B5": 30,
+     "A6": "Glue",
+     "B6": 20
+    },
+    "start_cell": "D2",
+    "formula": "=SUM(B2:B5)",
+    "result": "220",
+    "why": "The range stops at B5, so the amount in B6 is missed. The total shows 220 and the true total is 240."
+   },
+   {
+    "scenario": "A clerk adds cells by hand and skips one.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Amount",
+     "A2": "Pens",
+     "B2": 100,
+     "A3": "Paper",
+     "B3": 50,
+     "A4": "Ink",
+     "B4": 40,
+     "A5": "Tape",
+     "B5": 30
+    },
+    "start_cell": "D2",
+    "formula": "=B2+B3+B5",
+    "result": "180",
+    "why": "B4 was left out by mistake. SUM over the range would not have skipped it."
+   },
+   {
+    "scenario": "An analyst totals a list that holds subtotal rows.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Amount",
+     "A2": "Pens",
+     "B2": 100,
+     "A3": "Paper",
+     "B3": 50,
+     "A4": "Subtotal",
+     "B4": "=SUM(B2:B3)"
+    },
+    "start_cell": "D2",
+    "formula": "=SUM(B2:B4)",
+    "result": "300",
+    "why": "The subtotal row is added on top of the items it already adds, so 150 is counted twice. The result is 300."
+   },
+   {
+    "scenario": "A supervisor leaves the subtotals out.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Amount",
+     "A2": "Pens",
+     "B2": 100,
+     "A3": "Paper",
+     "B3": 50,
+     "A4": "Subtotal",
+     "B4": "=SUM(B2:B3)"
+    },
+    "start_cell": "D2",
+    "formula": "=SUMIF(A2:A4,\"<>Subtotal\",B2:B4)",
+    "result": "150",
+    "why": "The criteria <>Subtotal skips the subtotal row, so the total is 150."
+   }
+  ],
+  "watch_out": [
+   "Click the total and look at the highlighted range. If it stops short of the data, the formula is the cause.",
+   "A total that includes subtotal rows counts those amounts twice. Leave the subtotal rows out of the sum.",
+   "Never type a number over a total to make it look right. Fix the formula, so it follows the data."
+  ],
+  "recap": "You can now find a wrong total without an error. Next, Show Formulas and Evaluate Formula let you see inside a sheet.",
+  "steps": [
+   {
+    "id": "L096-S1",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "A cost list was extended with a new row at the bottom, but the total in D2 did not change as much as expected. First select the cell that causes the problem. Then fix the sheet.",
+    "diagnose": {
+     "prompt": "Select the cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "D2"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=B6",
+       "message": "B6 is a correct amount. The total formula is what misses it."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Amount",
+        "D1": "Total",
+        "A2": "Pens",
+        "B2": 100,
+        "D2": "=SUM(B2:B5)",
+        "A3": "Paper",
+        "B3": 50,
+        "A4": "Ink",
+        "B4": 40,
+        "A5": "Tape",
+        "B5": 30,
+        "A6": "Glue",
+        "B6": 20
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 240
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "D2": "=SUM(B2:B6)"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B6": 50
+       },
+       "expect": {
+        "D2": 270
+       }
+      },
+      {
+       "change": {
+        "B2": 200
+       },
+       "expect": {
+        "D2": 340
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "Click D2 and look at the highlighted range. Does it reach the last amount?",
+     "The range stops at B5, so the newest amount in B6 is left out. Extend the range to the last row of the list.",
+     "Type =SUM(B2:B6) in D2. The range now covers every amount, and the total is 240."
+    ],
+    "explanation": "The range stopped one row short. Extending it to B6 adds the missing amount.",
+    "common_mistakes": [
+     {
+      "pattern": "D2==SUM(B2:B5)",
+      "message": "That is the original formula, and the range still stops at B5. Extend it to B6.",
+      "example_formula": "=SUM(B2:B5)",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUM(B2:B5)"
+      }
+     },
+     {
+      "pattern": "D2=240",
+      "message": "A typed total does not follow the data. Fix the formula.",
+      "example_formula": "240",
+      "cell": "D2",
+      "example_edits": {
+       "D2": 240
+      }
+     },
+     {
+      "pattern": "D2==SUM(B3:B6)",
+      "message": "That drops the first amount instead. Cover B2:B6.",
+      "example_formula": "=SUM(B3:B6)",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUM(B3:B6)"
+      }
+     }
+    ],
+    "engine_support": "supported"
+   },
+   {
+    "id": "L096-S2",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "A cost list adds its amounts by hand in D2, and the total looks too small. First select the cell that causes the problem. Then fix the sheet.",
+    "diagnose": {
+     "prompt": "Select the cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "D2"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=B4",
+       "message": "B4 is a correct amount. The total formula leaves it out."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Amount",
+        "D1": "Total",
+        "A2": "Pens",
+        "B2": 100,
+        "D2": "=B2+B3+B5+B6",
+        "A3": "Paper",
+        "B3": 50,
+        "A4": "Ink",
+        "B4": 40,
+        "A5": "Tape",
+        "B5": 30,
+        "A6": "Glue",
+        "B6": 20
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 240
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "D2": "=SUM(B2:B6)"
+      },
+      {
+       "D2": "=B2+B3+B4+B5+B6"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B4": 60
+       },
+       "expect": {
+        "D2": 260
+       }
+      },
+      {
+       "change": {
+        "B2": 200
+       },
+       "expect": {
+        "D2": 340
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "Which amount is missing from the formula?",
+     "The formula adds four cells by hand and skips B4. SUM over the whole range cannot skip a cell, and it also covers rows you add later.",
+     "Type =SUM(B2:B6) in D2. The range covers all five amounts, including B4, and the total is 240."
+    ],
+    "explanation": "A manual add skipped B4. SUM over the range includes every cell.",
+    "common_mistakes": [
+     {
+      "pattern": "D2==B2+B3+B5+B6",
+      "message": "That is the original formula, and it still skips B4. Use SUM over the whole range.",
+      "example_formula": "=B2+B3+B5+B6",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=B2+B3+B5+B6"
+      }
+     },
+     {
+      "pattern": "D2==B2+B3+B4+B5",
+      "message": "That drops B6 instead. Use SUM over B2:B6.",
+      "example_formula": "=B2+B3+B4+B5",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=B2+B3+B4+B5"
+      }
+     },
+     {
+      "pattern": "D2=240",
+      "message": "A typed total does not follow the data. Fix the formula.",
+      "example_formula": "240",
+      "cell": "D2",
+      "example_edits": {
+       "D2": 240
+      }
+     }
+    ],
+    "engine_support": "supported"
+   },
+   {
+    "id": "L096-S3",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "A stock list has a subtotal row after each group, and the grand total in D2 is far too high. First select a cell that causes the problem. Then fix the sheet.",
+    "diagnose": {
+     "prompt": "Select a cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "A4",
+       "B4",
+       "A7",
+       "B7",
+       "D2"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=B2",
+       "message": "B2 is a normal amount. The subtotal rows are counted twice in the total."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Amount",
+        "D1": "Grand total",
+        "A2": "Pens",
+        "B2": 100,
+        "D2": "=SUM(B2:B7)",
+        "A3": "Paper",
+        "B3": 50,
+        "A4": "Subtotal",
+        "B4": "=SUM(B2:B3)",
+        "A5": "Ink",
+        "B5": 80,
+        "A6": "Tape",
+        "B6": 20,
+        "A7": "Subtotal",
+        "B7": "=SUM(B5:B6)"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 250
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "D2": "=SUMIF(A2:A7,\"<>Subtotal\",B2:B7)"
+      },
+      {
+       "D2": "=SUMIFS(B2:B7,A2:A7,\"<>Subtotal\")"
+      },
+      {
+       "D2": "=SUM(B2:B7)-B4-B7"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B2": 120
+       },
+       "expect": {
+        "D2": 270
+       }
+      },
+      {
+       "change": {
+        "B6": 40
+       },
+       "expect": {
+        "D2": 270
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "The subtotals add the same items that the grand total also adds. How can the total skip those rows?",
+     "Add only the rows whose label is not Subtotal. SUMIF accepts the criteria <>Subtotal, where <> means not equal to.",
+     "Type =SUMIF(A2:A7,\"<>Subtotal\",B2:B7) in D2. It skips both subtotal rows, and the grand total is 250."
+    ],
+    "explanation": "The subtotal rows were counted twice. SUMIF with <>Subtotal leaves them out.",
+    "common_mistakes": [
+     {
+      "pattern": "D2==SUM(B2:B7)",
+      "message": "That is the original formula, and the subtotals are still counted twice. Leave them out.",
+      "example_formula": "=SUM(B2:B7)",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUM(B2:B7)"
+      }
+     },
+     {
+      "pattern": "D2==SUMIF(A2:A7,\"<>SUBTOTAL\")",
+      "message": "With no sum range, SUMIF tries to add the labels, which are text. Add the amounts range B2:B7.",
+      "example_formula": "=SUMIF(A2:A7,\"<>Subtotal\")",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUMIF(A2:A7,\"<>Subtotal\")"
+      }
+     },
+     {
+      "pattern": "D2=250",
+      "message": "A typed total does not follow the data. Fix the formula.",
+      "example_formula": "250",
+      "cell": "D2",
+      "example_edits": {
+       "D2": 250
+      }
+     },
+     {
+      "pattern": "D2==SUM(B2:B3)",
+      "message": "That covers only the first group. Add every item, and skip the subtotals.",
+      "example_formula": "=SUM(B2:B3)",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUM(B2:B3)"
+      }
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L096-S4",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "A Note column was inserted next to the amounts, and now the total in E2 shows 0. First select the cell that causes the problem. Then fix the sheet.",
+    "diagnose": {
+     "prompt": "Select the cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "E2"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=C2",
+       "message": "C2 holds a correct amount. The total formula still points at the old column."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Note",
+        "C1": "Amount",
+        "E1": "Total",
+        "A2": "Pens",
+        "B2": "ok",
+        "C2": 100,
+        "E2": "=SUM(B2:B6)",
+        "A3": "Paper",
+        "B3": "check",
+        "C3": 50,
+        "A4": "Ink",
+        "B4": "ok",
+        "C4": 40,
+        "A5": "Tape",
+        "B5": "late",
+        "C5": 30,
+        "A6": "Glue",
+        "B6": "ok",
+        "C6": 20
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "E2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "E2",
+     "target_cells": [
+      "E2"
+     ],
+     "accepted_values": {
+      "E2": 240
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "E2": "=SUM(C2:C6)"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "C2": 200
+       },
+       "expect": {
+        "E2": 340
+       }
+      },
+      {
+       "change": {
+        "C6": 70
+       },
+       "expect": {
+        "E2": 290
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "Which column holds the amounts now?",
+     "The inserted Note column holds text, so a SUM over it gives 0. Point the formula at the amounts column.",
+     "Type =SUM(C2:C6) in E2. The amounts moved to column C, and the total is 240."
+    ],
+    "explanation": "The formula still pointed at the notes column. Pointing it at the amounts fixes it.",
+    "common_mistakes": [
+     {
+      "pattern": "E2==SUM(B2:B6)",
+      "message": "That is the original formula and it adds the notes, which are text. Use the amounts column.",
+      "example_formula": "=SUM(B2:B6)",
+      "cell": "E2",
+      "example_edits": {
+       "E2": "=SUM(B2:B6)"
+      }
+     },
+     {
+      "pattern": "E2==SUM(C2:C5)",
+      "message": "That stops at C5 and misses the last amount. Cover C2:C6.",
+      "example_formula": "=SUM(C2:C5)",
+      "cell": "E2",
+      "example_edits": {
+       "E2": "=SUM(C2:C5)"
+      }
+     },
+     {
+      "pattern": "E2=240",
+      "message": "A typed total does not follow the data. Fix the formula.",
+      "example_formula": "240",
+      "cell": "E2",
+      "example_edits": {
+       "E2": 240
+      }
+     }
+    ],
+    "engine_support": "supported"
+   },
+   {
+    "id": "L096-S5",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "apply",
+    "prompt": "A stock list has subtotal rows, and two new items were added at the bottom. The grand total in D2 is wrong. First select the cell that causes the problem. Then fix the sheet.",
+    "diagnose": {
+     "prompt": "Select the cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "D2"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=B8",
+       "message": "B8 is a correct amount. The grand total formula misses it."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Amount",
+        "D1": "Grand total",
+        "A2": "Pens",
+        "B2": 100,
+        "D2": "=SUM(B2:B7)",
+        "A3": "Paper",
+        "B3": 50,
+        "A4": "Subtotal",
+        "B4": "=SUM(B2:B3)",
+        "A5": "Ink",
+        "B5": 80,
+        "A6": "Tape",
+        "B6": 20,
+        "A7": "Subtotal",
+        "B7": "=SUM(B5:B6)",
+        "A8": "Folders",
+        "B8": 60,
+        "A9": "Glue",
+        "B9": 30
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 340
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "D2": "=SUMIF(A2:A9,\"<>Subtotal\",B2:B9)"
+      },
+      {
+       "D2": "=SUMIFS(B2:B9,A2:A9,\"<>Subtotal\")"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B8": 80
+       },
+       "expect": {
+        "D2": 360
+       }
+      },
+      {
+       "change": {
+        "B2": 120
+       },
+       "expect": {
+        "D2": 360
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "This total has two problems. What does the range miss, and what does it count twice?",
+     "The range stops at row 7, so the new items are missed, and it includes the subtotal rows. Cover the whole list and leave out the rows labelled Subtotal.",
+     "Type =SUMIF(A2:A9,\"<>Subtotal\",B2:B9) in D2. It covers every row to 9 and skips the subtotals, so the grand total is 340."
+    ],
+    "explanation": "The range was too short and counted the subtotals. One SUMIF over the full list fixes both.",
+    "common_mistakes": [
+     {
+      "pattern": "D2==SUM(B2:B7)",
+      "message": "That is the original formula. It stops at row 7 and counts the subtotals.",
+      "example_formula": "=SUM(B2:B7)",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUM(B2:B7)"
+      }
+     },
+     {
+      "pattern": "D2==SUM(B2:B9)",
+      "message": "That covers every row but counts the subtotals twice. Leave them out.",
+      "example_formula": "=SUM(B2:B9)",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUM(B2:B9)"
+      }
+     },
+     {
+      "pattern": "D2==SUMIF(A2:A7,\"<>SUBTOTAL\",B2:B7)",
+      "message": "The range still stops at row 7 and misses Folders and Glue. Extend it to row 9.",
+      "example_formula": "=SUMIF(A2:A7,\"<>Subtotal\",B2:B7)",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUMIF(A2:A7,\"<>Subtotal\",B2:B7)"
+      }
+     },
+     {
+      "pattern": "D2=340",
+      "message": "A typed total does not follow the data. Fix the formula.",
+      "example_formula": "340",
+      "cell": "D2",
+      "example_edits": {
+       "D2": 340
+      }
+     }
+    ],
+    "engine_support": "needs_engine"
+   }
+  ]
+ },
+ {
+  "id": "L097",
+  "number": 97,
+  "track": "07-debug-clean",
+  "level": "advanced",
+  "title": "Show Formulas & Evaluate Formula",
+  "version_badge": null,
+  "legacy_number": null,
+  "estimated_minutes": 7,
+  "objectives": [
+   "By the end you can switch formulas into view, spot a typed number among formulas, and step through a formula to find the failing part."
+  ],
+  "about": "Two tools let you see inside a sheet. Show Formulas replaces every result with its formula, so you can spot a typed number where a formula should be. It also shows a formula that differs from its neighbours. Press Ctrl+` to switch it on and off, using the key under Esc. Evaluate Formula, on the Formulas tab, takes one formula apart. It shows the value of each part in turn, and you click Evaluate until the failing part appears. Use Show Formulas first to scan a whole sheet. Then use Evaluate Formula on one stubborn formula.",
+  "syntax": "Show Formulas: Ctrl+` (Mac: Ctrl+`), or Formulas > Formula Auditing > Show Formulas · Evaluate Formula: Formulas > Formula Auditing > Evaluate Formula",
+  "examples": [
+   {
+    "scenario": "A clerk switches the grid to formulas.",
+    "cells": {
+     "A1": "Qty",
+     "B1": "Price",
+     "C1": "Cost",
+     "A2": 5,
+     "B2": 4,
+     "C2": "=A2*B2"
+    },
+    "start_cell": "A1",
+    "formula": "Press Ctrl+`",
+    "result": "C2 shows =A2*B2 instead of 20",
+    "why": "Every result is replaced by its formula. Press the same shortcut again to switch back."
+   },
+   {
+    "scenario": "An auditor scans a column for a typed number.",
+    "cells": {
+     "A1": "Qty",
+     "B1": "Price",
+     "C1": "Cost",
+     "A2": 5,
+     "B2": 4,
+     "C2": "=A2*B2",
+     "A3": 3,
+     "B3": 6,
+     "C3": 18,
+     "A4": 2,
+     "B4": 8,
+     "C4": "=A4*B4"
+    },
+    "start_cell": "A1",
+    "formula": "Press Ctrl+` and read column C",
+    "result": "C3 shows 18, and C2 and C4 show formulas",
+    "why": "C3 shows 18 while its neighbours show formulas, so it was typed over."
+   },
+   {
+    "scenario": "An analyst takes a formula apart.",
+    "cells": {
+     "A1": "Code",
+     "B1": "Qty",
+     "A2": "P-9",
+     "B2": 3
+    },
+    "start_cell": "C2",
+    "formula": "Select C2, then Formulas > Evaluate Formula > Evaluate",
+    "result": "The lookup step turns into #N/A",
+    "why": "Each click replaces the underlined part with its value, until the part that returns #N/A appears."
+   },
+   {
+    "scenario": "A supervisor reads the evaluation order.",
+    "cells": {
+     "A1": "Code",
+     "B1": "Qty",
+     "A2": "P-9",
+     "B2": 3
+    },
+    "start_cell": "C2",
+    "formula": "Click Evaluate again and again",
+    "result": "The innermost part shows the error first",
+    "why": "Inner parts evaluate first, so the failing part is usually the innermost one that shows an error."
+   }
+  ],
+  "watch_out": [
+   "Show Formulas changes how the grid looks, not the data. Switch it off again before you print or share.",
+   "A cell that shows a typed number among formulas is a likely source of a wrong total.",
+   "Evaluate Formula steps through a formula but does not change it. Fix the cause in the sheet afterwards."
+  ],
+  "recap": "You can now see inside a sheet. Next, Trace Precedents and Dependents show how cells connect.",
+  "steps": [
+   {
+    "id": "L097-S1",
+    "type": "shortcut",
+    "surface": "capture",
+    "difficulty": "guided",
+    "prompt": "Press the shortcut that switches the grid between showing results and showing formulas.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Qty",
+        "B1": "Price",
+        "C1": "Cost",
+        "A2": 5,
+        "B2": 4,
+        "C2": "=A2*B2",
+        "A3": 3,
+        "B3": 6,
+        "C3": "=A3*B3"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "A1"
+    ],
+    "validation": {
+     "mode": "shortcut",
+     "start_cell": "A1",
+     "target_cells": [],
+     "accepted_values": {},
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null,
+     "accepted_chords": [
+      [
+       "Ctrl+`"
+      ]
+     ],
+     "mac_note": "Mac: Ctrl+` (to be verified)"
+    },
+    "hints": [
+     "It is a key combination with Ctrl and a key near the top left of the keyboard.",
+     "The key is the backtick, found under Esc on most keyboards. Hold Ctrl and press it.",
+     "Press Ctrl and the backtick key together. It is the key under Esc. On a Mac, it is Control and the same key."
+    ],
+    "explanation": "Ctrl+` toggles between showing results and showing formulas.",
+    "common_mistakes": [
+     {
+      "pattern": "chord=Ctrl+F",
+      "message": "That opens Find. Show Formulas is Ctrl with the backtick key under Esc."
+     },
+     {
+      "pattern": "chord=Ctrl+~",
+      "message": "The backtick and tilde share a key. Press Ctrl with that key, without Shift."
+     }
+    ],
+    "engine_support": "menu_only"
+   },
+   {
+    "id": "L097-S2",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "The cost column in D was meant to be all formulas, but one cell was typed over with a number. Show the formulas, then select the cell that holds a typed number.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Qty",
+        "C1": "Price",
+        "D1": "Cost",
+        "A2": "Pens",
+        "B2": 5,
+        "C2": 4,
+        "D2": "=B2*C2",
+        "A3": "Paper",
+        "B3": 3,
+        "C3": 6,
+        "D3": "=B3*C3",
+        "A4": "Ink",
+        "B4": 2,
+        "C4": 8,
+        "D4": 60,
+        "A5": "Tape",
+        "B5": 4,
+        "C5": 10,
+        "D5": "=B5*C5"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "A1"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "A1",
+     "target_cells": [],
+     "accepted_values": {},
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null,
+     "expected_view": {
+      "show_formulas": true
+     },
+     "expected_selection": [
+      "D4"
+     ]
+    },
+    "hints": [
+     "Which view shows every formula instead of its result?",
+     "Press Ctrl+` or choose Formulas > Show Formulas. Then look down column D for the cell that is not a formula.",
+     "Press Ctrl+` to show the formulas. D2, D3 and D5 show formulas, but D4 shows a plain 60. Click D4 to select it."
+    ],
+    "explanation": "Show Formulas made the typed 60 in D4 stand out among the formulas.",
+    "common_mistakes": [
+     {
+      "pattern": "selection=D2",
+      "message": "D2 is a formula. Look for the cell that shows a plain number."
+     },
+     {
+      "pattern": "show_formulas=false",
+      "message": "The formulas are not shown yet. Press Ctrl+` first, then select the typed number."
+     }
+    ],
+    "engine_support": "menu_only"
+   },
+   {
+    "id": "L097-S3",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "E2 shows #N/A. Take its formula apart step by step, find which input makes the lookup fail, and select the cell that holds that input.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Code",
+        "C1": "Qty",
+        "D1": "Price",
+        "E1": "Cost",
+        "G1": "Code",
+        "H1": "Price",
+        "A2": "Pens",
+        "B2": "P-9",
+        "C2": 5,
+        "D2": "=VLOOKUP(B2,$G$2:$H$4,2,FALSE)",
+        "E2": "=C2*D2",
+        "G2": "P-1",
+        "H2": 4,
+        "G3": "P-2",
+        "H3": 6,
+        "G4": "P-3",
+        "H4": 8
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "E2"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "E2",
+     "target_cells": [],
+     "accepted_values": {},
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null,
+     "expected_selection": [
+      "B2"
+     ]
+    },
+    "hints": [
+     "Which tool shows each part of a formula one step at a time?",
+     "Select E2 and choose Formulas > Evaluate Formula. Click Evaluate until a part shows #N/A, and note which cell it reads.",
+     "Select D2, open Formulas > Evaluate Formula and click Evaluate. The lookup returns #N/A for the code in B2, because P-9 is not in the table. Select B2."
+    ],
+    "explanation": "Evaluate Formula showed that the lookup fails on the code in B2, which is not in the price table.",
+    "common_mistakes": [
+     {
+      "pattern": "selection=E2",
+      "message": "E2 only passes the error on. Evaluate the price formula and select the cell it fails on."
+     },
+     {
+      "pattern": "selection=G2",
+      "message": "The price table is fine. The code in the order is what the lookup cannot find."
+     }
+    ],
+    "engine_support": "menu_only"
+   },
+   {
+    "id": "L097-S4",
+    "type": "shortcut",
+    "surface": "capture",
+    "difficulty": "independent",
+    "prompt": "Press the shortcut to show the formulas, then press the same shortcut again to hide them.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Qty",
+        "B1": "Price",
+        "C1": "Cost",
+        "A2": 5,
+        "B2": 4,
+        "C2": "=A2*B2",
+        "A3": 3,
+        "B3": 6,
+        "C3": "=A3*B3"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "A1"
+    ],
+    "validation": {
+     "mode": "shortcut",
+     "start_cell": "A1",
+     "target_cells": [],
+     "accepted_values": {},
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null,
+     "accepted_chords": [
+      [
+       "Ctrl+`",
+       "Ctrl+`"
+      ]
+     ],
+     "mac_note": "Mac: Ctrl+` twice (to be verified)"
+    },
+    "hints": [
+     "The same shortcut turns the view on and then off. How many presses is that?",
+     "Press Ctrl with the backtick key once to show formulas, then press it once more to hide them.",
+     "Press Ctrl and the backtick key, then press the same combination again. The first shows formulas, the second restores the results."
+    ],
+    "explanation": "The shortcut is a toggle, so pressing it twice returns to the normal view.",
+    "common_mistakes": [
+     {
+      "pattern": "chords=Ctrl+`",
+      "message": "One press only shows the formulas. Press it again to hide them."
+     },
+     {
+      "pattern": "chords=Ctrl+`,Ctrl+`,Ctrl+`",
+      "message": "Three presses leave the formulas showing. Press it twice."
+     }
+    ],
+    "engine_support": "menu_only"
+   },
+   {
+    "id": "L097-S5",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "apply",
+    "prompt": "The totals in row 6 were meant to be formulas, but one total was typed in by hand and no longer follows the data. Show the formulas and select the typed total.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Region",
+        "B1": "Q1",
+        "C1": "Q2",
+        "D1": "Q3",
+        "E1": "Q4",
+        "A2": "East",
+        "B2": 100,
+        "C2": 120,
+        "D2": 90,
+        "E2": 110,
+        "A3": "West",
+        "B3": 80,
+        "C3": 70,
+        "D3": 100,
+        "E3": 90,
+        "A4": "North",
+        "B4": 60,
+        "C4": 90,
+        "D4": 80,
+        "E4": 70,
+        "A5": "South",
+        "B5": 120,
+        "C5": 100,
+        "D5": 110,
+        "E5": 130,
+        "A6": "Total",
+        "B6": "=SUM(B2:B5)",
+        "C6": "=SUM(C2:C5)",
+        "D6": 380,
+        "E6": "=SUM(E2:E5)"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "A1"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "A1",
+     "target_cells": [],
+     "accepted_values": {},
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null,
+     "expected_view": {
+      "show_formulas": true
+     },
+     "expected_selection": [
+      "D6"
+     ]
+    },
+    "hints": [
+     "Scan the totals row once the formulas are showing. Which total is not a formula?",
+     "Press Ctrl+`, then read row 6. Three totals show SUM formulas, and one shows a plain number.",
+     "Press Ctrl+` and look at row 6. B6, C6 and E6 show SUM formulas, and D6 shows a plain 380. Click D6 to select it."
+    ],
+    "explanation": "The typed 380 in D6 stands out among the SUM formulas in row 6.",
+    "common_mistakes": [
+     {
+      "pattern": "selection=B6",
+      "message": "B6 is a SUM formula. Look for the total that shows a plain number."
+     },
+     {
+      "pattern": "show_formulas=false",
+      "message": "The formulas are not shown yet. Press Ctrl+` first."
+     }
+    ],
+    "engine_support": "menu_only"
+   }
+  ]
+ },
+ {
+  "id": "L098",
+  "number": 98,
+  "track": "07-debug-clean",
+  "level": "advanced",
+  "title": "Trace Precedents & Dependents",
+  "version_badge": null,
+  "legacy_number": null,
+  "estimated_minutes": 7,
+  "objectives": [
+   "By the end you can show where a result comes from, show what a cell feeds, and use the arrows to find a bad input."
+  ],
+  "about": "Trace Precedents and Trace Dependents draw arrows on the sheet. Precedents are the cells a formula reads, so tracing them shows where a result comes from. Dependents are the cells that read the selected cell, so tracing them shows what will change if you edit it. Select a cell, then choose Formulas > Trace Precedents or Trace Dependents. Click again to follow the chain one more level. Remove Arrows clears them. Use precedents to find the source of a wrong number. Use dependents to check the impact before you change an input.",
+  "syntax": "Formulas > Formula Auditing > Trace Precedents · Trace Dependents · Remove Arrows (Mac: Formulas > Trace Precedents)",
+  "examples": [
+   {
+    "scenario": "A clerk traces where a cost comes from.",
+    "cells": {
+     "A1": "Qty",
+     "B1": "Price",
+     "C1": "Cost",
+     "A2": 5,
+     "B2": 4,
+     "C2": "=A2*B2"
+    },
+    "start_cell": "C2",
+    "formula": "Select C2, then Formulas > Trace Precedents",
+    "result": "Arrows from A2 and B2 point to C2",
+    "why": "Arrows run from A2 and B2 to C2, because the formula reads them."
+   },
+   {
+    "scenario": "An analyst checks what a tax rate feeds.",
+    "cells": {
+     "A1": "Net",
+     "B1": "Tax",
+     "A2": 100,
+     "B2": "=A2*$D$1",
+     "A3": 200,
+     "B3": "=A3*$D$1",
+     "C1": "Rate",
+     "D1": 0.1
+    },
+    "start_cell": "D1",
+    "formula": "Select D1, then Formulas > Trace Dependents",
+    "result": "Arrows from D1 point to B2 and B3",
+    "why": "Arrows run from D1 to every cell that reads the rate."
+   },
+   {
+    "scenario": "A supervisor follows the chain one more level.",
+    "cells": {
+     "A1": "Qty",
+     "B1": "Price",
+     "C1": "Cost",
+     "D1": "Total",
+     "A2": 5,
+     "B2": 4,
+     "C2": "=A2*B2",
+     "D2": "=C2"
+    },
+    "start_cell": "D2",
+    "formula": "Select D2, then click Trace Precedents twice",
+    "result": "Arrows from C2 to D2, then from A2 and B2 to C2",
+    "why": "The first click shows C2. The second click shows A2 and B2, which feed C2."
+   },
+   {
+    "scenario": "A clerk clears the arrows.",
+    "cells": {
+     "A1": "Qty",
+     "B1": "Price",
+     "C1": "Cost",
+     "A2": 5,
+     "B2": 4,
+     "C2": "=A2*B2"
+    },
+    "start_cell": "C2",
+    "formula": "Formulas > Remove Arrows",
+    "result": "The sheet shows no arrows",
+    "why": "All the trace arrows disappear. The data and formulas are unchanged."
+   }
+  ],
+  "watch_out": [
+   "Precedents are the inputs of a formula. Dependents are the cells that use a cell. Do not mix them up.",
+   "The arrows disappear if you edit the sheet. Trace again after a change.",
+   "A cell with no arrow from an input may use a typed number instead of the input."
+  ],
+  "recap": "You can now follow how cells connect. Next, circular references, where a formula depends on itself.",
+  "steps": [
+   {
+    "id": "L098-S1",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "Cell D2 works out a cost. Show the arrows that point to D2 from the cells it reads.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Qty",
+        "C1": "Price",
+        "D1": "Cost",
+        "A2": "Pens",
+        "B2": 5,
+        "C2": 4,
+        "D2": "=B2*C2"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "D2",
+     "target_cells": [],
+     "accepted_values": {},
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null,
+     "expected_traces": [
+      {
+       "type": "precedents",
+       "cell": "D2"
+      }
+     ],
+     "expected_selection": [
+      "D2"
+     ]
+    },
+    "hints": [
+     "The cells a formula reads are its inputs. Which trace command shows them?",
+     "Select D2, then choose Formulas > Trace Precedents. Arrows run from the cells D2 reads.",
+     "Click D2 and choose Formulas > Trace Precedents. Arrows appear from B2 and C2 to D2."
+    ],
+    "explanation": "Trace Precedents drew arrows from the inputs, B2 and C2, to D2.",
+    "common_mistakes": [
+     {
+      "pattern": "traces=dependents D2",
+      "message": "Dependents show what reads D2. You need the cells D2 reads, so choose Trace Precedents."
+     },
+     {
+      "pattern": "selection=B2",
+      "message": "Select D2, the cell whose inputs you want to see, before tracing."
+     }
+    ],
+    "engine_support": "menu_only"
+   },
+   {
+    "id": "L098-S2",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "The tax rate is in H1. Show the arrows that point from H1 to every cell that uses it.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Net",
+        "C1": "Tax",
+        "G1": "Tax rate",
+        "H1": 0.1,
+        "A2": "Pens",
+        "B2": 100,
+        "C2": "=B2*$H$1",
+        "A3": "Paper",
+        "B3": 200,
+        "C3": "=B3*$H$1",
+        "A4": "Ink",
+        "B4": 300,
+        "C4": "=B4*$H$1"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "H1"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "H1",
+     "target_cells": [],
+     "accepted_values": {},
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null,
+     "expected_traces": [
+      {
+       "type": "dependents",
+       "cell": "H1"
+      }
+     ],
+     "expected_selection": [
+      "H1"
+     ]
+    },
+    "hints": [
+     "You want the cells that read H1. Which trace command shows them?",
+     "Select H1, then choose Formulas > Trace Dependents. Arrows run from H1 to every cell that reads it.",
+     "Click H1 and choose Formulas > Trace Dependents. Arrows appear from H1 to C2, C3 and C4."
+    ],
+    "explanation": "Trace Dependents showed that the rate in H1 feeds all three tax cells.",
+    "common_mistakes": [
+     {
+      "pattern": "traces=precedents H1",
+      "message": "Precedents show what H1 reads, which is nothing. Choose Trace Dependents."
+     },
+     {
+      "pattern": "selection=C2",
+      "message": "Select H1, the cell whose users you want to see, before tracing."
+     }
+    ],
+    "engine_support": "menu_only"
+   },
+   {
+    "id": "L098-S3",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "The total in E2 looks too small. Show where E2 gets its numbers from, then select the amount that is stored as text.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Amount",
+        "C1": "",
+        "D1": "",
+        "E1": "Total",
+        "A2": "Pens",
+        "B2": 100,
+        "E2": "=SUM(B2:B5)",
+        "A3": "Paper",
+        "B3": 50,
+        "A4": "Ink",
+        "B4": "40",
+        "A5": "Tape",
+        "B5": 30
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "E2"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "E2",
+     "target_cells": [],
+     "accepted_values": {},
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null,
+     "expected_traces": [
+      {
+       "type": "precedents",
+       "cell": "E2"
+      }
+     ],
+     "expected_selection": [
+      "B4"
+     ]
+    },
+    "hints": [
+     "Trace where the total gets its numbers. Which amount looks different from the others?",
+     "Select E2 and choose Trace Precedents to see the range it adds. Then find the amount stored as text, which is left-aligned.",
+     "Select E2, choose Formulas > Trace Precedents to see B2:B5, then click B4, the left-aligned 40 that SUM ignores."
+    ],
+    "explanation": "The arrows showed the amounts E2 adds, and B4 holds a text number that SUM skips.",
+    "common_mistakes": [
+     {
+      "pattern": "selection=E2",
+      "message": "E2 is the total. Select the amount it reads that is stored as text."
+     },
+     {
+      "pattern": "traces=",
+      "message": "No arrows are shown yet. Select E2 and choose Trace Precedents."
+     }
+    ],
+    "engine_support": "menu_only"
+   },
+   {
+    "id": "L098-S4",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "Show the arrows for the cells that D2 reads, and then clear them again so the sheet shows no arrows.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Qty",
+        "C1": "Price",
+        "D1": "Cost",
+        "A2": "Pens",
+        "B2": 5,
+        "C2": 4,
+        "D2": "=B2*C2"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "D2",
+     "target_cells": [],
+     "accepted_values": {},
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null,
+     "expected_traces": [],
+     "expected_selection": [
+      "D2"
+     ]
+    },
+    "hints": [
+     "The arrows are a temporary view. Which command clears them?",
+     "Trace the precedents of D2 first. Then choose Formulas > Remove Arrows to clear all arrows.",
+     "Select D2, choose Formulas > Trace Precedents, then Formulas > Remove Arrows. The sheet ends with no arrows."
+    ],
+    "explanation": "Remove Arrows clears the traces without changing any data.",
+    "common_mistakes": [
+     {
+      "pattern": "traces=precedents D2",
+      "message": "The arrows are still showing. Choose Formulas > Remove Arrows."
+     },
+     {
+      "pattern": "selection=B2",
+      "message": "Finish with D2 selected, the cell you traced."
+     }
+    ],
+    "engine_support": "menu_only"
+   },
+   {
+    "id": "L098-S5",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "apply",
+    "prompt": "Before changing the tax rate in H1, check which cells use it. One tax cell does not use H1 at all. Show the dependents of H1, then select the tax cell that has no arrow.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Net",
+        "C1": "Tax",
+        "G1": "Tax rate",
+        "H1": 0.1,
+        "A2": "Pens",
+        "B2": 100,
+        "C2": "=B2*$H$1",
+        "A3": "Paper",
+        "B3": 200,
+        "C3": "=B3*$H$1",
+        "A4": "Ink",
+        "B4": 300,
+        "C4": "=B4*0.1",
+        "A5": "Tape",
+        "B5": 400,
+        "C5": "=B5*$H$1"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "H1"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "H1",
+     "target_cells": [],
+     "accepted_values": {},
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null,
+     "expected_traces": [
+      {
+       "type": "dependents",
+       "cell": "H1"
+      }
+     ],
+     "expected_selection": [
+      "C4"
+     ]
+    },
+    "hints": [
+     "Trace what H1 feeds. Which tax cell is left out?",
+     "Select H1 and choose Trace Dependents. Arrows reach three of the four tax cells. Select the one without an arrow.",
+     "Select H1, then choose Formulas > Trace Dependents. Arrows reach C2, C3 and C5, but not C4, which multiplies by a typed 0.1. Click C4."
+    ],
+    "explanation": "C4 has no arrow from H1 because it uses a typed 0.1, so it would not follow a change in the rate.",
+    "common_mistakes": [
+     {
+      "pattern": "selection=C2",
+      "message": "C2 has an arrow from H1. Select the tax cell that has none."
+     },
+     {
+      "pattern": "traces=",
+      "message": "No arrows are shown yet. Select H1 and choose Trace Dependents."
+     }
+    ],
+    "engine_support": "menu_only"
+   }
+  ]
+ },
+ {
+  "id": "L099",
+  "number": 99,
+  "track": "07-debug-clean",
+  "level": "advanced",
+  "title": "Circular references",
+  "version_badge": null,
+  "legacy_number": null,
+  "estimated_minutes": 8,
+  "objectives": [
+   "By the end you can recognise a circular reference, find the formula that points back, and fix it."
+  ],
+  "about": "A circular reference is a formula that depends on its own result. It can be direct, such as a total typed inside its own range: =SUM(B2:B7) in B7. It can also be indirect, where two cells each wait for the other. Excel cannot finish the calculation, so it shows a warning, and the cell usually shows 0. The status bar names a cell in the loop. To fix one, follow the arrows with Trace Precedents and find the formula that points back. Then change the range or the reference, so the formula reads only cells that do not depend on it. A circular reference is almost always a mistake. Iterative calculation can allow one, but it is off by default.",
+  "syntax": "Formulas > Error Checking > Circular References · status bar: Circular References: B7 · =SUM(B2:B6), not =SUM(B2:B7), in B7",
+  "examples": [
+   {
+    "scenario": "A clerk types a total inside its own range.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Amount",
+     "A2": "Pens",
+     "B2": 100,
+     "A3": "Paper",
+     "B3": 50
+    },
+    "start_cell": "B4",
+    "formula": "=SUM(B2:B4)",
+    "result": "0, with a circular reference warning",
+    "why": "B4 is part of the range it adds, so it depends on itself."
+   },
+   {
+    "scenario": "An analyst makes tax depend on net, and net on tax.",
+    "cells": {
+     "A1": "Gross",
+     "B1": "Tax",
+     "C1": "Net",
+     "A2": 200,
+     "B2": "=C2*0.1"
+    },
+    "start_cell": "C2",
+    "formula": "=A2-B2",
+    "result": "0, with a circular reference warning",
+    "why": "B2 reads C2 and C2 reads B2, so each waits for the other."
+   },
+   {
+    "scenario": "A clerk fixes the total by shrinking the range.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Amount",
+     "A2": "Pens",
+     "B2": 100,
+     "A3": "Paper",
+     "B3": 50
+    },
+    "start_cell": "B4",
+    "formula": "=SUM(B2:B3)",
+    "result": "150",
+    "why": "The range now stops above B4, so the formula no longer reads itself."
+   },
+   {
+    "scenario": "A teacher averages a row that includes the average.",
+    "cells": {
+     "A1": "Test 1",
+     "B1": "Test 2",
+     "C1": "Test 3",
+     "D1": "Average",
+     "A2": 70,
+     "B2": 80,
+     "C2": 90
+    },
+    "start_cell": "D2",
+    "formula": "=AVERAGE(A2:D2)",
+    "result": "0, with a circular reference warning",
+    "why": "The range ends at D2, the cell that holds the formula."
+   }
+  ],
+  "watch_out": [
+   "Excel shows the warning when you open or edit the sheet. Dismissing it does not fix anything.",
+   "The cell in the loop often shows 0. A 0 total can be a circular reference, not a real zero.",
+   "Do not turn on iterative calculation to silence the warning. Fix the formula instead."
+  ],
+  "recap": "You can now find and fix formulas that depend on themselves. Next, the capstone: fix a broken sheet.",
+  "steps": [
+   {
+    "id": "L099-S1",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "A cost list totals its amounts in B7. Excel warns about a circular reference, and the total shows 0. First select the cell that causes the problem. Then fix it.",
+    "diagnose": {
+     "prompt": "Select the cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "B7"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=B2",
+       "message": "B2 is a normal amount. The total formula in B7 is the one that reads itself."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Amount",
+        "A2": "Pens",
+        "B2": 100,
+        "A3": "Paper",
+        "B3": 50,
+        "A4": "Ink",
+        "B4": 40,
+        "A5": "Tape",
+        "B5": 30,
+        "A6": "Glue",
+        "B6": 20,
+        "A7": "Total",
+        "B7": "=SUM(B2:B7)"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "B7"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "B7",
+     "target_cells": [
+      "B7"
+     ],
+     "accepted_values": {
+      "B7": 240
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "B7": "=SUM(B2:B6)"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B2": 200
+       },
+       "expect": {
+        "B7": 340
+       }
+      },
+      {
+       "change": {
+        "B5": 10
+       },
+       "expect": {
+        "B7": 220
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "Look at the range in B7. Does it include B7 itself?",
+     "The range ends at B7, which is the cell holding the formula, so the formula reads itself. End the range at the last amount, B6.",
+     "Type =SUM(B2:B6) in B7. The range stops above the total, so the loop is gone and the total is 240."
+    ],
+    "explanation": "The range included its own cell. Ending it at B6 removes the loop.",
+    "common_mistakes": [
+     {
+      "pattern": "B7==SUM(B2:B7)",
+      "message": "That is the original formula, and the range still includes B7. End it at B6.",
+      "example_formula": "=SUM(B2:B7)",
+      "cell": "B7",
+      "example_edits": {
+       "B7": "=SUM(B2:B7)"
+      }
+     },
+     {
+      "pattern": "B7==SUM(B2:B5)",
+      "message": "That stops one row early and misses the amount in B6. Cover B2:B6.",
+      "example_formula": "=SUM(B2:B5)",
+      "cell": "B7",
+      "example_edits": {
+       "B7": "=SUM(B2:B5)"
+      }
+     },
+     {
+      "pattern": "B7=240",
+      "message": "A typed total does not follow the data. Fix the formula.",
+      "example_formula": "240",
+      "cell": "B7",
+      "example_edits": {
+       "B7": 240
+      }
+     },
+     {
+      "pattern": "B7==B2+B3+B4+B5+B6+B7",
+      "message": "Adding B7 to itself is still circular. Leave B7 out.",
+      "example_formula": "=B2+B3+B4+B5+B6+B7",
+      "cell": "B7",
+      "example_edits": {
+       "B7": "=B2+B3+B4+B5+B6+B7"
+      }
+     }
+    ],
+    "engine_support": "supported"
+   },
+   {
+    "id": "L099-S2",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "A results sheet shows each student's average in column E. Excel warns about a circular reference, and the first average shows 0. First select the cell that causes the problem. Then fix it.",
+    "diagnose": {
+     "prompt": "Select the cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "E2"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=B2",
+       "message": "B2 is a normal score. The average formula in E2 is the one that reads itself."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Student",
+        "B1": "Test 1",
+        "C1": "Test 2",
+        "D1": "Test 3",
+        "E1": "Average",
+        "A2": "Amina",
+        "B2": 70,
+        "C2": 80,
+        "D2": 90,
+        "E2": "=AVERAGE(B2:E2)",
+        "A3": "Daniel",
+        "B3": 60,
+        "C3": 70,
+        "D3": 80,
+        "E3": "=AVERAGE(B3:D3)",
+        "A4": "Priya",
+        "B4": 90,
+        "C4": 100,
+        "D4": 80,
+        "E4": "=AVERAGE(B4:D4)"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "E2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "E2",
+     "target_cells": [
+      "E2"
+     ],
+     "accepted_values": {
+      "E2": 80
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "E2": "=AVERAGE(B2:D2)"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B2": 100
+       },
+       "expect": {
+        "E2": 90
+       }
+      },
+      {
+       "change": {
+        "D2": 60
+       },
+       "expect": {
+        "E2": 70
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "Compare the range in E2 with the ranges in E3 and E4. What differs?",
+     "The range in E2 ends at column E, the cell that holds the average, while the other rows stop at column D. Make E2 match them.",
+     "Type =AVERAGE(B2:D2) in E2. The range covers the three tests and stops before the average, so the result is 80."
+    ],
+    "explanation": "The average included its own cell. Ending the range at column D matches the other rows.",
+    "common_mistakes": [
+     {
+      "pattern": "E2==AVERAGE(B2:E2)",
+      "message": "That is the original formula, and the range still includes E2. End it at D2.",
+      "example_formula": "=AVERAGE(B2:E2)",
+      "cell": "E2",
+      "example_edits": {
+       "E2": "=AVERAGE(B2:E2)"
+      }
+     },
+     {
+      "pattern": "E2==AVERAGE(B2:C2)",
+      "message": "That leaves out Test 3. Cover B2:D2.",
+      "example_formula": "=AVERAGE(B2:C2)",
+      "cell": "E2",
+      "example_edits": {
+       "E2": "=AVERAGE(B2:C2)"
+      }
+     },
+     {
+      "pattern": "E2=80",
+      "message": "A typed average does not follow the scores. Fix the formula.",
+      "example_formula": "80",
+      "cell": "E2",
+      "example_edits": {
+       "E2": 80
+      }
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L099-S3",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "An invoice works out tax and net amount. Excel reports a circular reference between C2 and D2, and both cells show 0. The tax rate is in H1. First select the formula that points the wrong way. Then fix it.",
+    "diagnose": {
+     "prompt": "Select the formula that points the wrong way.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "C2"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=D2",
+       "message": "D2 is correct: net is gross minus tax. The tax formula in C2 is the one that reads the net."
+      },
+      {
+       "pattern": "selected=H1",
+       "message": "H1 is the tax rate and is fine. Look at the tax formula."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Gross",
+        "C1": "Tax",
+        "D1": "Net",
+        "G1": "Tax rate",
+        "H1": 0.1,
+        "A2": "Pens",
+        "B2": 200,
+        "C2": "=D2*$H$1",
+        "D2": "=B2-C2"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "C2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "C2",
+     "target_cells": [
+      "C2",
+      "D2"
+     ],
+     "accepted_values": {
+      "C2": 20,
+      "D2": 180
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "C2": "=B2*$H$1"
+      },
+      {
+       "C2": "=B2*H1"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B2": 300
+       },
+       "expect": {
+        "C2": 30,
+        "D2": 270
+       }
+      },
+      {
+       "change": {
+        "H1": 0.2
+       },
+       "expect": {
+        "C2": 40,
+        "D2": 160
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "Tax and net each wait for the other. Which one should start from the gross amount?",
+     "Tax is a share of the gross amount, so the tax formula should read B2 and the rate, not the net. Net can then read the tax.",
+     "Type =B2*$H$1 in C2. Tax now reads the gross amount, and net in D2 reads the tax. With gross 200 the tax is 20 and the net is 180."
+    ],
+    "explanation": "Tax read the net, and net read the tax. Starting tax from the gross amount breaks the loop.",
+    "common_mistakes": [
+     {
+      "pattern": "C2==D2*$H$1",
+      "message": "That is the original formula, and tax still reads the net. Start from the gross in B2.",
+      "example_formula": "=D2*$H$1",
+      "cell": "C2",
+      "example_edits": {
+       "C2": "=D2*$H$1"
+      }
+     },
+     {
+      "pattern": "C2==B2*0.1",
+      "message": "Typing the rate 0.1 works today but ignores H1. Point the formula at the rate cell.",
+      "example_formula": "=B2*0.1",
+      "cell": "C2",
+      "example_edits": {
+       "C2": "=B2*0.1"
+      }
+     },
+     {
+      "pattern": "D2==B2",
+      "message": "That breaks the net calculation without fixing the tax formula, which still reads D2.",
+      "example_formula": "=B2",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=B2"
+      }
+     }
+    ],
+    "engine_support": "supported"
+   },
+   {
+    "id": "L099-S4",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "A sales sheet shows each item's share of the total in column C. The total in B6 triggers a circular reference warning, and the shares show 0. First select the cell that causes the problem. Then fix it.",
+    "diagnose": {
+     "prompt": "Select the cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "B6"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=C2",
+       "message": "C2 is fine. It divides by the total, and the total in B6 is the cell that loops."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Sales",
+        "C1": "Share",
+        "A2": "Pens",
+        "B2": 100,
+        "C2": "=B2/$B$6",
+        "A3": "Paper",
+        "B3": 50,
+        "C3": "=B3/$B$6",
+        "A4": "Ink",
+        "B4": 30,
+        "C4": "=B4/$B$6",
+        "A5": "Tape",
+        "B5": 20,
+        "C5": "=B5/$B$6",
+        "A6": "Total",
+        "B6": "=SUM(B2:C5)"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "B6"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "B6",
+     "target_cells": [
+      "B6",
+      "C2"
+     ],
+     "accepted_values": {
+      "B6": 200,
+      "C2": 0.5
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "B6": "=SUM(B2:B5)"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B2": 200
+       },
+       "expect": {
+        "B6": 300,
+        "C2": 0.6666666667
+       }
+      },
+      {
+       "change": {
+        "B5": 70
+       },
+       "expect": {
+        "B6": 250,
+        "C2": 0.4
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "The total adds two columns. Which of them depends on the total itself?",
+     "The range B2:C5 includes the Share column, and the shares divide by the total, so the total reads itself through them. Add only the sales column.",
+     "Type =SUM(B2:B5) in B6. It adds only the sales, so the shares can divide by it, and the total is 200."
+    ],
+    "explanation": "The range included the Share column, which depends on the total. Adding only the sales breaks the loop.",
+    "common_mistakes": [
+     {
+      "pattern": "B6==SUM(B2:C5)",
+      "message": "That is the original formula, and the range still includes the Share column. Add only column B.",
+      "example_formula": "=SUM(B2:C5)",
+      "cell": "B6",
+      "example_edits": {
+       "B6": "=SUM(B2:C5)"
+      }
+     },
+     {
+      "pattern": "B6==SUM(B2:B6)",
+      "message": "That includes B6 itself. End the range at B5.",
+      "example_formula": "=SUM(B2:B6)",
+      "cell": "B6",
+      "example_edits": {
+       "B6": "=SUM(B2:B6)"
+      }
+     },
+     {
+      "pattern": "B6==SUM(B2:B4)",
+      "message": "That misses the Tape row. Cover B2:B5.",
+      "example_formula": "=SUM(B2:B4)",
+      "cell": "B6",
+      "example_edits": {
+       "B6": "=SUM(B2:B4)"
+      }
+     },
+     {
+      "pattern": "B6=200",
+      "message": "A typed total does not follow the data. Fix the formula.",
+      "example_formula": "200",
+      "cell": "B6",
+      "example_edits": {
+       "B6": 200
+      }
+     }
+    ],
+    "engine_support": "supported"
+   },
+   {
+    "id": "L099-S5",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "apply",
+    "prompt": "A quarterly sheet totals each quarter in row 5. All three totals trigger circular reference warnings. First select the first total. Then fix it, so that the same formula works across all three quarters.",
+    "diagnose": {
+     "prompt": "Select the first total.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "B5"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=B2",
+       "message": "B2 is a normal amount. The total formula in row 5 is the one that loops."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Q1",
+        "C1": "Q2",
+        "D1": "Q3",
+        "A2": "Pens",
+        "B2": 100,
+        "C2": 120,
+        "D2": 90,
+        "A3": "Paper",
+        "B3": 50,
+        "C3": 60,
+        "D3": 70,
+        "A4": "Ink",
+        "B4": 40,
+        "C4": 30,
+        "D4": 50,
+        "A5": "Total",
+        "B5": "=SUM(B2:B5)",
+        "C5": "=SUM(C2:C5)",
+        "D5": "=SUM(D2:D5)"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "B5"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "B5",
+     "target_cells": [
+      "B5"
+     ],
+     "accepted_values": {
+      "B5": 190
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "B5": "=SUM(B2:B4)"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B2": 200
+       },
+       "expect": {
+        "B5": 290
+       }
+      },
+      {
+       "change": {
+        "B4": 10
+       },
+       "expect": {
+        "B5": 160
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "B5",
+      "to": "D5",
+      "direction": "right",
+      "expect": {
+       "C5": 210,
+       "D5": 210
+      }
+     }
+    },
+    "hints": [
+     "Each total includes its own cell. Where should the range end, and which parts of it must move across?",
+     "End the range at row 4, above the total. Leave the column unlocked, so the formula adjusts when it is filled right to C5 and D5.",
+     "Type =SUM(B2:B4) in B5 and fill right to D5. Each total then adds its own column from row 2 to row 4."
+    ],
+    "explanation": "The range ended at row 5, the total row. Ending it at row 4 breaks the loop, and the unlocked column moves across.",
+    "common_mistakes": [
+     {
+      "pattern": "B5==SUM(B2:B5)",
+      "message": "That is the original formula, and the range still includes the total cell. End it at row 4.",
+      "example_formula": "=SUM(B2:B5)",
+      "cell": "B5",
+      "example_edits": {
+       "B5": "=SUM(B2:B5)"
+      }
+     },
+     {
+      "pattern": "B5==SUM($B$2:$B$4)",
+      "message": "Locking the column makes C5 and D5 repeat the Q1 total. Leave the column unlocked.",
+      "example_formula": "=SUM($B$2:$B$4)",
+      "cell": "B5",
+      "example_edits": {
+       "B5": "=SUM($B$2:$B$4)"
+      }
+     },
+     {
+      "pattern": "B5==SUM(B2:B3)",
+      "message": "That misses the Ink row. Cover B2:B4.",
+      "example_formula": "=SUM(B2:B3)",
+      "cell": "B5",
+      "example_edits": {
+       "B5": "=SUM(B2:B3)"
+      }
+     }
+    ],
+    "engine_support": "supported"
+   }
+  ]
+ },
+ {
+  "id": "L100",
+  "number": 100,
+  "track": "07-debug-clean",
+  "level": "advanced",
+  "title": "Fix a broken sheet",
+  "version_badge": null,
+  "legacy_number": null,
+  "estimated_minutes": 8,
+  "objectives": [
+   "By the end you can work through a broken sheet with a checklist, fix every cause, and prove the fixes hold when the inputs change."
+  ],
+  "about": "A broken sheet rarely announces itself, so work through the same checklist each time. First, read any error codes and trace them back to the first bad cell. Second, check that numbers are real numbers: ISNUMBER returns FALSE for a text number. Third, compare each total range with the data it should cover. Fourth, look for typed numbers where formulas belong, with Show Formulas or ISFORMULA. Fifth, look for circular reference warnings. Fix each cause in one place, then change an input and check that the answers follow. Fixing one problem can reveal the next. This lesson has no hints.",
+  "syntax": "ISNUMBER(value) · LEN(text)-LEN(TRIM(text)) · ISFORMULA(cell) · COUNTA(range)-COUNT(range)",
+  "examples": [
+   {
+    "scenario": "An auditor checks whether a quantity is a real number.",
+    "cells": {
+     "A1": "Qty",
+     "A2": "2"
+    },
+    "start_cell": "B2",
+    "formula": "=ISNUMBER(A2)",
+    "result": "FALSE",
+    "why": "The quantity is stored as text, so ISNUMBER returns FALSE."
+   },
+   {
+    "scenario": "A clerk looks for a hidden space in a code.",
+    "cells": {
+     "A1": "Code",
+     "A2": "P-102 "
+    },
+    "start_cell": "B2",
+    "formula": "=LEN(A2)-LEN(TRIM(A2))",
+    "result": "1",
+    "why": "The difference is the number of extra spaces. Here it is 1."
+   },
+   {
+    "scenario": "An analyst checks whether a cost was typed over.",
+    "cells": {
+     "A1": "Qty",
+     "B1": "Price",
+     "C1": "Cost",
+     "A2": 4,
+     "B2": 10,
+     "C2": 40
+    },
+    "start_cell": "D2",
+    "formula": "=ISFORMULA(C2)",
+    "result": "FALSE",
+    "why": "C2 holds a typed 40, not a formula, so ISFORMULA returns FALSE."
+   },
+   {
+    "scenario": "A supervisor counts the text numbers in a column.",
+    "cells": {
+     "A1": "Qty",
+     "A2": 5,
+     "A3": 3,
+     "A4": "2",
+     "A5": 4,
+     "A6": 6
+    },
+    "start_cell": "C2",
+    "formula": "=COUNTA(A2:A6)-COUNT(A2:A6)",
+    "result": "1",
+    "why": "COUNTA counts every filled cell and COUNT counts only real numbers, so the difference is 1."
+   }
+  ],
+  "watch_out": [
+   "Fix the root cause once, then change an input and check that the answers follow.",
+   "Several problems can hide behind one error. After you fix the first, the next may appear.",
+   "Never type over a result to make it match. The sheet will break the next time the data changes."
+  ],
+  "recap": "You can now take a broken sheet apart and put it right. Next comes the Track 07 checkpoint.",
+  "steps": [
+   {
+    "id": "L100-S1",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "A stock report prices each item from a table and totals the cost in E7. The total shows #N/A. First select the cell that causes the problem. Then fix the sheet.",
+    "diagnose": {
+     "prompt": "Select the cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "B3"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=E7",
+       "message": "E7 only passes the error on. Find where the lookup first fails."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Code",
+        "C1": "Qty",
+        "D1": "Price",
+        "E1": "Cost",
+        "G1": "Code",
+        "H1": "Price",
+        "A2": "Pens",
+        "B2": "P-101",
+        "C2": 5,
+        "D2": "=VLOOKUP(B2,$G$2:$H$6,2,FALSE)",
+        "E2": "=C2*D2",
+        "G2": "P-101",
+        "H2": 4,
+        "A3": "Paper",
+        "B3": "P-102 ",
+        "C3": 3,
+        "D3": "=VLOOKUP(B3,$G$2:$H$6,2,FALSE)",
+        "E3": "=C3*D3",
+        "G3": "P-102",
+        "H3": 6,
+        "A4": "Ink",
+        "B4": "P-103",
+        "C4": 2,
+        "D4": "=VLOOKUP(B4,$G$2:$H$6,2,FALSE)",
+        "E4": "=C4*D4",
+        "G4": "P-103",
+        "H4": 8,
+        "A5": "Tape",
+        "B5": "P-104",
+        "C5": 4,
+        "D5": "=VLOOKUP(B5,$G$2:$H$6,2,FALSE)",
+        "E5": "=C5*D5",
+        "G5": "P-104",
+        "H5": 10,
+        "A6": "Folders",
+        "B6": "P-105",
+        "C6": 6,
+        "D6": "=VLOOKUP(B6,$G$2:$H$6,2,FALSE)",
+        "E6": "=C6*D6",
+        "G6": "P-105",
+        "H6": 5,
+        "A7": "Total",
+        "C7": "=SUM(C2:C6)",
+        "E7": "=SUM(E2:E6)",
+        "A8": "Average cost",
+        "E8": "=AVERAGE(E2:E6)"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "B3"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "B3",
+     "target_cells": [
+      "D3",
+      "E3",
+      "E7"
+     ],
+     "accepted_values": {
+      "D3": 6,
+      "E3": 18,
+      "E7": 124
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "B3": "P-102"
+      },
+      {
+       "D3": "=VLOOKUP(TRIM(B3),$G$2:$H$6,2,FALSE)"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "H3": 7
+       },
+       "expect": {
+        "D3": 7,
+        "E3": 21,
+        "E7": 127
+       }
+      },
+      {
+       "change": {
+        "C3": 4
+       },
+       "expect": {
+        "D3": 6,
+        "E3": 24,
+        "E7": 130
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [],
+    "explanation": "A hidden space after P-102 stopped the lookup. Removing it, or trimming it in the lookup, gives the match.",
+    "common_mistakes": [
+     {
+      "pattern": "D3=6",
+      "message": "Typing 6 matches today but ignores the price table. Fix the code or the lookup.",
+      "example_formula": "6",
+      "cell": "D3",
+      "example_edits": {
+       "D3": 6
+      }
+     },
+     {
+      "pattern": "D3==VLOOKUP(B2,$G$2:$H$6,2,FALSE)",
+      "message": "That looks up the code in row 2, Pens, and returns its price. Row 3 needs its own code.",
+      "example_formula": "=VLOOKUP(B2,$G$2:$H$6,2,FALSE)",
+      "cell": "D3",
+      "example_edits": {
+       "D3": "=VLOOKUP(B2,$G$2:$H$6,2,FALSE)"
+      }
+     },
+     {
+      "pattern": "E3=18",
+      "message": "A typed cost leaves the price lookup broken. Fix the code or the lookup.",
+      "example_formula": "18",
+      "cell": "E3",
+      "example_edits": {
+       "E3": 18
+      }
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L100-S2",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "The same stock report adds the quantities in C7, but the total looks too small for the quantities listed. First select the cell that causes the problem. Then fix the sheet.",
+    "diagnose": {
+     "prompt": "Select the cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "C4"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=C7",
+       "message": "C7 adds what it can. One quantity is not a real number."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Code",
+        "C1": "Qty",
+        "D1": "Price",
+        "E1": "Cost",
+        "G1": "Code",
+        "H1": "Price",
+        "A2": "Pens",
+        "B2": "P-101",
+        "C2": 5,
+        "D2": "=VLOOKUP(B2,$G$2:$H$6,2,FALSE)",
+        "E2": "=C2*D2",
+        "G2": "P-101",
+        "H2": 4,
+        "A3": "Paper",
+        "B3": "P-102",
+        "C3": 3,
+        "D3": "=VLOOKUP(B3,$G$2:$H$6,2,FALSE)",
+        "E3": "=C3*D3",
+        "G3": "P-102",
+        "H3": 6,
+        "A4": "Ink",
+        "B4": "P-103",
+        "C4": "2",
+        "D4": "=VLOOKUP(B4,$G$2:$H$6,2,FALSE)",
+        "E4": "=C4*D4",
+        "G4": "P-103",
+        "H4": 8,
+        "A5": "Tape",
+        "B5": "P-104",
+        "C5": 4,
+        "D5": "=VLOOKUP(B5,$G$2:$H$6,2,FALSE)",
+        "E5": "=C5*D5",
+        "G5": "P-104",
+        "H5": 10,
+        "A6": "Folders",
+        "B6": "P-105",
+        "C6": 6,
+        "D6": "=VLOOKUP(B6,$G$2:$H$6,2,FALSE)",
+        "E6": "=C6*D6",
+        "G6": "P-105",
+        "H6": 5,
+        "A7": "Total",
+        "C7": "=SUM(C2:C6)",
+        "E7": "=SUM(E2:E6)",
+        "A8": "Average cost",
+        "E8": "=AVERAGE(E2:E6)"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "C4"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "C4",
+     "target_cells": [
+      "C7"
+     ],
+     "accepted_values": {
+      "C7": 20
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "C4": 2
+      },
+      {
+       "C7": "=SUMPRODUCT(--C2:C6)"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "C2": 8
+       },
+       "expect": {
+        "C7": 23
+       }
+      },
+      {
+       "change": {
+        "C3": 4
+       },
+       "expect": {
+        "C7": 21
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [],
+    "explanation": "The quantity 2 was stored as text, so SUM skipped it. Converting it brings it into the total.",
+    "common_mistakes": [
+     {
+      "pattern": "C7==SUM(C2:C6)",
+      "message": "That is the original formula, and SUM still skips the text quantity. Convert it.",
+      "example_formula": "=SUM(C2:C6)",
+      "cell": "C7",
+      "example_edits": {
+       "C7": "=SUM(C2:C6)"
+      }
+     },
+     {
+      "pattern": "C7=20",
+      "message": "A typed total does not follow the data. Fix the cause.",
+      "example_formula": "20",
+      "cell": "C7",
+      "example_edits": {
+       "C7": 20
+      }
+     },
+     {
+      "pattern": "C7==SUMPRODUCT(C2:C6)",
+      "message": "SUMPRODUCT on its own also skips text. Add -- to convert.",
+      "example_formula": "=SUMPRODUCT(C2:C6)",
+      "cell": "C7",
+      "example_edits": {
+       "C7": "=SUMPRODUCT(C2:C6)"
+      }
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L100-S3",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "When the Tape quantity in C5 changes, the Tape cost and the total do not move. First select the cell that causes the problem. Then fix the sheet.",
+    "diagnose": {
+     "prompt": "Select the cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "E5"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=E7",
+       "message": "E7 follows the costs correctly. The typed cost in E5 is what does not move."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Code",
+        "C1": "Qty",
+        "D1": "Price",
+        "E1": "Cost",
+        "G1": "Code",
+        "H1": "Price",
+        "A2": "Pens",
+        "B2": "P-101",
+        "C2": 5,
+        "D2": "=VLOOKUP(B2,$G$2:$H$6,2,FALSE)",
+        "E2": "=C2*D2",
+        "G2": "P-101",
+        "H2": 4,
+        "A3": "Paper",
+        "B3": "P-102",
+        "C3": 3,
+        "D3": "=VLOOKUP(B3,$G$2:$H$6,2,FALSE)",
+        "E3": "=C3*D3",
+        "G3": "P-102",
+        "H3": 6,
+        "A4": "Ink",
+        "B4": "P-103",
+        "C4": 2,
+        "D4": "=VLOOKUP(B4,$G$2:$H$6,2,FALSE)",
+        "E4": "=C4*D4",
+        "G4": "P-103",
+        "H4": 8,
+        "A5": "Tape",
+        "B5": "P-104",
+        "C5": 4,
+        "D5": "=VLOOKUP(B5,$G$2:$H$6,2,FALSE)",
+        "E5": 40,
+        "G5": "P-104",
+        "H5": 10,
+        "A6": "Folders",
+        "B6": "P-105",
+        "C6": 6,
+        "D6": "=VLOOKUP(B6,$G$2:$H$6,2,FALSE)",
+        "E6": "=C6*D6",
+        "G6": "P-105",
+        "H6": 5,
+        "A7": "Total",
+        "C7": "=SUM(C2:C6)",
+        "E7": "=SUM(E2:E6)",
+        "A8": "Average cost",
+        "E8": "=AVERAGE(E2:E6)"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "E5"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "E5",
+     "target_cells": [
+      "E5",
+      "E7"
+     ],
+     "accepted_values": {
+      "E5": 40,
+      "E7": 124
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "E5": "=C5*D5"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "C5": 5
+       },
+       "expect": {
+        "E5": 50,
+        "E7": 134
+       }
+      },
+      {
+       "change": {
+        "H5": 12
+       },
+       "expect": {
+        "E5": 48,
+        "E7": 132
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [],
+    "explanation": "The Tape cost was a typed 40. A formula makes it follow the quantity and the price.",
+    "common_mistakes": [
+     {
+      "pattern": "E5=40",
+      "message": "A typed 40 does not follow the quantity or the price. Use a formula.",
+      "example_formula": "40",
+      "cell": "E5",
+      "example_edits": {
+       "E5": 40
+      }
+     },
+     {
+      "pattern": "E5==C5*10",
+      "message": "Typing the price 10 ignores the price column. Multiply by D5.",
+      "example_formula": "=C5*10",
+      "cell": "E5",
+      "example_edits": {
+       "E5": "=C5*10"
+      }
+     },
+     {
+      "pattern": "E5==C5+D5",
+      "message": "The cost is quantity times price, not plus. Multiply the two.",
+      "example_formula": "=C5+D5",
+      "cell": "E5",
+      "example_edits": {
+       "E5": "=C5+D5"
+      }
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L100-S4",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "Excel warns about a circular reference in the stock report, and the average cost in E8 shows 0. First select the cell that causes the problem. Then fix the sheet.",
+    "diagnose": {
+     "prompt": "Select the cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "E8"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=E7",
+       "message": "E7 is the total and is fine. The average in E8 is the one that reads itself."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Code",
+        "C1": "Qty",
+        "D1": "Price",
+        "E1": "Cost",
+        "G1": "Code",
+        "H1": "Price",
+        "A2": "Pens",
+        "B2": "P-101",
+        "C2": 5,
+        "D2": "=VLOOKUP(B2,$G$2:$H$6,2,FALSE)",
+        "E2": "=C2*D2",
+        "G2": "P-101",
+        "H2": 4,
+        "A3": "Paper",
+        "B3": "P-102",
+        "C3": 3,
+        "D3": "=VLOOKUP(B3,$G$2:$H$6,2,FALSE)",
+        "E3": "=C3*D3",
+        "G3": "P-102",
+        "H3": 6,
+        "A4": "Ink",
+        "B4": "P-103",
+        "C4": 2,
+        "D4": "=VLOOKUP(B4,$G$2:$H$6,2,FALSE)",
+        "E4": "=C4*D4",
+        "G4": "P-103",
+        "H4": 8,
+        "A5": "Tape",
+        "B5": "P-104",
+        "C5": 4,
+        "D5": "=VLOOKUP(B5,$G$2:$H$6,2,FALSE)",
+        "E5": "=C5*D5",
+        "G5": "P-104",
+        "H5": 10,
+        "A6": "Folders",
+        "B6": "P-105",
+        "C6": 6,
+        "D6": "=VLOOKUP(B6,$G$2:$H$6,2,FALSE)",
+        "E6": "=C6*D6",
+        "G6": "P-105",
+        "H6": 5,
+        "A7": "Total",
+        "C7": "=SUM(C2:C6)",
+        "E7": "=SUM(E2:E6)",
+        "A8": "Average cost",
+        "E8": "=AVERAGE(E2:E8)"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "E8"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "E8",
+     "target_cells": [
+      "E8"
+     ],
+     "accepted_values": {
+      "E8": 24.8
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "E8": "=AVERAGE(E2:E6)"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "C2": 10
+       },
+       "expect": {
+        "E8": 28.8
+       }
+      },
+      {
+       "change": {
+        "C6": 2
+       },
+       "expect": {
+        "E8": 20.8
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [],
+    "explanation": "The average range ended on its own cell. Ending it at E6 removes the loop.",
+    "common_mistakes": [
+     {
+      "pattern": "E8==AVERAGE(E2:E8)",
+      "message": "That is the original formula, and the range still includes E8. End it at E6.",
+      "example_formula": "=AVERAGE(E2:E8)",
+      "cell": "E8",
+      "example_edits": {
+       "E8": "=AVERAGE(E2:E8)"
+      }
+     },
+     {
+      "pattern": "E8==AVERAGE(E2:E7)",
+      "message": "That includes the total in E7, which doubles the average. Stop at E6.",
+      "example_formula": "=AVERAGE(E2:E7)",
+      "cell": "E8",
+      "example_edits": {
+       "E8": "=AVERAGE(E2:E7)"
+      }
+     },
+     {
+      "pattern": "E8=24.8",
+      "message": "A typed average does not follow the data. Fix the formula.",
+      "example_formula": "24.8",
+      "cell": "E8",
+      "example_edits": {
+       "E8": 24.8
+      }
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L100-S5",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "apply",
+    "prompt": "You inherit a stock report that looks right but is wrong: the cost total shows #N/A, the quantity total is too small, the Tape cost does not follow its quantity, and the average warns about a circular reference. First select the cell where the chain of problems begins. Then fix every cause, so the report is correct and follows its inputs.",
+    "diagnose": {
+     "prompt": "Select the cell where the chain of problems begins.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "B3"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=E7",
+       "message": "E7 only passes an error on. Find where the lookup first fails."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Code",
+        "C1": "Qty",
+        "D1": "Price",
+        "E1": "Cost",
+        "G1": "Code",
+        "H1": "Price",
+        "A2": "Pens",
+        "B2": "P-101",
+        "C2": 5,
+        "D2": "=VLOOKUP(B2,$G$2:$H$6,2,FALSE)",
+        "E2": "=C2*D2",
+        "G2": "P-101",
+        "H2": 4,
+        "A3": "Paper",
+        "B3": "P-102 ",
+        "C3": 3,
+        "D3": "=VLOOKUP(B3,$G$2:$H$6,2,FALSE)",
+        "E3": "=C3*D3",
+        "G3": "P-102",
+        "H3": 6,
+        "A4": "Ink",
+        "B4": "P-103",
+        "C4": "2",
+        "D4": "=VLOOKUP(B4,$G$2:$H$6,2,FALSE)",
+        "E4": "=C4*D4",
+        "G4": "P-103",
+        "H4": 8,
+        "A5": "Tape",
+        "B5": "P-104",
+        "C5": 4,
+        "D5": "=VLOOKUP(B5,$G$2:$H$6,2,FALSE)",
+        "E5": 40,
+        "G5": "P-104",
+        "H5": 10,
+        "A6": "Folders",
+        "B6": "P-105",
+        "C6": 6,
+        "D6": "=VLOOKUP(B6,$G$2:$H$6,2,FALSE)",
+        "E6": "=C6*D6",
+        "G6": "P-105",
+        "H6": 5,
+        "A7": "Total",
+        "C7": "=SUM(C2:C6)",
+        "E7": "=SUM(E2:E5)",
+        "A8": "Average cost",
+        "E8": "=AVERAGE(E2:E8)"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "B3",
+     "C4",
+     "E5",
+     "E7",
+     "E8"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "B3",
+     "target_cells": [
+      "D3",
+      "C7",
+      "E5",
+      "E7",
+      "E8"
+     ],
+     "accepted_values": {
+      "D3": 6,
+      "C7": 20,
+      "E5": 40,
+      "E7": 124,
+      "E8": 24.8
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "B3": "P-102",
+       "C4": 2,
+       "E5": "=C5*D5",
+       "E7": "=SUM(E2:E6)",
+       "E8": "=AVERAGE(E2:E6)"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "C5": 5
+       },
+       "expect": {
+        "D3": 6,
+        "C7": 21,
+        "E5": 50,
+        "E7": 134,
+        "E8": 26.8
+       }
+      },
+      {
+       "change": {
+        "H3": 7
+       },
+       "expect": {
+        "D3": 7,
+        "C7": 20,
+        "E5": 40,
+        "E7": 127,
+        "E8": 25.4
+       }
+      },
+      {
+       "change": {
+        "C2": 8
+       },
+       "expect": {
+        "D3": 6,
+        "C7": 23,
+        "E5": 40,
+        "E7": 136,
+        "E8": 27.2
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [],
+    "explanation": "Five causes were hiding in one sheet: a hidden space, a text number, a typed cost, a total range that stopped short, and a circular average.",
+    "common_mistakes": [
+     {
+      "pattern": "E7==SUM(E2:E5)",
+      "message": "The cost total still stops at E5 and misses Folders in E6. Extend it to E6.",
+      "example_formula": "=SUM(E2:E5)",
+      "cell": "E7",
+      "example_edits": {
+       "E7": "=SUM(E2:E5)"
+      }
+     },
+     {
+      "pattern": "E5=40",
+      "message": "A typed cost does not follow the quantity. Use a formula.",
+      "example_formula": "40",
+      "cell": "E5",
+      "example_edits": {
+       "E5": 40
+      }
+     },
+     {
+      "pattern": "C4=2",
+      "message": "The quantity is still text, so SUM skips it. Enter it as a number.",
+      "example_formula": "2",
+      "cell": "C4",
+      "example_edits": {
+       "C4": "2"
+      }
+     },
+     {
+      "pattern": "E8==AVERAGE(E2:E8)",
+      "message": "The average still includes its own cell. End the range at E6.",
+      "example_formula": "=AVERAGE(E2:E8)",
+      "cell": "E8",
+      "example_edits": {
+       "E8": "=AVERAGE(E2:E8)"
+      }
+     },
+     {
+      "pattern": "B3=P-102 ",
+      "message": "The code still has the hidden space, so the lookup fails. Remove it.",
+      "example_formula": "P-102 ",
+      "cell": "B3",
+      "example_edits": {
+       "B3": "P-102 "
+      }
+     }
+    ],
+    "engine_support": "needs_engine"
+   }
+  ]
+ },
+ {
+  "id": "T07-CP",
+  "kind": "checkpoint",
+  "number": null,
+  "track": "07-debug-clean",
+  "level": "advanced",
+  "title": "Track 07 Checkpoint: Debug & clean",
+  "about": "Three problems, one per level. Passing a level unlocks the next. Easy has hints on, Medium offers a hint only after a wrong attempt, and Hard has no hints.",
+  "steps": [
+   {
+    "id": "T07-E",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "easy",
+    "prompt": "A cost list was imported, and the total in D2 shows 0 although every amount looks right. First select the cell that causes the problem. Then fix the sheet.",
+    "diagnose": {
+     "prompt": "Select a cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=D2",
+       "message": "D2 shows the 0, but the amounts are the cause."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Amount",
+        "D1": "Total",
+        "A2": "Pens",
+        "B2": "120",
+        "D2": "=SUM(B2:B6)",
+        "A3": "Paper",
+        "B3": "80",
+        "A4": "Ink",
+        "B4": "60",
+        "A5": "Tape",
+        "B5": "100",
+        "A6": "Glue",
+        "B6": "40"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 400
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "D2": "=SUMPRODUCT(--B2:B6)"
+      },
+      {
+       "D2": "=SUMPRODUCT(B2:B6*1)"
+      },
+      {
+       "B2": 120,
+       "B3": 80,
+       "B4": 60,
+       "B5": 100,
+       "B6": 40
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B2": 150
+       },
+       "expect": {
+        "D2": 430
+       }
+      },
+      {
+       "change": {
+        "B6": 10
+       },
+       "expect": {
+        "D2": 370
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "Every amount looks like a number, yet SUM gives 0. What could they really be?",
+     "The amounts are stored as text, so SUM skips them. Convert them, or let a formula convert the range with a double minus inside SUMPRODUCT.",
+     "Type =SUMPRODUCT(--B2:B6) in D2. The double minus turns each text amount into a real number, so the total is 400."
+    ],
+    "explanation": "The amounts were text, which SUM skips. Converting them gives the total.",
+    "common_mistakes": [
+     {
+      "pattern": "D2==SUM(B2:B6)",
+      "message": "That is the original formula, and SUM still skips the text amounts. Convert them.",
+      "example_formula": "=SUM(B2:B6)",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUM(B2:B6)"
+      }
+     },
+     {
+      "pattern": "D2=400",
+      "message": "A typed total does not follow the data. Fix the cause.",
+      "example_formula": "400",
+      "cell": "D2",
+      "example_edits": {
+       "D2": 400
+      }
+     },
+     {
+      "pattern": "D2==SUMPRODUCT(B2:B6)",
+      "message": "SUMPRODUCT on its own also skips text. Add -- to convert.",
+      "example_formula": "=SUMPRODUCT(B2:B6)",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUMPRODUCT(B2:B6)"
+      }
+     }
+    ],
+    "engine_support": "needs_engine",
+    "hints_policy": "always"
+   },
+   {
+    "id": "T07-M",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "medium",
+    "prompt": "An order sheet looks up each code's price, but the first row shows #N/A although its code is in the price table. First select the cell that causes the problem. Then fix the sheet.",
+    "diagnose": {
+     "prompt": "Select the cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "A2"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=C2",
+       "message": "C2 shows the error, but its formula is built like the others. The code it reads has a hidden problem."
+      },
+      {
+       "pattern": "selected=G4",
+       "message": "The price table is fine. The code typed in the order has a hidden problem."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Code",
+        "B1": "Qty",
+        "C1": "Price",
+        "F1": "Code",
+        "G1": "Price",
+        "A2": "P-103 ",
+        "B2": 2,
+        "C2": "=VLOOKUP(A2,$F$2:$G$8,2,FALSE)",
+        "F2": "P-101",
+        "G2": 4,
+        "A3": "P-101",
+        "B3": 5,
+        "C3": "=VLOOKUP(A3,$F$2:$G$8,2,FALSE)",
+        "F3": "P-102",
+        "G3": 6,
+        "A4": "P-107",
+        "B4": 3,
+        "C4": "=VLOOKUP(A4,$F$2:$G$8,2,FALSE)",
+        "F4": "P-103",
+        "G4": 8,
+        "F5": "P-104",
+        "G5": 10,
+        "F6": "P-105",
+        "G6": 5,
+        "F7": "P-106",
+        "G7": 7,
+        "F8": "P-107",
+        "G8": 9
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "C2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "C2",
+     "target_cells": [
+      "C2"
+     ],
+     "accepted_values": {
+      "C2": 8
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "C2": "=VLOOKUP(TRIM(A2),$F$2:$G$8,2,FALSE)"
+      },
+      {
+       "A2": "P-103"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "G4": 12
+       },
+       "expect": {
+        "C2": 12
+       }
+      },
+      {
+       "change": {
+        "B2": 4
+       },
+       "expect": {
+        "C2": 8
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "The code looks right. What could be hiding inside the cell?",
+     "A lookup needs an exact match, and a trailing space makes P-103 differ from the table. Retype the code, or trim it inside the lookup.",
+     "A2 holds P-103 with a space after it. Type =VLOOKUP(TRIM(A2),$F$2:$G$8,2,FALSE) in C2, or retype P-103 in A2."
+    ],
+    "explanation": "A hidden trailing space made the code differ from the table. Trimming it gives the match.",
+    "common_mistakes": [
+     {
+      "pattern": "C2==VLOOKUP(A2,$F$2:$G$8,2,FALSE)",
+      "message": "That is the original formula, and the hidden space still blocks the match. Trim the code or retype it.",
+      "example_formula": "=VLOOKUP(A2,$F$2:$G$8,2,FALSE)",
+      "cell": "C2",
+      "example_edits": {
+       "C2": "=VLOOKUP(A2,$F$2:$G$8,2,FALSE)"
+      }
+     },
+     {
+      "pattern": "C2=8",
+      "message": "Typing 8 ignores the price table. Fix the code or the lookup.",
+      "example_formula": "8",
+      "cell": "C2",
+      "example_edits": {
+       "C2": 8
+      }
+     },
+     {
+      "pattern": "C2==VLOOKUP(TRIM(A2),$F$2:$G$8,3,FALSE)",
+      "message": "Column 3 does not exist in a two-column table. The price is in column 2.",
+      "example_formula": "=VLOOKUP(TRIM(A2),$F$2:$G$8,3,FALSE)",
+      "cell": "C2",
+      "example_edits": {
+       "C2": "=VLOOKUP(TRIM(A2),$F$2:$G$8,3,FALSE)"
+      }
+     },
+     {
+      "pattern": "C2==TRIM(A2)",
+      "message": "That returns the cleaned code, not its price. Use it as the lookup value.",
+      "example_formula": "=TRIM(A2)",
+      "cell": "C2",
+      "example_edits": {
+       "C2": "=TRIM(A2)"
+      }
+     }
+    ],
+    "engine_support": "needs_engine",
+    "hints_policy": "after_wrong_attempt"
+   },
+   {
+    "id": "T07-H",
+    "type": "fix_formula",
+    "surface": "sheet",
+    "difficulty": "hard",
+    "prompt": "A stock list has a subtotal row after each group, and the grand total in D2 is far too high. The list is in A1:B12 and grows down to row 20. First select a cell that causes the problem. Then fix the sheet.",
+    "diagnose": {
+     "prompt": "Select a cell that causes the problem.",
+     "validation": {
+      "mode": "state",
+      "accepted_selection": [
+       "A4",
+       "B4",
+       "A7",
+       "B7",
+       "A10",
+       "B10"
+      ]
+     },
+     "common_mistakes": [
+      {
+       "pattern": "selected=D2",
+       "message": "D2 only shows the wrong total. The subtotal rows inside the list are the cause."
+      }
+     ]
+    },
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Amount",
+        "D1": "Grand total",
+        "A2": "Pens",
+        "B2": 100,
+        "D2": "=SUM(B2:B20)",
+        "A3": "Paper",
+        "B3": 50,
+        "A4": "Subtotal",
+        "B4": "=SUM(B2:B3)",
+        "A5": "Ink",
+        "B5": 80,
+        "A6": "Tape",
+        "B6": 20,
+        "A7": "Subtotal",
+        "B7": "=SUM(B5:B6)",
+        "A8": "Folders",
+        "B8": 60,
+        "A9": "Stapler",
+        "B9": 40,
+        "A10": "Subtotal",
+        "B10": "=SUM(B8:B9)",
+        "A11": "Glue",
+        "B11": 30,
+        "A12": "Marker",
+        "B12": 20
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 400
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      {
+       "D2": "=SUMIF(A2:A20,\"<>Subtotal\",B2:B20)"
+      },
+      {
+       "D2": "=SUMIFS(B2:B20,A2:A20,\"<>Subtotal\")"
+      }
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B2": 150
+       },
+       "expect": {
+        "D2": 450
+       }
+      },
+      {
+       "change": {
+        "A13": "Pens",
+        "B13": 50
+       },
+       "expect": {
+        "D2": 450
+       }
+      },
+      {
+       "change": {
+        "B8": 100
+       },
+       "expect": {
+        "D2": 440
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [],
+    "explanation": "The subtotal rows were counted twice. SUMIF with <>Subtotal leaves them out and still covers rows added later.",
+    "common_mistakes": [
+     {
+      "pattern": "D2==SUM(B2:B20)",
+      "message": "That is the original formula, and the subtotals are still counted twice. Leave them out.",
+      "example_formula": "=SUM(B2:B20)",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUM(B2:B20)"
+      }
+     },
+     {
+      "pattern": "D2==SUMIF(A2:A12,\"<>SUBTOTAL\",B2:B12)",
+      "message": "That stops at row 12, so rows added later are missed. Cover rows 2 to 20.",
+      "example_formula": "=SUMIF(A2:A12,\"<>Subtotal\",B2:B12)",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUMIF(A2:A12,\"<>Subtotal\",B2:B12)"
+      }
+     },
+     {
+      "pattern": "D2==SUMIF(A2:A20,\"<>SUBTOTAL\")",
+      "message": "With no sum range, SUMIF tries to add the labels, which are text. Add the amounts range.",
+      "example_formula": "=SUMIF(A2:A20,\"<>Subtotal\")",
+      "cell": "D2",
+      "example_edits": {
+       "D2": "=SUMIF(A2:A20,\"<>Subtotal\")"
+      }
+     },
+     {
+      "pattern": "D2=400",
+      "message": "A typed total does not follow the data. Fix the formula.",
+      "example_formula": "400",
+      "cell": "D2",
+      "example_edits": {
+       "D2": 400
+      }
+     }
+    ],
+    "engine_support": "needs_engine",
+    "hints_policy": "none"
+   }
+  ]
+ }
+]
