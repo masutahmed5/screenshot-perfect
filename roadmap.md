@@ -1,5 +1,9 @@
 # Tasks
 
+## Lesson loader extension
+- [x] Add missing shortcut and menu-state aliases without changing canonical formats, lesson files, or graders; preserve cells, rules/highlights, traces, selection/view and future expected-state metadata.
+- [x] Verify all 91 previously valid lessons are unchanged; 98 lessons now load, including nine numbered Module 07 lessons (checkpoint remains separate). 31 focused tests pass; browser verified lesson links, incorrect/correct menu outcomes, shortcut capture and conditional-formatting/tracing state checks with no runtime errors. Three existing checks remain stale (two assume only Modules 01–02; one expects removed L040 content), unchanged by this request.
+
 ## Requested home-page adjustments
 - [x] Check conditional Organization/WebSite JSON-LD; skip because no logo image URL exists in the project.
 - [x] Move the home-page spreadsheet slightly right and keep “interactive exercises” together on wider screens.

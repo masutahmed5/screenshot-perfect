@@ -1,6 +1,24 @@
 import { lessonSchema, type LessonContent } from "./lesson-schema";
 import { indexToCol, parseRef } from "./formula";
 
+/** Preserve exported state requirements when the canonical expectation is absent. */
+function stateExpectation(validation: Record<string, unknown>) {
+  if (validation.expect != null) return validation.expect;
+  if (validation.expected != null) return validation.expected;
+  const fields = Object.fromEntries(Object.entries(validation)
+    .filter(([key, value]) => key.startsWith("expected_") && value != null)
+    .map(([key, value]) => [key.slice("expected_".length), value]));
+  const cells = validation.accepted_values;
+  if (cells && typeof cells === "object" && !Array.isArray(cells) && Object.keys(cells).length > 0) {
+    return { ...fields, type: "cells", cells };
+  }
+  if (fields.rules != null) return { ...fields, type: "conditional_formatting" };
+  if (fields.traces != null) return { ...fields, type: "traces" };
+  // Unknown expected_* metadata is kept too (e.g. pivot/results or view/selection).
+  // Do not invent an empty expectation that could conceal malformed content.
+  return Object.keys(fields).length > 0 ? { ...fields, type: "state" } : undefined;
+}
+
 /** Normalize exported track aliases without weakening the content schema. */
 export function adaptTrackLesson(raw: unknown, file: string): LessonContent | null {
   if (!raw || typeof raw !== "object") return null;
@@ -13,6 +31,9 @@ export function adaptTrackLesson(raw: unknown, file: string): LessonContent | nu
     const expected = validation.expected as Record<string, unknown> | undefined;
     const options = validation.options as Array<{ id: string; text: string }> | undefined;
     const hints = Array.isArray(step.hints) ? step.hints : [];
+    const acceptedSequences = validation.accepted_sequences ?? (validation.accepted_chords != null
+      ? { windows: validation.accepted_chords, mac: validation.accepted_chords }
+      : undefined);
     const fillTest = validation.fill_test as Record<string, unknown> | null | undefined;
     const normalizedFillTest = (() => {
       if (!fillTest || typeof fillTest !== "object") return undefined;
@@ -40,11 +61,12 @@ export function adaptTrackLesson(raw: unknown, file: string): LessonContent | nu
           choices: options.map((option) => ({ id: option.id, label: option.text })),
           accepted_choice: validation.correct_option_id,
         } : {}),
-        ...(step.type === "shortcut" && validation.accepted_sequences ? {
+        ...(step.type === "shortcut" && acceptedSequences ? {
           mode: "shortcut", start_cell: validation.start_cell ?? "A1",
           target: validation.target ?? expected?.cell ?? expected?.range ?? (Array.isArray(step.target_cells) ? step.target_cells[0] : undefined) ?? "A1",
+          accepted_sequences: acceptedSequences,
         } : {}),
-        ...(validation.mode === "state" && step.type !== "shortcut" ? { expect: validation.expect ?? expected } : {}),
+        ...(validation.mode === "state" && step.type !== "shortcut" ? { expect: stateExpectation(validation) } : {}),
       },
     };
   }) : item.steps;

@@ -12,6 +12,7 @@
 - Keep the recognition comparison in an isolated presentation component with scoped animation styles; it must not alter the interactive lesson spreadsheet.
 - Keep landing learning-path, trust, and closing visuals in presentation-only sections with scoped styles and existing lesson destinations so they cannot affect lesson behavior.
 - Normalize array-based source tracks through the track adapter and auto-register them; keep the strict content schema intact so malformed lessons remain detectable.
+- Track adapter fallbacks must preserve canonical validation fields and all exported expected-state metadata; normalize only missing aliases so existing grading remains unchanged.
 - Practice routes use the structured player; legacy lessons retain their original grader through a presentation adapter to preserve answer rules and progress IDs.
 - Practice uses its dedicated WorkspaceShell and modal lesson drawer without persistent navigation; AppShell retains existing navigation on other pages.
 - Derive visible skill tracks and their counts/levels from registered lesson content, showing only populated tracks so new JSON tracks appear automatically.
