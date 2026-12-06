@@ -78,7 +78,7 @@
   ],
   "watch_out": [
    "An error spreads. The cell that shows the error is often not the cell that caused it, so trace the chain back to the first bad cell.",
-   "Do not hide an error just to make a sheet look clean. Fix the cause first. Hiding errors on purpose is covered in Track 09.",
+   "Do not hide an error just to make a sheet look clean. Fix the cause first. Hiding errors on purpose is covered in Module 09.",
    "#N/A from a lookup is often a hidden space or a text number, not a missing product."
   ],
   "recap": "You can now read the five common error codes. Next, numbers stored as text, a quiet cause of wrong totals.",
@@ -5056,7 +5056,7 @@
    "Several problems can hide behind one error. After you fix the first, the next may appear.",
    "Never type over a result to make it match. The sheet will break the next time the data changes."
   ],
-  "recap": "You can now take a broken sheet apart and put it right. Next comes the Track 07 checkpoint.",
+  "recap": "You can now take a broken sheet apart and put it right. Next comes the Module 07 checkpoint.",
   "steps": [
    {
     "id": "L100-S1",
@@ -5893,7 +5893,7 @@
   "number": null,
   "track": "07-debug-clean",
   "level": "advanced",
-  "title": "Track 07 Checkpoint: Debug & clean",
+  "title": "Module 07 Checkpoint: Debug & clean",
   "about": "Three problems, one per level. Passing a level unlocks the next. Easy has hints on, Medium offers a hint only after a wrong attempt, and Hard has no hints.",
   "steps": [
    {

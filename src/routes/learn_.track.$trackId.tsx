@@ -15,9 +15,9 @@ export const Route = createFileRoute("/learn_/track/$trackId")({
   },
   head: ({ loaderData }) => ({ meta: [
     { title: `${loaderData?.title ?? "Unavailable module"} · Gridwise` },
-    { name: "description", content: loaderData?.summary ?? "Explore Excel skill tracks on Gridwise." },
+    { name: "description", content: loaderData?.summary ?? "Explore Excel skill modules on Gridwise." },
     { property: "og:title", content: `${loaderData?.title ?? "Unavailable module"} · Gridwise` },
-    { property: "og:description", content: loaderData?.summary ?? "Explore Excel skill tracks on Gridwise." },
+    { property: "og:description", content: loaderData?.summary ?? "Explore Excel skill modules on Gridwise." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: TrackLessons,
@@ -42,6 +42,6 @@ function TrackLessons() {
         <Link to="/practice/$lessonId" params={{ lessonId: lesson.id }}><span className="w-7 shrink-0 font-mono text-xs text-muted-foreground">{String(track.lessons.indexOf(lesson) + 1).padStart(2, "0")}</span><span className="min-w-0 flex-1"><span className="block font-semibold">{lesson.title}</span><span className="mt-1 block text-xs font-normal capitalize text-muted-foreground">{lesson.level} · {progress.lessonRuns[lesson.id]?.status === "completed" ? "Completed" : progress.lessonRuns[lesson.id] ? "In progress" : "New"}</span></span><ArrowUpRight aria-hidden className="size-4 shrink-0 text-primary" /></Link>
       </Button>)}
     </div>
-    {lessons.length === 0 && <p role="status" className="py-10 text-muted-foreground">{track.lessons.length ? "No lessons match your search." : "Lessons for this track are coming soon."}</p>}
+    {lessons.length === 0 && <p role="status" className="py-10 text-muted-foreground">{track.lessons.length ? "No lessons match your search." : "Lessons for this module are coming soon."}</p>}
   </div></AppShell>;
 }

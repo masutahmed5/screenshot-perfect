@@ -1,5 +1,10 @@
 # Tasks
 
+## Landing FAQ and module terminology
+- [x] Rebuild only the landing FAQ as a separate responsive band with the supplied questions, answers and existing module links; keep collapsed answers in the DOM.
+- [x] Replace remaining learner-facing “track” wording with “module” while retaining internal route and data identifiers.
+- [x] Verify desktop/mobile layout, accordion keyboard behavior and DOM content, module links, lesson loading and relevant tests — build and 19 tests pass; nine FAQs, hidden-answer DOM, Enter controls, three hrefs, mobile overflow and runtime errors checked in the preview.
+
 ## Module label corrections
 - [x] Align Module 07 and 08 names, summaries and legacy cleaning links with their content; prioritize defined module levels without changing lesson data.
 - [x] Verify module cards, module-page links and level rules — six tests passed; both corrected cards and lesson pages verified in the preview without runtime errors.

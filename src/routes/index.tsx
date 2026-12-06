@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -36,6 +36,47 @@ const demo = {
   A4: "Pier 9", B4: "142", C4: "$5.00", D4: "North",
   A5: "Total", B5: "",
 };
+
+const moduleLinkClass = "font-medium text-primary underline underline-offset-2";
+
+const FAQ_ITEMS: { question: string; answer: ReactNode }[] = [
+  {
+    question: "Is Gridwise free?",
+    answer: "The first lesson of every module is free, and you can start it without signing up. The remaining lessons are part of the paid version, so you can try Gridwise before you decide.",
+  },
+  {
+    question: "Do I need an account?",
+    answer: "Not to start. You can try the first lesson of every module without signing up. You'll sign up when you decide to continue to the paid lessons, which also saves your progress to your account.",
+  },
+  {
+    question: "Does Gridwise save my progress?",
+    answer: "Yes. Until you sign up, your progress is saved on the device you're using. When you sign up to continue to the paid lessons, that progress moves into your account, so you don't start over. Progress saved before sign-up doesn't follow you to another device.",
+  },
+  {
+    question: "Which Excel formulas and functions can I practice?",
+    answer: <>The eight modules cover <Link to="/learn/track/$trackId" params={{ trackId: "01" }} className={moduleLinkClass}>Module 01</Link>: spreadsheet basics and keyboard shortcuts; arithmetic, cell references and rounding; SUM, COUNT and AVERAGE; IF, AND, OR, IFS and SWITCH; VLOOKUP, HLOOKUP, XLOOKUP and INDEX MATCH; text functions such as LEFT, MID, FIND, CONCAT and TEXTJOIN; fixing formula errors and cleaning data; and SUMIF, SUMIFS, COUNTIF and COUNTIFS.</>,
+  },
+  {
+    question: "Can I practice VLOOKUP, XLOOKUP and INDEX MATCH?",
+    answer: <>Yes. <Link to="/learn/track/$trackId" params={{ trackId: "05" }} className={moduleLinkClass}>Module 05</Link>, Lookups, has 16 lessons on VLOOKUP, HLOOKUP, XLOOKUP, MATCH and INDEX MATCH, each with a hands-on exercise in the spreadsheet. The first lesson is free.</>,
+  },
+  {
+    question: "Can I practice SUMIF, SUMIFS and COUNTIF?",
+    answer: <>Yes. <Link to="/learn/track/$trackId" params={{ trackId: "08" }} className={moduleLinkClass}>Module 08</Link>, Conditional summaries, covers SUMIF, SUMIFS, COUNTIF and COUNTIFS with hands-on exercises in the spreadsheet. The first lesson is free.</>,
+  },
+  {
+    question: "Which devices and Excel versions does Gridwise support?",
+    answer: "Gridwise runs in your browser on Mac and Windows computers, so you don't need Excel installed to practice. The formulas you learn work in Excel 2019 and later, with two exceptions: the XLOOKUP lessons need Excel 2021 or later, and the TEXTBEFORE and TEXTAFTER lesson needs Excel 2024 or Microsoft 365.",
+  },
+  {
+    question: "Will this help with Excel assessments for jobs?",
+    answer: "Gridwise drills core skills that job assessments often test, such as formulas, SUM, COUNT, AVERAGE, IF logic, lookups and SUMIFS. It isn't a copy of any employer's test, so treat it as skills practice, not a guaranteed result.",
+  },
+  {
+    question: "What if my formula differs from the solution?",
+    answer: "That's fine. We check the result and the structure, so any correct approach passes.",
+  },
+];
 
 function Landing() {
   const [cells, setCellsRaw] = useState<Record<string, string>>(demo);
@@ -131,18 +172,24 @@ function Landing() {
 
       <LandingStory />
 
-      <section className="mx-auto max-w-3xl px-6 py-24">
-        <h2 className="font-serif text-4xl tracking-tight">Questions</h2>
-        <Accordion type="single" collapsible className="mt-8">
-          {[
-            ["Do I need Excel installed?", "No. Everything runs in your browser, in a spreadsheet that behaves like Excel."],
-            ["Do I need an account?", "No. Progress is saved on your device. Accounts for syncing are coming soon."],
-            ["Will this help with Excel assessments for jobs?", "Yes. Lookups, IF logic, text cleaning and summaries are what most assessments test."],
-            ["What if my formula differs from the solution?", "That's fine. We check the result and the structure, so any correct approach passes."],
-          ].map(([q, a]) => (
-            <AccordionItem key={q} value={q}><AccordionTrigger className="text-left">{q}</AccordionTrigger><AccordionContent className="text-muted-foreground">{a}</AccordionContent></AccordionItem>
-          ))}
-        </Accordion>
+      <section id="faq" aria-labelledby="faq-heading" className="border-y bg-muted">
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:py-24 lg:grid-cols-12 lg:gap-12">
+          <div className="self-start lg:sticky lg:top-8 lg:col-span-5">
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">FAQ</p>
+            <h2 id="faq-heading" className="mt-4 font-serif text-4xl tracking-tight md:text-5xl">Excel practice questions, answered</h2>
+            <p className="mt-6 leading-relaxed text-muted-foreground">Straight answers about how Gridwise works. No sign-up needed to start.</p>
+          </div>
+          <div className="rounded-2xl border bg-card px-6 shadow-soft lg:col-span-7">
+            <Accordion type="single" collapsible>
+              {FAQ_ITEMS.map(({ question, answer }) => (
+                <AccordionItem key={question} value={question}>
+                  <AccordionTrigger className="text-left">{question}</AccordionTrigger>
+                  <AccordionContent forceMount className="leading-relaxed text-muted-foreground">{answer}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </div>
       </section>
 
       <footer className="gw-footer">
