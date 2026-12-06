@@ -15,7 +15,7 @@
 - Track adapter fallbacks must preserve canonical validation fields and all exported expected-state metadata; normalize only missing aliases so existing grading remains unchanged.
 - Practice routes use the structured player; legacy lessons retain their original grader through a presentation adapter to preserve answer rules and progress IDs.
 - Practice uses its dedicated WorkspaceShell and modal lesson drawer without persistent navigation; AppShell retains existing navigation on other pages.
-- Derive visible skill tracks and their counts/levels from registered lesson content, showing only populated tracks so new JSON tracks appear automatically.
+- Derive visible skill tracks and counts from registered lesson content; prefer defined module levels and fall back to lesson levels for unknown modules so curated badges stay correct while new JSON tracks appear automatically.
 - Prefer updated content/lessons track files over matching src/lessons files, normalizing both through the strict track adapter to prevent stale duplicates.
 - Scope compact practice sizing and typography to the structured workspace so landing spreadsheets and other pages remain unchanged.
 - Structured shortcut lessons capture normalized chords from the practice worksheet; practice-only navigation and selection live in the sheet adapter, preserving standard/landing sheets and existing formula graders.

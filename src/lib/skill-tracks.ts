@@ -9,8 +9,8 @@ const definitions = [
   { id: "04", title: "Decisions with IF", summary: "Logical tests and multi-condition decisions.", level: "intermediate" },
   { id: "05", title: "Lookups", summary: "VLOOKUP, XLOOKUP and INDEX/MATCH.", level: "intermediate" },
   { id: "06", title: "Clean & reshape text", summary: "Join, extract and tidy names and codes.", level: "intermediate" },
-  { id: "07", title: "Conditional summaries", summary: "Summarize values that match your criteria.", level: "intermediate" },
-  { id: "08", title: "Debug & clean", summary: "Repair formulas and clean imported data.", level: "advanced" },
+  { id: "07", title: "Debug & clean", summary: "Repair formulas and clean imported data.", level: "intermediate" },
+  { id: "08", title: "Conditional summaries", summary: "Summarize values that match your criteria.", level: "advanced" },
   { id: "09", title: "Error trapping", summary: "Keep spreadsheet errors out of reports.", level: "advanced" },
   { id: "10", title: "Dynamic filtering", summary: "Work with modern filtering and dynamic arrays.", level: "advanced" },
 ] as const;
@@ -18,7 +18,7 @@ const definitions = [
 // Legacy lessons stay intact; this mapping only organizes their browsing links.
 const legacyTracks: Record<string, string> = {
   "intro-to-excel": "02", basics: "02", math: "03", logical: "04",
-  lookups: "05", text: "06", cleaning: "08",
+  lookups: "05", text: "06", cleaning: "07",
 };
 const catalog: LessonIndexEntry[] = [
   ...LESSON_INDEX,
@@ -39,7 +39,7 @@ export function buildSkillTracks(entries: LessonIndexEntry[]) {
     return {
       id, title: definition?.title ?? `Excel skills · Module ${id}`,
       summary: definition?.summary ?? lessons.map((lesson) => lesson.title).slice(0, 3).join(" · "),
-      level: lessons[0]?.level ?? "beginner", lessons,
+      level: definition?.level ?? lessons[0]?.level ?? "beginner", lessons,
     };
   });
 }
