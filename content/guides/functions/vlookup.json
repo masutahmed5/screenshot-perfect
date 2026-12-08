@@ -1,0 +1,576 @@
+{
+  "topic": "VLOOKUP",
+  "slug": "vlookup",
+  "category": "functions",
+  "published": true,
+  "title": "VLOOKUP function in Excel",
+  "h1": "VLOOKUP in Excel: Syntax, Examples & Practice",
+  "metaTitle": "VLOOKUP in Excel: Syntax, Examples & Practice | Gridwise",
+  "metaDescription": "Learn how to use VLOOKUP in Excel with clear syntax, step-by-step examples, and fixes for common errors. Try free interactive practice problems.",
+  "excelVersion": "All Excel versions",
+  "targetLessonId": "L043",
+  "intro": "VLOOKUP searches the first column of a table for a value and returns a value from another column in the same row.",
+  "fastAnswer": "The syntax is =VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup]). Use FALSE as the last argument to get an exact match.",
+  "alternative": {
+    "category": "functions",
+    "slug": "xlookup",
+    "label": "XLOOKUP function"
+  },
+  "syntax": {
+    "formula": "=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])",
+    "args": [
+      {
+        "name": "lookup_value",
+        "description": "The value you are searching for"
+      },
+      {
+        "name": "table_array",
+        "description": "The range to search. The lookup column must be the first column"
+      },
+      {
+        "name": "col_index_num",
+        "description": "Which column of the range to return, counted from the left (1 is the first column)"
+      },
+      {
+        "name": "range_lookup",
+        "description": "FALSE for an exact match, TRUE for an approximate match"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "what-is-vlookup",
+      "eyebrow": "The basics",
+      "heading": "What is VLOOKUP?",
+      "paragraphs": [
+        "The V stands for vertical. VLOOKUP scans down the leftmost column of a range until it finds your value, then moves across that row and hands back the cell you asked for. It is the classic way to pull a price, name, category, or rate out of a reference table without searching by hand."
+      ],
+      "bullets": [
+        "Look up a product price from a product ID",
+        "Find an employee's department from their ID",
+        "Turn a score into a grade band"
+      ]
+    },
+    {
+      "id": "syntax",
+      "eyebrow": "Syntax",
+      "heading": "VLOOKUP syntax explained",
+      "code": "=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])",
+      "table": {
+        "headers": [
+          "Argument",
+          "What it does",
+          "Example"
+        ],
+        "rows": [
+          [
+            "lookup_value",
+            "The value you are searching for",
+            "A2"
+          ],
+          [
+            "table_array",
+            "The range to search. The lookup column must be the first column",
+            "$F$2:$G$8"
+          ],
+          [
+            "col_index_num",
+            "Which column of the range to return, counted from the left (1 is the first column)",
+            "2"
+          ],
+          [
+            "range_lookup",
+            "FALSE for an exact match, TRUE for an approximate match",
+            "FALSE"
+          ]
+        ]
+      },
+      "callout": {
+        "tone": "tip",
+        "text": "If you leave out the last argument, Excel uses TRUE (approximate match). For most everyday lookups you want FALSE, so type it every time."
+      }
+    },
+    {
+      "id": "example",
+      "eyebrow": "Worked example",
+      "heading": "VLOOKUP example: step by step",
+      "paragraphs": [
+        "Say you have product IDs in column A and a price list in columns F and G. The price list sits in F2:G8. In cell B2, where A2 holds P-103, enter:"
+      ],
+      "code": "=VLOOKUP(A2,$F$2:$G$8,2,FALSE)",
+      "codeCaption": "Entered in B2",
+      "steps": [
+        "A2 is the product ID to find.",
+        "$F$2:$G$8 is the price list. The first column (F) holds the IDs Excel searches.",
+        "2 tells Excel to return the value from the second column of that range, which is the price.",
+        "FALSE requires an exact match."
+      ],
+      "result": "7.25",
+      "table": {
+        "caption": "Price list",
+        "range": "F2:G8",
+        "headers": [
+          "Product ID",
+          "Price"
+        ],
+        "rows": [
+          [
+            "P-101",
+            "4.50"
+          ],
+          [
+            "P-102",
+            "12.00"
+          ],
+          [
+            "P-103",
+            "7.25"
+          ],
+          [
+            "P-104",
+            "19.99"
+          ],
+          [
+            "P-105",
+            "3.10"
+          ],
+          [
+            "P-106",
+            "8.75"
+          ],
+          [
+            "P-107",
+            "15.00"
+          ]
+        ]
+      },
+      "seeAlso": [
+        {
+          "category": "how-to",
+          "slug": "relative-vs-absolute-references",
+          "label": "Relative vs absolute references"
+        }
+      ]
+    },
+    {
+      "id": "fill-down",
+      "heading": "Fill it down",
+      "paragraphs": [
+        "Now fill the formula down column B. The dollar signs lock the price list so the range does not shift as the formula moves, while A2 changes to A3, A4, and so on."
+      ]
+    },
+    {
+      "id": "match-types",
+      "eyebrow": "Match types",
+      "heading": "VLOOKUP exact match vs approximate match",
+      "subsections": [
+        {
+          "heading": "Exact match (FALSE)",
+          "paragraphs": [
+            "Use FALSE when each value should appear once and you need the precise row: product IDs, employee numbers, names, codes. If Excel cannot find the value, it returns #N/A, which is what you want. It tells you the lookup failed instead of guessing."
+          ]
+        },
+        {
+          "heading": "Approximate match (TRUE)",
+          "paragraphs": [
+            "Use TRUE when you are matching a number to a band or tier: grades, tax brackets, commission rates, shipping weights. Excel finds the largest value that is less than or equal to your lookup value.",
+            "With this table in E2:F6, the formula below returns B, because 85 falls between 80 and 90."
+          ],
+          "code": "=VLOOKUP(85,$E$2:$F$6,2,TRUE)"
+        }
+      ],
+      "table": {
+        "caption": "Grade bands",
+        "range": "E2:F6",
+        "headers": [
+          "Score (min)",
+          "Grade"
+        ],
+        "rows": [
+          [
+            "0",
+            "F"
+          ],
+          [
+            "60",
+            "D"
+          ],
+          [
+            "70",
+            "C"
+          ],
+          [
+            "80",
+            "B"
+          ],
+          [
+            "90",
+            "A"
+          ]
+        ]
+      },
+      "callout": {
+        "tone": "warning",
+        "text": "Approximate match only works when the first column is sorted in ascending order. On unsorted data, VLOOKUP can return a wrong answer with no error at all."
+      },
+      "seeAlso": [
+        {
+          "category": "how-to",
+          "slug": "vlookup-approximate-match",
+          "label": "VLOOKUP approximate match"
+        }
+      ]
+    },
+    {
+      "id": "another-sheet",
+      "eyebrow": "Beyond one sheet",
+      "heading": "VLOOKUP from another sheet or workbook",
+      "subsections": [
+        {
+          "heading": "Another sheet",
+          "paragraphs": [
+            "Put the sheet name and an exclamation mark before the range:"
+          ],
+          "code": "=VLOOKUP(A2,Prices!$A$2:$B$100,2,FALSE)"
+        },
+        {
+          "heading": "Another workbook",
+          "paragraphs": [
+            "Include the file name in square brackets:"
+          ],
+          "code": "=VLOOKUP(A2,'[Prices.xlsx]Sheet1'!$A$2:$B$100,2,FALSE)"
+        }
+      ],
+      "paragraphs": [
+        "The easiest way to build either one is to start typing the formula, then click the other sheet and drag across the range."
+      ],
+      "seeAlso": [
+        {
+          "category": "how-to",
+          "slug": "vlookup-from-another-sheet",
+          "label": "VLOOKUP from another sheet"
+        }
+      ]
+    },
+    {
+      "id": "errors",
+      "eyebrow": "Troubleshooting",
+      "heading": "Common VLOOKUP errors and how to fix them",
+      "subsections": [
+        {
+          "heading": "#N/A",
+          "paragraphs": [
+            "Excel could not find the lookup value in the first column. The usual causes:"
+          ],
+          "bullets": [
+            "The value really is not in the list.",
+            "A stray space at the end of the value. Wrap the lookup value in TRIM.",
+            "Numbers stored as text on one side and real numbers on the other.",
+            "The lookup column is not the first column of table_array."
+          ],
+          "code": "=VLOOKUP(TRIM(A2),$F$2:$G$8,2,FALSE)",
+          "seeAlso": [
+            {
+              "category": "how-to",
+              "slug": "numbers-stored-as-text",
+              "label": "Numbers stored as text"
+            },
+            {
+              "category": "errors",
+              "slug": "n-a",
+              "label": "Fix the #N/A error"
+            }
+          ]
+        },
+        {
+          "heading": "#REF!",
+          "paragraphs": [
+            "Your col_index_num is larger than the number of columns in table_array. A range of F2:G8 has two columns, so a column index of 3 returns #REF!. Widen the range or lower the number."
+          ],
+          "seeAlso": [
+            {
+              "category": "errors",
+              "slug": "ref",
+              "label": "#REF! error"
+            }
+          ]
+        },
+        {
+          "heading": "#VALUE!",
+          "paragraphs": [
+            "The col_index_num is less than 1 or is not a number, or the lookup value is longer than 255 characters."
+          ],
+          "seeAlso": [
+            {
+              "category": "errors",
+              "slug": "value",
+              "label": "#VALUE! error"
+            }
+          ]
+        },
+        {
+          "heading": "#NAME?",
+          "paragraphs": [
+            "Usually a typo in the function name, such as VLOKUP."
+          ],
+          "seeAlso": [
+            {
+              "category": "errors",
+              "slug": "name",
+              "label": "#NAME? error"
+            }
+          ]
+        },
+        {
+          "heading": "A wrong result with no error",
+          "paragraphs": [
+            "This is the most dangerous case. It almost always means the last argument was left out or set to TRUE on unsorted data. Add FALSE."
+          ]
+        }
+      ],
+      "paragraphs": [
+        "To hide errors on purpose, wrap the formula in IFERROR or, better, IFNA, which only catches #N/A:"
+      ],
+      "code": "=IFNA(VLOOKUP(A2,$F$2:$G$8,2,FALSE),\"Not found\")",
+      "seeAlso": [
+        {
+          "category": "functions",
+          "slug": "iferror",
+          "label": "IFERROR function"
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "eyebrow": "Know the limits",
+      "heading": "VLOOKUP limitations",
+      "paragraphs": [
+        "VLOOKUP is useful, but it has limits you should know about:"
+      ],
+      "bullets": [
+        "It cannot look left. The lookup column must be the leftmost column of the range.",
+        "Column numbers are hard-coded. If someone inserts a column in your table, 2 may now point to the wrong column.",
+        "It returns only the first match. If the lookup value appears more than once, you only get the first row.",
+        "The default is approximate match. Forgetting the last argument can quietly give wrong answers.",
+        "It can be slow on very large datasets, especially with many lookups on unsorted data."
+      ],
+      "callout": {
+        "tone": "tip",
+        "text": "XLOOKUP and INDEX MATCH fix the first, second, and fourth of these."
+      }
+    }
+  ],
+  "richContent": {
+    "comparisonTitle": "VLOOKUP vs XLOOKUP vs INDEX MATCH",
+    "comparisonIntro": [
+      "If you and everyone you share files with has Excel 365 or 2021, XLOOKUP is usually the better choice. If you need to work in older versions, INDEX MATCH is the sturdier option. VLOOKUP remains the most common formula you will meet in real workbooks, so it is worth knowing well."
+    ],
+    "comparisonLinks": [
+      {
+        "category": "compare",
+        "slug": "vlookup-vs-xlookup",
+        "label": "VLOOKUP vs XLOOKUP"
+      },
+      {
+        "category": "compare",
+        "slug": "xlookup-vs-index-match",
+        "label": "XLOOKUP vs INDEX MATCH"
+      }
+    ],
+    "comparisonTable": {
+      "headers": [
+        "",
+        "VLOOKUP",
+        "XLOOKUP",
+        "INDEX MATCH"
+      ],
+      "rows": [
+        [
+          "Looks left",
+          "No",
+          "Yes",
+          "Yes"
+        ],
+        [
+          "Safe when columns are inserted",
+          "No",
+          "Yes",
+          "Yes"
+        ],
+        [
+          "Default match",
+          "Approximate",
+          "Exact",
+          "Exact (with 0)"
+        ],
+        [
+          "Excel versions",
+          "All",
+          "365 and 2021+",
+          "All"
+        ]
+      ]
+    },
+    "practicePrompts": [
+      {
+        "difficulty": "Easy",
+        "prompt": "Column A holds product IDs and F2:G8 holds the price list. Write the formula in B2 that returns the price for the ID in A2.",
+        "initialCells": {
+          "A1": "Product ID",
+          "B1": "Price",
+          "F1": "Product ID",
+          "G1": "Price",
+          "F2": "P-101",
+          "G2": "4.5",
+          "F3": "P-102",
+          "G3": "12",
+          "F4": "P-103",
+          "G4": "7.25",
+          "F5": "P-104",
+          "G5": "19.99",
+          "F6": "P-105",
+          "G6": "3.1",
+          "F7": "P-106",
+          "G7": "8.75",
+          "F8": "P-107",
+          "G8": "15",
+          "A2": "P-103"
+        },
+        "targetCell": "B2",
+        "expectedFormula": "=VLOOKUP(A2,$F$2:$G$8,2,FALSE)",
+        "cols": 7,
+        "rows": 8
+      },
+      {
+        "difficulty": "Medium",
+        "prompt": "The ID in A2 has a trailing space. Fix the lookup in B2 so it still finds its price.",
+        "initialCells": {
+          "A1": "Product ID",
+          "B1": "Price",
+          "F1": "Product ID",
+          "G1": "Price",
+          "F2": "P-101",
+          "G2": "4.5",
+          "F3": "P-102",
+          "G3": "12",
+          "F4": "P-103",
+          "G4": "7.25",
+          "F5": "P-104",
+          "G5": "19.99",
+          "F6": "P-105",
+          "G6": "3.1",
+          "F7": "P-106",
+          "G7": "8.75",
+          "F8": "P-107",
+          "G8": "15",
+          "A2": "P-105 "
+        },
+        "targetCell": "B2",
+        "expectedFormula": "=VLOOKUP(TRIM(A2),$F$2:$G$8,2,FALSE)",
+        "cols": 7,
+        "rows": 8
+      },
+      {
+        "difficulty": "Hard",
+        "prompt": "In B2, return \"Not listed\" when the ID in A2 is missing instead of an error.",
+        "initialCells": {
+          "A1": "Product ID",
+          "B1": "Price",
+          "F1": "Product ID",
+          "G1": "Price",
+          "F2": "P-101",
+          "G2": "4.5",
+          "F3": "P-102",
+          "G3": "12",
+          "F4": "P-103",
+          "G4": "7.25",
+          "F5": "P-104",
+          "G5": "19.99",
+          "F6": "P-105",
+          "G6": "3.1",
+          "F7": "P-106",
+          "G7": "8.75",
+          "F8": "P-107",
+          "G8": "15",
+          "A2": "P-999"
+        },
+        "targetCell": "B2",
+        "expectedFormula": "=IFNA(VLOOKUP(A2,$F$2:$G$8,2,FALSE),\"Not listed\")",
+        "cols": 7,
+        "rows": 8
+      }
+    ]
+  },
+  "cta": {
+    "label": "Unlock all VLOOKUP practice problems",
+    "lessonId": "L043",
+    "trackId": "05",
+    "trackLabel": "Browse all Module 05 lookup lessons"
+  },
+  "faqs": [
+    {
+      "question": "What does VLOOKUP stand for?",
+      "answer": "Vertical lookup. It searches down a column, as opposed to HLOOKUP, which searches across a row."
+    },
+    {
+      "question": "Why does VLOOKUP return #N/A?",
+      "answer": "Excel could not find your value in the first column of the range. Check for extra spaces, numbers stored as text, a typo, or a lookup value that sits to the right of the return column. Using FALSE for an exact match makes the cause easier to spot."
+    },
+    {
+      "question": "Can VLOOKUP return multiple values?",
+      "answer": "Not on its own. It returns only the first match. In Excel 365 or 2021, use the FILTER function to return every match."
+    },
+    {
+      "question": "Is VLOOKUP still worth learning now that XLOOKUP exists?",
+      "answer": "Yes. VLOOKUP is in millions of existing workbooks, works in every Excel version, and the ideas behind it carry straight over to XLOOKUP. Learn VLOOKUP first, then move on to XLOOKUP."
+    },
+    {
+      "question": "How do I use VLOOKUP with multiple criteria?",
+      "answer": "The common approach is a helper column that joins the criteria, for example =A2&\"|\"&B2, and then looking up the combined value. XLOOKUP and INDEX MATCH can also handle this without a helper column."
+    }
+  ],
+  "keepLearning": [
+    {
+      "category": "functions",
+      "slug": "xlookup",
+      "label": "XLOOKUP function"
+    },
+    {
+      "category": "functions",
+      "slug": "index-match",
+      "label": "INDEX MATCH"
+    },
+    {
+      "category": "functions",
+      "slug": "iferror",
+      "label": "IFERROR function"
+    },
+    {
+      "category": "how-to",
+      "slug": "relative-vs-absolute-references",
+      "label": "Absolute vs relative references"
+    },
+    {
+      "category": "how-to",
+      "slug": "vlookup-with-multiple-criteria",
+      "label": "VLOOKUP with multiple criteria"
+    }
+  ],
+  "related": [
+    {
+      "category": "functions",
+      "slug": "xlookup",
+      "label": "XLOOKUP function"
+    },
+    {
+      "category": "compare",
+      "slug": "vlookup-vs-xlookup",
+      "label": "VLOOKUP vs XLOOKUP"
+    },
+    {
+      "category": "errors",
+      "slug": "n-a",
+      "label": "Fix the #N/A error"
+    }
+  ]
+}

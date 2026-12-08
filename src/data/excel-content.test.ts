@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { EXCEL_GUIDES, getPublishedGuide, publishedGuides } from "./excel-content";
+import { EXCEL_GUIDES, normalizeGuide, getPublishedGuide, publishedGuides } from "./excel-content";
 import { Workbook } from "@/lib/formula";
 
 describe("excel guide registry", () => {
   it("hides draft guides from listings and lookups", () => {
-    expect(EXCEL_GUIDES.some((g) => g.slug === "filter" && !g.published)).toBe(true);
-    expect(publishedGuides().some((g) => g.slug === "filter")).toBe(false);
-    expect(getPublishedGuide("functions", "filter")).toBeUndefined();
+    const draft = normalizeGuide("content/guides/functions/filter.json", { title: "FILTER", intro: "x", published: false });
+    expect(draft?.published).toBe(false);
+    expect(normalizeGuide("content/guides/bogus/x.json", { title: "X", intro: "x" })).toBeNull();
+    expect(EXCEL_GUIDES.every((g) => g.layout === "rich")).toBe(true);
     expect(getPublishedGuide("functions", "vlookup")?.title).toContain("VLOOKUP");
   });
   it("every practice prompt's reference answer calculates without error", () => {

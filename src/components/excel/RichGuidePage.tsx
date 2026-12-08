@@ -10,6 +10,7 @@ import { SafeExcelLink } from "./SafeExcelLink";
 /** Magazine-style guide layout: contents rail, section cards, callouts and sheet-like tables. Presentation only. */
 export function RichGuidePage({ guide }: { guide: ExcelGuideItem }) {
   const rc = guide.richContent;
+  const topic = guide.topic ?? guide.title.replace(/ (function|formula) in Excel$/i, "").replace(/^How to /, "");
   const toc = [
     ...(guide.sections ?? []).filter((s) => s.id && s.eyebrow).map((s) => ({ id: s.id!, label: s.heading })),
     ...(rc?.comparisonTable ? [{ id: "compare", label: rc.comparisonTitle ?? "Comparison" }] : []),
@@ -31,7 +32,7 @@ export function RichGuidePage({ guide }: { guide: ExcelGuideItem }) {
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{guide.intro}</p>
           {guide.syntax && <pre className="mt-6 overflow-x-auto rounded-xl border bg-card px-4 py-3 font-mono text-sm text-foreground shadow-sm">{guide.syntax.formula}</pre>}
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            {guide.cta && <Button asChild size="lg"><Link to="/practice/$lessonId" params={{ lessonId: guide.cta.lessonId }}>Practice VLOOKUP now<ArrowRight className="size-4" /></Link></Button>}
+            {guide.cta && <Button asChild size="lg"><Link to="/practice/$lessonId" params={{ lessonId: guide.cta.lessonId }}>Practice {topic} now<ArrowRight className="size-4" /></Link></Button>}
             {guide.alternative && <span className="text-sm text-muted-foreground">Looking for the modern alternative? See the <SafeExcelLink category={guide.alternative.category} slug={guide.alternative.slug}>{guide.alternative.label}</SafeExcelLink>.</span>}
           </div>
         </div>
@@ -66,8 +67,8 @@ export function RichGuidePage({ guide }: { guide: ExcelGuideItem }) {
           {rc?.practicePrompts?.length ? (
             <section id="practice" className="scroll-mt-24 rounded-3xl border bg-accent/40 p-6 md:p-10">
               <p className="text-xs font-semibold uppercase tracking-wider text-primary">Hands-on</p>
-              <h2 className="mt-2 font-serif text-3xl">Practice VLOOKUP (free)</h2>
-              <p className="mt-3 text-muted-foreground">The fastest way to learn VLOOKUP is to write it. Try these in the Gridwise practice grid. No account needed.</p>
+              <h2 className="mt-2 font-serif text-3xl">Practice {topic} (free)</h2>
+              <p className="mt-3 text-muted-foreground">The fastest way to learn {topic} is to write it. Try these in the Gridwise practice grid. No account needed.</p>
               <div className="mt-6 space-y-6">{rc.practicePrompts.map((p) => <MiniPracticeWidget key={p.prompt} prompt={p} />)}</div>
               {guide.cta && <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Button asChild size="lg"><Link to="/practice/$lessonId" params={{ lessonId: guide.cta.lessonId }}>{guide.cta.label}<ArrowRight className="size-4" /></Link></Button>
@@ -78,7 +79,7 @@ export function RichGuidePage({ guide }: { guide: ExcelGuideItem }) {
 
           {guide.faqs?.length ? (
             <section id="faq" className="scroll-mt-24 grid gap-6 rounded-3xl border bg-card p-6 md:grid-cols-[1fr_2fr] md:p-10">
-              <div><p className="text-xs font-semibold uppercase tracking-wider text-primary">FAQ</p><h2 className="mt-2 font-serif text-3xl">VLOOKUP FAQ</h2></div>
+              <div><p className="text-xs font-semibold uppercase tracking-wider text-primary">FAQ</p><h2 className="mt-2 font-serif text-3xl">{topic} FAQ</h2></div>
               <Accordion type="single" collapsible>{guide.faqs.map((f) => <AccordionItem key={f.question} value={f.question}><AccordionTrigger className="text-left">{f.question}</AccordionTrigger><AccordionContent forceMount className="leading-relaxed text-muted-foreground">{f.answer}</AccordionContent></AccordionItem>)}</Accordion>
             </section>
           ) : null}
