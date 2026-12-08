@@ -16,8 +16,10 @@ export const Route = createFileRoute("/practice/$lessonId")({
     if (!legacyLesson) throw notFound();
     return { title: legacyLesson.title, lesson: null, invalidContent: false };
   },
-  head: ({ loaderData }) => ({
+  head: ({ loaderData, params }) => ({
+    links: [{ rel: "canonical", href: `https://gridwise-formula-playground.lovable.app/practice/${params.lessonId}` }],
     meta: [
+      { property: "og:url", content: `https://gridwise-formula-playground.lovable.app/practice/${params.lessonId}` },
       { title: `${loaderData?.title ?? "Practice"} · Gridwise` },
       { name: "description", content: `Practice ${loaderData?.title ?? "Excel"} in a real spreadsheet with instant feedback.` },
       { property: "og:title", content: `${loaderData?.title ?? "Practice"} · Gridwise` },

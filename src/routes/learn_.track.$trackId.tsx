@@ -13,7 +13,8 @@ export const Route = createFileRoute("/learn_/track/$trackId")({
     if (!track) throw notFound();
     return { id: track.id, title: track.title, summary: track.summary };
   },
-  head: ({ loaderData }) => ({ meta: [
+  head: ({ loaderData, params }) => ({ links: [{ rel: "canonical", href: `https://gridwise-formula-playground.lovable.app/learn/track/${params.trackId}` }], meta: [
+    { property: "og:url", content: `https://gridwise-formula-playground.lovable.app/learn/track/${params.trackId}` },
     { title: `${loaderData?.title ?? "Unavailable module"} · Gridwise` },
     { name: "description", content: loaderData?.summary ?? "Explore Excel skill modules on Gridwise." },
     { property: "og:title", content: `${loaderData?.title ?? "Unavailable module"} · Gridwise` },
