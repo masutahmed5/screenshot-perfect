@@ -5,6 +5,7 @@ import { CATEGORY_LABELS, SITE_URL, guidePath, type ExcelGuideItem } from "@/dat
 import { ExcelLayout } from "./ExcelChrome";
 import { MiniPracticeWidget } from "./MiniPracticeWidget";
 import { SafeExcelLink } from "./SafeExcelLink";
+import { RichGuidePage } from "./RichGuidePage";
 
 export function guideHead(guide: ExcelGuideItem | undefined) {
   if (!guide) return { meta: [{ title: "Guide not found · Gridwise" }, { name: "robots", content: "noindex, follow" }] };
@@ -18,6 +19,7 @@ export function guideHead(guide: ExcelGuideItem | undefined) {
       { "@type": "ListItem", position: 4, name: guide.title, item: url },
     ] }),
   }];
+  if (guide.layout === "rich") scripts.push({ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "LearningResource", name: guide.h1 ?? guide.title, description: guide.metaDescription, url, learningResourceType: "Tutorial", educationalLevel: "Beginner", inLanguage: "en", isAccessibleForFree: true, teaches: guide.title, provider: { "@type": "Organization", name: "Gridwise", url: `${SITE_URL}/` } }) });
   if (guide.faqs?.length) scripts.push({ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: guide.faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) }) });
   return {
     meta: [
@@ -35,6 +37,7 @@ export function guideHead(guide: ExcelGuideItem | undefined) {
 }
 
 export function GuidePage({ guide }: { guide: ExcelGuideItem }) {
+  if (guide.layout === "rich") return <RichGuidePage guide={guide} />;
   const rc = guide.richContent;
   return (
     <ExcelLayout>

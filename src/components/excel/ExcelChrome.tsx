@@ -38,6 +38,6 @@ export function ExcelFooter() {
   );
 }
 
-export function ExcelLayout({ children }: { children: ReactNode }) {
-  return <div className="min-h-screen bg-background text-foreground"><ExcelHeader /><main className="mx-auto max-w-3xl px-6 py-12">{children}</main><ExcelFooter /></div>;
+export function ExcelLayout({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
+  return <div className="min-h-screen bg-background text-foreground"><ExcelHeader /><main className={wide ? "mx-auto max-w-6xl px-6 py-10" : "mx-auto max-w-3xl px-6 py-12"}>{children}</main><ExcelFooter /></div>;
 }
