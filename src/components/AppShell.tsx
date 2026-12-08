@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { BookOpen, Flame, Home, Keyboard, RotateCcw, Briefcase, Target, Trophy, User, Sparkles, Menu, PanelLeftClose, List } from "lucide-react";
+import { BookOpen, Flame, Home, Keyboard, RotateCcw, Briefcase, Target, Trophy, User, Sparkles, Menu, PanelLeftClose, List, FileText } from "lucide-react";
 import { useProgress } from "@/lib/progress";
 import { Logo } from "./Logo";
 import { Button } from "./ui/button";
@@ -8,7 +8,6 @@ import { LessonListPanel } from "./LessonListPanel";
 import { Sheet as Drawer, SheetContent, SheetTitle } from "./ui/sheet";
 
 const soon = [
-  { label: "Shortcuts", icon: Keyboard },
   { label: "Missions", icon: Target },
   { label: "Interview", icon: Briefcase },
   { label: "Leaderboard", icon: Trophy },
@@ -34,6 +33,8 @@ export function AppShell({ children, practiceLessonId }: { children: ReactNode; 
           <Link to="/review" className={nav} activeProps={{ className: "bg-sidebar-accent !text-foreground font-medium" }}>
             <RotateCcw className="size-4" />Review{reviewCount > 0 && <span className="ml-auto rounded-full bg-accent px-1.5 text-[11px] font-medium text-accent-foreground">{reviewCount}</span>}
           </Link>
+          <Link to="/excel" className={nav} activeProps={{ className: "bg-sidebar-accent !text-foreground font-medium" }} activeOptions={{ exact: true }}><FileText className="size-4" />Excel Guides</Link>
+          <Link to="/excel/shortcuts" className={nav} activeProps={{ className: "bg-sidebar-accent !text-foreground font-medium" }}><Keyboard className="size-4" />Shortcuts</Link>
           <div className="mt-6 mb-1 px-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground/70">Coming soon</div>
           {soon.map(({ label, icon: I }) => (
             <span key={label} className={nav + " cursor-not-allowed opacity-50 hover:bg-transparent"} aria-disabled><I className="size-4" />{label}</span>

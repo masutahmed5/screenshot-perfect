@@ -56,3 +56,5 @@
 - [x] Practice page: zoomed-out spreadsheet via single scale setting (0.88), right-side lesson list panel (groups, search, progress, collapse), drawer on tablet/mobile, Prev/Next lesson buttons; landing sheet untouched.
 - [x] Show ten track cards, track lesson lists, and first-lesson choices using available content only. Tracks 09–10 are marked coming soon until lesson content is supplied; purchasing remains unchanged.
 - [x] Compact only the structured practice workspace and increase its text sizes by 0.5px; verified Track 01 navigation, level filtering, mobile layout, and a correct formula in the live spreadsheet.
+
+- [x] Excel guides: registry, SafeExcelLink, mini practice widget, /excel hub, functions/errors/how-to/compare/shortcuts routes, nav+footer, sitemaps, practice noindex

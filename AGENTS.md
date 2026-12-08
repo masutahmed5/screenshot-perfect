@@ -23,3 +23,4 @@
 - Keep lesson-player foundations under `.gw-lesson-player` and reusable presentation primitives in `components/lesson-player`; scoped tokens and explicit keycap platforms prevent changes to landing styles or shortcut grading.
 - Version persisted pane sizing when its default changes so old saved widths do not hide the updated layout; subsequent user resizing remains persistent.
 - Derive presentation checklists from exact accepted-event prefixes and read-only examples from supplied lesson data; never let inferred presentation state replace lesson graders or progress IDs.
+- Public Excel guides live in the `src/data/excel-content.ts` registry; only `published` entries resolve, list, or enter sitemaps, and cross-links go through `SafeExcelLink` so drafts never produce internal 404s. Practice routes stay `noindex, follow`.

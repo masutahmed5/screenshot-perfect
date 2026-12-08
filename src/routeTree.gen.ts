@@ -18,7 +18,13 @@ import { Route as SitemapRouteImport } from './routes/sitemap'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TryLessonsRouteImport } from './routes/try-lessons'
+import { Route as ExcelIndexRouteImport } from './routes/excel.index'
+import { Route as ExcelShortcutsRouteImport } from './routes/excel.shortcuts'
 import { Route as PracticeLessonIdRouteImport } from './routes/practice.$lessonId'
+import { Route as ExcelCompareSlugRouteImport } from './routes/excel.compare.$slug'
+import { Route as ExcelErrorsSlugRouteImport } from './routes/excel.errors.$slug'
+import { Route as ExcelFunctionsSlugRouteImport } from './routes/excel.functions.$slug'
+import { Route as ExcelHowToSlugRouteImport } from './routes/excel.how-to.$slug'
 import { Route as LearnTrackTrackIdRouteImport } from './routes/learn_.track.$trackId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -66,9 +72,39 @@ const TryLessonsRoute = TryLessonsRouteImport.update({
   path: '/try-lessons',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExcelIndexRoute = ExcelIndexRouteImport.update({
+  id: '/excel/',
+  path: '/excel/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExcelShortcutsRoute = ExcelShortcutsRouteImport.update({
+  id: '/excel/shortcuts',
+  path: '/excel/shortcuts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PracticeLessonIdRoute = PracticeLessonIdRouteImport.update({
   id: '/practice/$lessonId',
   path: '/practice/$lessonId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExcelCompareSlugRoute = ExcelCompareSlugRouteImport.update({
+  id: '/excel/compare/$slug',
+  path: '/excel/compare/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExcelErrorsSlugRoute = ExcelErrorsSlugRouteImport.update({
+  id: '/excel/errors/$slug',
+  path: '/excel/errors/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExcelFunctionsSlugRoute = ExcelFunctionsSlugRouteImport.update({
+  id: '/excel/functions/$slug',
+  path: '/excel/functions/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExcelHowToSlugRoute = ExcelHowToSlugRouteImport.update({
+  id: '/excel/how-to/$slug',
+  path: '/excel/how-to/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LearnTrackTrackIdRoute = LearnTrackTrackIdRouteImport.update({
@@ -87,7 +123,13 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/try-lessons': typeof TryLessonsRoute
+  '/excel/shortcuts': typeof ExcelShortcutsRoute
   '/practice/$lessonId': typeof PracticeLessonIdRoute
+  '/excel/': typeof ExcelIndexRoute
+  '/excel/compare/$slug': typeof ExcelCompareSlugRoute
+  '/excel/errors/$slug': typeof ExcelErrorsSlugRoute
+  '/excel/functions/$slug': typeof ExcelFunctionsSlugRoute
+  '/excel/how-to/$slug': typeof ExcelHowToSlugRoute
   '/learn/track/$trackId': typeof LearnTrackTrackIdRoute
 }
 export interface FileRoutesByTo {
@@ -100,7 +142,13 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/try-lessons': typeof TryLessonsRoute
+  '/excel/shortcuts': typeof ExcelShortcutsRoute
   '/practice/$lessonId': typeof PracticeLessonIdRoute
+  '/excel': typeof ExcelIndexRoute
+  '/excel/compare/$slug': typeof ExcelCompareSlugRoute
+  '/excel/errors/$slug': typeof ExcelErrorsSlugRoute
+  '/excel/functions/$slug': typeof ExcelFunctionsSlugRoute
+  '/excel/how-to/$slug': typeof ExcelHowToSlugRoute
   '/learn/track/$trackId': typeof LearnTrackTrackIdRoute
 }
 export interface FileRoutesById {
@@ -114,7 +162,13 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/try-lessons': typeof TryLessonsRoute
+  '/excel/shortcuts': typeof ExcelShortcutsRoute
   '/practice/$lessonId': typeof PracticeLessonIdRoute
+  '/excel/': typeof ExcelIndexRoute
+  '/excel/compare/$slug': typeof ExcelCompareSlugRoute
+  '/excel/errors/$slug': typeof ExcelErrorsSlugRoute
+  '/excel/functions/$slug': typeof ExcelFunctionsSlugRoute
+  '/excel/how-to/$slug': typeof ExcelHowToSlugRoute
   '/learn_/track/$trackId': typeof LearnTrackTrackIdRoute
 }
 export interface FileRouteTypes {
@@ -129,7 +183,13 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/try-lessons'
+    | '/excel/shortcuts'
     | '/practice/$lessonId'
+    | '/excel/'
+    | '/excel/compare/$slug'
+    | '/excel/errors/$slug'
+    | '/excel/functions/$slug'
+    | '/excel/how-to/$slug'
     | '/learn/track/$trackId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -142,7 +202,13 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/try-lessons'
+    | '/excel/shortcuts'
     | '/practice/$lessonId'
+    | '/excel'
+    | '/excel/compare/$slug'
+    | '/excel/errors/$slug'
+    | '/excel/functions/$slug'
+    | '/excel/how-to/$slug'
     | '/learn/track/$trackId'
   id:
     | '__root__'
@@ -155,7 +221,13 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/terms'
     | '/try-lessons'
+    | '/excel/shortcuts'
     | '/practice/$lessonId'
+    | '/excel/'
+    | '/excel/compare/$slug'
+    | '/excel/errors/$slug'
+    | '/excel/functions/$slug'
+    | '/excel/how-to/$slug'
     | '/learn_/track/$trackId'
   fileRoutesById: FileRoutesById
 }
@@ -169,7 +241,13 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   TryLessonsRoute: typeof TryLessonsRoute
+  ExcelShortcutsRoute: typeof ExcelShortcutsRoute
   PracticeLessonIdRoute: typeof PracticeLessonIdRoute
+  ExcelIndexRoute: typeof ExcelIndexRoute
+  ExcelCompareSlugRoute: typeof ExcelCompareSlugRoute
+  ExcelErrorsSlugRoute: typeof ExcelErrorsSlugRoute
+  ExcelFunctionsSlugRoute: typeof ExcelFunctionsSlugRoute
+  ExcelHowToSlugRoute: typeof ExcelHowToSlugRoute
   LearnTrackTrackIdRoute: typeof LearnTrackTrackIdRoute
 }
 
@@ -238,11 +316,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TryLessonsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/excel/': {
+      id: '/excel/'
+      path: '/excel'
+      fullPath: '/excel/'
+      preLoaderRoute: typeof ExcelIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/excel/shortcuts': {
+      id: '/excel/shortcuts'
+      path: '/excel/shortcuts'
+      fullPath: '/excel/shortcuts'
+      preLoaderRoute: typeof ExcelShortcutsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/practice/$lessonId': {
       id: '/practice/$lessonId'
       path: '/practice/$lessonId'
       fullPath: '/practice/$lessonId'
       preLoaderRoute: typeof PracticeLessonIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/excel/compare/$slug': {
+      id: '/excel/compare/$slug'
+      path: '/excel/compare/$slug'
+      fullPath: '/excel/compare/$slug'
+      preLoaderRoute: typeof ExcelCompareSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/excel/errors/$slug': {
+      id: '/excel/errors/$slug'
+      path: '/excel/errors/$slug'
+      fullPath: '/excel/errors/$slug'
+      preLoaderRoute: typeof ExcelErrorsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/excel/functions/$slug': {
+      id: '/excel/functions/$slug'
+      path: '/excel/functions/$slug'
+      fullPath: '/excel/functions/$slug'
+      preLoaderRoute: typeof ExcelFunctionsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/excel/how-to/$slug': {
+      id: '/excel/how-to/$slug'
+      path: '/excel/how-to/$slug'
+      fullPath: '/excel/how-to/$slug'
+      preLoaderRoute: typeof ExcelHowToSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn_/track/$trackId': {
@@ -265,7 +385,13 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   TryLessonsRoute: TryLessonsRoute,
+  ExcelShortcutsRoute: ExcelShortcutsRoute,
   PracticeLessonIdRoute: PracticeLessonIdRoute,
+  ExcelIndexRoute: ExcelIndexRoute,
+  ExcelCompareSlugRoute: ExcelCompareSlugRoute,
+  ExcelErrorsSlugRoute: ExcelErrorsSlugRoute,
+  ExcelFunctionsSlugRoute: ExcelFunctionsSlugRoute,
+  ExcelHowToSlugRoute: ExcelHowToSlugRoute,
   LearnTrackTrackIdRoute: LearnTrackTrackIdRoute,
 }
 export const routeTree = rootRouteImport

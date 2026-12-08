@@ -1,0 +1,23 @@
+export interface ShortcutEntry { action: string; windows: string; mac: string; group: string }
+export const EXCEL_SHORTCUTS: ShortcutEntry[] = [
+  { group: "Navigation", action: "Jump to edge of data", windows: "Ctrl+Arrow", mac: "Cmd+Arrow" },
+  { group: "Navigation", action: "Go to cell A1", windows: "Ctrl+Home", mac: "Fn+Ctrl+Left" },
+  { group: "Navigation", action: "Go to last used cell", windows: "Ctrl+End", mac: "Fn+Ctrl+Right" },
+  { group: "Selection", action: "Select to edge of data", windows: "Ctrl+Shift+Arrow", mac: "Cmd+Shift+Arrow" },
+  { group: "Selection", action: "Select entire column", windows: "Ctrl+Space", mac: "Ctrl+Space" },
+  { group: "Selection", action: "Select entire row", windows: "Shift+Space", mac: "Shift+Space" },
+  { group: "Selection", action: "Select all", windows: "Ctrl+A", mac: "Cmd+A" },
+  { group: "Editing", action: "Edit active cell", windows: "F2", mac: "Ctrl+U" },
+  { group: "Editing", action: "Fill down", windows: "Ctrl+D", mac: "Cmd+D" },
+  { group: "Editing", action: "Fill right", windows: "Ctrl+R", mac: "Cmd+R" },
+  { group: "Editing", action: "Undo", windows: "Ctrl+Z", mac: "Cmd+Z" },
+  { group: "Editing", action: "Insert current date", windows: "Ctrl+;", mac: "Ctrl+;" },
+  { group: "Formulas", action: "AutoSum", windows: "Alt+=", mac: "Cmd+Shift+T" },
+  { group: "Formulas", action: "Toggle absolute reference", windows: "F4", mac: "Cmd+T" },
+  { group: "Formulas", action: "Show formulas", windows: "Ctrl+`", mac: "Ctrl+`" },
+  { group: "Formatting", action: "Bold", windows: "Ctrl+B", mac: "Cmd+B" },
+  { group: "Formatting", action: "Currency format", windows: "Ctrl+Shift+$", mac: "Ctrl+Shift+$" },
+  { group: "Formatting", action: "Percent format", windows: "Ctrl+Shift+%", mac: "Ctrl+Shift+%" },
+  { group: "Data", action: "Create table", windows: "Ctrl+T", mac: "Cmd+T" },
+  { group: "Data", action: "Toggle filters", windows: "Ctrl+Shift+L", mac: "Cmd+Shift+F" },
+];

@@ -1,3 +1,4 @@
+import { SiteFooterColumns } from "@/components/excel/ExcelChrome";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowRight, Check } from "lucide-react";
@@ -121,6 +122,8 @@ function Landing() {
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
         <Logo />
         <nav className="flex items-center gap-6 text-sm text-muted-foreground">
+          <Link to="/excel" className="hidden hover:text-foreground sm:inline">Excel Guides</Link>
+          <Link to="/excel/shortcuts" className="hidden hover:text-foreground sm:inline">Shortcuts</Link>
           <Button asChild size="sm"><Link to="/dashboard">Start practicing</Link></Button>
         </nav>
       </header>
@@ -205,6 +208,7 @@ function Landing() {
           </span>
           <span>Learn by doing.</span>
         </div>
+        <SiteFooterColumns />
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 border-t border-primary-foreground/25 px-6 py-4 text-xs"><span>© {new Date().getFullYear()} Gridwise</span><nav className="ml-auto flex gap-5"><Link to="/terms" className="hover:underline">Terms</Link><Link to="/privacy" className="hover:underline">Privacy Policy</Link><Link to="/sitemap" className="hover:underline">Sitemap</Link></nav></div>
       </footer>
     </div>
