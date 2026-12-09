@@ -1,0 +1,614 @@
+{
+  "page": {
+    "url": "gridwise.com/excel/functions/countif-countifs",
+    "title_tag": "COUNTIF & COUNTIFS in Excel: Examples & Practice | Gridwise",
+    "title_tag_length": 58,
+    "meta_description": "Learn COUNTIF and COUNTIFS in Excel: syntax, multiple criteria, wildcards, and fixes for common errors. Try free interactive practice problems.",
+    "primary_keyword": "countif in excel",
+    "secondary_keywords": [
+      "countifs formula",
+      "countif multiple criteria",
+      "countif example",
+      "countif wildcard",
+      "countif practice"
+    ],
+    "target_length_words": 1800,
+    "h1": "COUNTIF and COUNTIFS in Excel: Syntax, Examples & Practice",
+    "badge": "Works in Excel 2007 and later, including 365",
+    "last_updated": "[date]"
+  },
+  "intro": "COUNTIF counts the cells in a range that meet one condition. COUNTIFS does the same with two or more conditions. The syntax is =COUNTIF(range, criteria) and =COUNTIFS(criteria_range1, criteria1, ...). Unlike SUMIFS, neither one needs a separate sum range, because they count cells instead of adding values.",
+  "sections": [
+    {
+      "id": "what-are-countif-and-countifs",
+      "heading": "What are COUNTIF and COUNTIFS?",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "They answer the question \"how many?\" about part of your data: how many orders came from the East region, how many students scored above 80, how many rows are still empty. Instead of filtering and counting by eye, you describe the condition once and Excel returns the count, which updates when the data changes."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use COUNTIF when you have one condition. Use COUNTIFS when you have more than one. COUNTIFS also works with a single condition, so many people use it every time."
+        }
+      ]
+    },
+    {
+      "id": "countif-syntax-explained",
+      "heading": "COUNTIF syntax explained",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "code",
+          "text": "=COUNTIF(range, criteria)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Argument",
+            "What it does",
+            "Example"
+          ],
+          "rows": [
+            [
+              "range",
+              "The cells Excel checks against your condition",
+              "A2:A9"
+            ],
+            [
+              "criteria",
+              "The condition, as text, a number, or a cell reference",
+              "\"East\""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "countif-example-step-by-step",
+      "heading": "COUNTIF example: step by step",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Here is a small sales table in A1:C9. It is the same table used on the SUMIF and SUMIFS page (/excel/functions/sumif-sumifs)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Region",
+            "Product",
+            "Sales"
+          ],
+          "rows": [
+            [
+              "East",
+              "Pens",
+              "120"
+            ],
+            [
+              "East",
+              "Paper",
+              "300"
+            ],
+            [
+              "West",
+              "Pens",
+              "80"
+            ],
+            [
+              "East",
+              "Pens",
+              "150"
+            ],
+            [
+              "West",
+              "Paper",
+              "220"
+            ],
+            [
+              "North",
+              "Pens",
+              "95"
+            ],
+            [
+              "East",
+              "Paper",
+              "410"
+            ],
+            [
+              "West",
+              "Pens",
+              "60"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "To count how many rows belong to the East region, enter:"
+        },
+        {
+          "type": "code",
+          "text": "=COUNTIF(A2:A9,\"East\")"
+        },
+        {
+          "type": "paragraph",
+          "text": "The parts:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "A2:A9 is where Excel looks for the condition.",
+            "\"East\" is the condition. Text criteria go in quotation marks."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Excel finds four cells that say East and returns 4."
+        },
+        {
+          "type": "paragraph",
+          "text": "To avoid typing the criteria, put the word in a cell, for example F1, and write =COUNTIF(A2:A9,F1). Now you can change F1 to West and the count updates."
+        }
+      ]
+    },
+    {
+      "id": "countif-criteria-operators-and-wildcards",
+      "heading": "COUNTIF criteria: operators and wildcards",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The criteria argument is more flexible than it looks."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "You want",
+            "Criteria",
+            "Example result on the table above"
+          ],
+          "rows": [
+            [
+              "Greater than or equal to a number",
+              "\">=100\"",
+              "=COUNTIF(C2:C9,\">=100\") returns 5"
+            ],
+            [
+              "Everything except one value",
+              "\"<>East\"",
+              "=COUNTIF(A2:A9,\"<>East\") returns 4"
+            ],
+            [
+              "Text that starts with letters",
+              "\"Pa*\"",
+              "=COUNTIF(B2:B9,\"Pa*\") returns 3"
+            ],
+            [
+              "Any single character",
+              "\"P?ns\"",
+              "Matches Pens"
+            ],
+            [
+              "A number in a cell",
+              "\">\"&F1",
+              "Joins the operator to the value in F1"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "A few rules to remember:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "The asterisk * stands for any number of characters and the question mark ? for exactly one.",
+            "When an operator and a cell reference go together, join them with an ampersand, as in \">\"&F1.",
+            "Criteria are not case-sensitive. \"east\" and \"EAST\" match the same cells."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "See the full guide to wildcard characters in Excel (/excel/how-to/excel-wildcards)."
+        }
+      ]
+    },
+    {
+      "id": "how-to-count-blank-and-non-blank-cells",
+      "heading": "How to count blank and non-blank cells",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use an empty-string criteria to count empty cells, and \"<>\" to count cells that are not empty:"
+        },
+        {
+          "type": "paragraph",
+          "text": "=COUNTIF(C2:C20,\"\") counts the empty cells."
+        },
+        {
+          "type": "paragraph",
+          "text": "=COUNTIF(C2:C20,\"<>\") counts the cells that contain something."
+        },
+        {
+          "type": "paragraph",
+          "text": "For simple totals without a condition, COUNTA and COUNTBLANK are shorter. See the comparison table further down."
+        }
+      ]
+    },
+    {
+      "id": "countifs-syntax-explained",
+      "heading": "COUNTIFS syntax explained",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "code",
+          "text": "=COUNTIFS(criteria_range1, criteria1, [criteria_range2, criteria2], ...)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Argument",
+            "What it does",
+            "Example"
+          ],
+          "rows": [
+            [
+              "criteria_range1",
+              "The first range to check",
+              "A2:A9"
+            ],
+            [
+              "criteria1",
+              "The first condition",
+              "\"East\""
+            ],
+            [
+              "criteria_range2, criteria2",
+              "Another range and condition. You can add up to 127 pairs",
+              "B2:B9, \"Pens\""
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "COUNTIFS uses AND logic: a row is counted only if it meets every condition. All the ranges must be the same size, or you get #VALUE!."
+        }
+      ]
+    },
+    {
+      "id": "countifs-example-step-by-step",
+      "heading": "COUNTIFS example: step by step",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To count East sales of pens only:"
+        },
+        {
+          "type": "code",
+          "text": "=COUNTIFS(A2:A9,\"East\",B2:B9,\"Pens\")"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "A2:A9,\"East\" is the first condition pair.",
+            "B2:B9,\"Pens\" is the second condition pair."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Only two rows meet both conditions, so the result is 2."
+        },
+        {
+          "type": "paragraph",
+          "text": "You can also use the same range twice to set a lower and an upper limit. To count sales from 100 to 300 inclusive:"
+        },
+        {
+          "type": "code",
+          "text": "=COUNTIFS(C2:C9,\">=100\",C2:C9,\"<=300\")"
+        },
+        {
+          "type": "paragraph",
+          "text": "This returns 4 (120, 300, 150, and 220)."
+        }
+      ]
+    },
+    {
+      "id": "countif-vs-countifs",
+      "heading": "COUNTIF vs COUNTIFS",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "",
+            "COUNTIF",
+            "COUNTIFS"
+          ],
+          "rows": [
+            [
+              "Number of conditions",
+              "One",
+              "One to 127"
+            ],
+            [
+              "Arguments",
+              "range, criteria",
+              "Pairs of criteria_range and criteria"
+            ],
+            [
+              "Size of the ranges",
+              "One range",
+              "All ranges must be the same size"
+            ],
+            [
+              "Excel versions",
+              "All",
+              "2007 and later"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Unlike SUMIF and SUMIFS, the argument order does not change between the two, which makes switching easier. For the sum versions, see SUMIF and SUMIFS (/excel/functions/sumif-sumifs)."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use-or-logic-with-countif",
+      "heading": "How to use OR logic with COUNTIF",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "COUNTIFS cannot do OR within a single criteria range, because every pair must be true. To count East and West rows, you have two options."
+        },
+        {
+          "type": "paragraph",
+          "text": "Add two COUNTIFs: =COUNTIF(A2:A9,\"East\")+COUNTIF(A2:A9,\"West\")"
+        },
+        {
+          "type": "paragraph",
+          "text": "Or use an array constant: =SUM(COUNTIF(A2:A9,{\"East\",\"West\"}))"
+        },
+        {
+          "type": "paragraph",
+          "text": "Both return 7. The second is shorter, but the first is easier to read and edit."
+        }
+      ]
+    },
+    {
+      "id": "countif-with-dates",
+      "heading": "COUNTIF with dates",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To count rows on or after a date, join the operator to a date value:"
+        },
+        {
+          "type": "code",
+          "text": "=COUNTIFS(D2:D100,\">=\"&DATE(2026,1,1),D2:D100,\"<=\"&DATE(2026,3,31))"
+        },
+        {
+          "type": "paragraph",
+          "text": "This counts the rows where the dates in column D fall in the first quarter of 2026. Building dates with the DATE function avoids regional date-format problems. See DATE function (/excel/functions/date)."
+        }
+      ]
+    },
+    {
+      "id": "how-to-find-duplicates-with-countif",
+      "heading": "How to find duplicates with COUNTIF",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "COUNTIF is the classic way to flag repeated values. In B2, enter:"
+        },
+        {
+          "type": "code",
+          "text": "=COUNTIF($A$2:$A$100,A2)>1"
+        },
+        {
+          "type": "paragraph",
+          "text": "The formula returns TRUE when the value in A2 appears more than once in the list. Fill it down, then filter for TRUE. The dollar signs lock the range so it does not shift as you fill down. You can also use the same formula as a rule in conditional formatting (/excel/how-to/conditional-formatting) to highlight the duplicates. To delete them, see remove duplicates (/excel/how-to/remove-duplicates)."
+        }
+      ]
+    },
+    {
+      "id": "common-countif-and-countifs-problems-and-how-to-fix-them",
+      "heading": "Common COUNTIF and COUNTIFS problems and how to fix them",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "subsection",
+          "heading": "The result is 0 but you expect a number",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The usual causes:"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "The condition has a stray space, such as \"East \" in the data. Clean the data with TRIM (/excel/functions/trim).",
+                "The criteria does not match exactly. COUNTIF matches the whole cell unless you add wildcards.",
+                "An operator was typed without quotation marks, for example >100 instead of \">100\"."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "#VALUE!",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "In COUNTIFS, the criteria ranges are different sizes, for example A2:A9 with B2:B10. Make every range cover the same rows. COUNTIF can also return #VALUE! when the criteria text is longer than 255 characters. See #VALUE! error (/excel/errors/value-error)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "Results change when you copy the formula down",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Ranges shift when you fill a formula down. Lock them with dollar signs, for example =COUNTIF($A$2:$A$9,F2). See absolute vs relative references (/excel/how-to/absolute-vs-relative-references)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "A count that is too low or too high",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Check the criteria range, not just the criteria. A range that stops one row early or includes a header row is a very common cause. Use Formulas > Evaluate Formula to step through it. See show formulas and Evaluate Formula (/excel/how-to/evaluate-formula)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "#NAME?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A typo in the function name, such as COUNTFIS. See #NAME? error (/excel/errors/name-error)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "count-vs-counta-vs-countblank-vs-countif",
+      "heading": "COUNT vs COUNTA vs COUNTBLANK vs COUNTIF",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Function",
+            "What it counts"
+          ],
+          "rows": [
+            [
+              "COUNT",
+              "Cells that contain numbers"
+            ],
+            [
+              "COUNTA",
+              "Cells that are not empty (numbers, text, and errors)"
+            ],
+            [
+              "COUNTBLANK",
+              "Empty cells"
+            ],
+            [
+              "COUNTIF / COUNTIFS",
+              "Cells that meet one or more conditions"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "If you do not need a condition, one of the first three is simpler. If you do, use COUNTIF or COUNTIFS. See COUNT, COUNTA and COUNTBLANK (/excel/functions/count)."
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "heading": "Practice COUNTIF and COUNTIFS (free)",
+    "intro": "The fastest way to learn conditional counts is to write them. Try these in the Gridwise practice grid. No account needed.",
+    "problems": [
+      {
+        "level": "Easy",
+        "prompt": "Column A holds regions for rows 2 to 20. Write a formula that counts the East rows.",
+        "answer": "=COUNTIF(A2:A20,\"East\")"
+      },
+      {
+        "level": "Medium",
+        "prompt": "Column B holds products. Count the rows that are East and Pens.",
+        "answer": "=COUNTIFS(A2:A20,\"East\",B2:B20,\"Pens\")"
+      },
+      {
+        "level": "Hard",
+        "prompt": "Column C holds sales. Count the East sales that are at least 100 and at most 500.",
+        "answer": "=COUNTIFS(A2:A20,\"East\",C2:C20,\">=100\",C2:C20,\"<=500\")"
+      }
+    ],
+    "cta": "Unlock all COUNTIF and COUNTIFS practice problems",
+    "cta_target": "conditional summaries track",
+    "dev_note": "render the problem prompts as HTML text and lazy-load the interactive grid."
+  },
+  "faq": [
+    {
+      "question": "What is the difference between COUNTIF and COUNTIFS?",
+      "answer": "COUNTIF handles one condition. COUNTIFS handles one or more, in pairs of range and criteria. COUNTIFS needs Excel 2007 or later."
+    },
+    {
+      "question": "Can COUNTIF use multiple criteria?",
+      "answer": "Not directly. Use COUNTIFS for multiple conditions that must all be true. For OR logic, add two COUNTIFs together or use an array constant inside SUM."
+    },
+    {
+      "question": "How do I count cells that contain certain text?",
+      "answer": "Use wildcards on both sides of the text: =COUNTIF(A2:A9,\"*east*\") counts every cell that contains the word east anywhere in it."
+    },
+    {
+      "question": "Is COUNTIF case-sensitive?",
+      "answer": "No. COUNTIF and COUNTIFS treat uppercase and lowercase text as the same. For a case-sensitive count you need SUMPRODUCT with the EXACT function."
+    },
+    {
+      "question": "How do I count unique values?",
+      "answer": "In Excel 365 or 2021, wrap UNIQUE in COUNTA: =COUNTA(UNIQUE(A2:A9)). In older versions, use =SUMPRODUCT(1/COUNTIF(A2:A9,A2:A9)). This works when there are no blank cells in the range. See UNIQUE function (/excel/functions/unique)."
+    }
+  ],
+  "related_links": [
+    {
+      "label": "Previous lesson",
+      "url": "[previous lesson in the track]"
+    },
+    {
+      "label": "Next lesson",
+      "url": "[next lesson in the track]"
+    },
+    {
+      "label": "SUMIF and SUMIFS",
+      "url": "/excel/functions/sumif-sumifs"
+    },
+    {
+      "label": "AVERAGEIF and AVERAGEIFS",
+      "url": "/excel/functions/averageif-averageifs"
+    },
+    {
+      "label": "UNIQUE function",
+      "url": "/excel/functions/unique"
+    },
+    {
+      "label": "Remove duplicates",
+      "url": "/excel/how-to/remove-duplicates"
+    },
+    {
+      "label": "Pivot tables for beginners",
+      "url": "/excel/how-to/pivot-tables-for-beginners"
+    },
+    {
+      "label": "Track hub: Learn Excel conditional summaries",
+      "url": "/excel/tracks/conditional-summaries"
+    }
+  ],
+  "implementation_notes": [
+    "Use one H1 only. All tables and formulas should be HTML text, not images.",
+    "Add JSON-LD for BreadcrumbList, LearningResource, and FAQPage (the FAQ is visible on the page).",
+    "Check every formula and result in a real worksheet before publishing. The sample results (4, 2, 4, 5, 3, 7) are based on the 8-row table above.",
+    "Spin-off pages to build later, each linking back to this pillar: /excel/functions/countifs, /excel/how-to/count-if-multiple-criteria, /excel/how-to/find-duplicates-in-excel, /excel/compare/countif-vs-countifs.",
+    "Replace the bracketed link placeholders once the linked pages exist, so you do not ship dead links."
+  ]
+}

@@ -1,0 +1,534 @@
+{
+  "page": {
+    "url": "gridwise.com/excel/functions/filter",
+    "title_tag": "FILTER Function in Excel: Examples & Practice | Gridwise",
+    "title_tag_length": 56,
+    "meta_description": "Learn the FILTER function in Excel: syntax, multiple criteria, OR logic, sorting results, and fixes for common errors. Try free practice problems.",
+    "primary_keyword": "filter function in excel",
+    "secondary_keywords": [
+      "excel filter formula",
+      "filter multiple criteria excel",
+      "filter with sort",
+      "filter if empty",
+      "filter practice"
+    ],
+    "target_length_words": 1800,
+    "h1": "FILTER Function in Excel: Syntax, Examples & Practice",
+    "badge": "Excel 365, Excel 2021 and Excel for the web only. Not available in Excel 2019 or earlier",
+    "last_updated": "[date]"
+  },
+  "intro": "FILTER returns only the rows (or columns) of a range that meet a condition you set. The syntax is =FILTER(array, include, [if_empty]). The results spill into the cells below the formula and update automatically when the source data changes.",
+  "sections": [
+    {
+      "id": "what-is-the-filter-function",
+      "heading": "What is the FILTER function?",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Filter button on the Data tab hides rows in your original table. FILTER works differently: it leaves the source data alone and writes a separate, live list of the matching rows somewhere else. That makes it ideal for reports, dashboards, and any list that has to stay current without you re-applying a filter."
+        },
+        {
+          "type": "paragraph",
+          "text": "Typical uses include listing all orders from one region, pulling every customer with an overdue balance, showing active employees only, and building a drop-down list from matching items."
+        }
+      ]
+    },
+    {
+      "id": "filter-syntax-explained",
+      "heading": "FILTER syntax explained",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "code",
+          "text": "=FILTER(array, include, [if_empty])"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Argument",
+            "What it does",
+            "Example"
+          ],
+          "rows": [
+            [
+              "array",
+              "The range to return rows or columns from",
+              "A2:C9"
+            ],
+            [
+              "include",
+              "A test that gives TRUE or FALSE for each row. It must have the same height as array",
+              "A2:A9=\"East\""
+            ],
+            [
+              "if_empty",
+              "Optional. What to show when no rows match",
+              "\"No matches\""
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Tip: the include argument is a comparison on a whole column, not on a single cell. Excel checks every row at once and keeps the rows where the answer is TRUE."
+        }
+      ]
+    },
+    {
+      "id": "filter-example-step-by-step",
+      "heading": "FILTER example: step by step",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Here is a small sales table in A1:C9. It is the same table used on the SUMIF and SUMIFS page (/excel/functions/sumif-sumifs)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Region",
+            "Product",
+            "Sales"
+          ],
+          "rows": [
+            [
+              "East",
+              "Pens",
+              "120"
+            ],
+            [
+              "East",
+              "Paper",
+              "300"
+            ],
+            [
+              "West",
+              "Pens",
+              "80"
+            ],
+            [
+              "East",
+              "Pens",
+              "150"
+            ],
+            [
+              "West",
+              "Paper",
+              "220"
+            ],
+            [
+              "North",
+              "Pens",
+              "95"
+            ],
+            [
+              "East",
+              "Paper",
+              "410"
+            ],
+            [
+              "West",
+              "Pens",
+              "60"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "To list every East row, enter this in one cell, for example E2:"
+        },
+        {
+          "type": "code",
+          "text": "=FILTER(A2:C9,A2:A9=\"East\")"
+        },
+        {
+          "type": "paragraph",
+          "text": "The parts:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "A2:C9 is the data to return. All three columns come back.",
+            "A2:A9=\"East\" is the test. It is TRUE on the four East rows."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The result fills a block of four rows and three columns starting at E2: East Pens 120, East Paper 300, East Pens 150, and East Paper 410. You typed one formula and Excel filled twelve cells. This is called a spill."
+        },
+        {
+          "type": "paragraph",
+          "text": "To avoid typing the criteria, put the word in a cell, for example H1, and write =FILTER(A2:C9,A2:A9=H1). Change H1 to West and the whole list updates."
+        }
+      ]
+    },
+    {
+      "id": "show-a-message-when-nothing-matches",
+      "heading": "Show a message when nothing matches",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "If no row meets the condition, FILTER returns a #CALC! error. The third argument replaces it with text you choose:"
+        },
+        {
+          "type": "code",
+          "text": "=FILTER(A2:C9,A2:A9=\"South\",\"No matches\")"
+        },
+        {
+          "type": "paragraph",
+          "text": "Since there is no South region in the table, the cell shows No matches. Always add this argument on dashboards and reports, so a person never sees a raw error."
+        }
+      ]
+    },
+    {
+      "id": "filter-with-multiple-conditions",
+      "heading": "FILTER with multiple conditions",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "subsection",
+          "heading": "AND: every condition must be true",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Multiply the tests. Excel treats TRUE as 1 and FALSE as 0, so the product is 1 only when both are true:"
+            },
+            {
+              "type": "code",
+              "text": "=FILTER(A2:C9,(A2:A9=\"East\")*(B2:B9=\"Pens\"))"
+            },
+            {
+              "type": "paragraph",
+              "text": "This returns the two East rows for Pens (120 and 150). Wrap each test in its own parentheses, or Excel will calculate in the wrong order."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "OR: any condition can be true",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Add the tests instead of multiplying them:"
+            },
+            {
+              "type": "code",
+              "text": "=FILTER(A2:C9,(A2:A9=\"East\")+(A2:A9=\"West\"))"
+            },
+            {
+              "type": "paragraph",
+              "text": "This returns the seven rows for East or West."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "Numbers and ranges",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Use comparison operators directly, with no quotation marks around the whole test:"
+            },
+            {
+              "type": "paragraph",
+              "text": "=FILTER(A2:C9,C2:C9>=100) returns the five rows with sales of 100 or more."
+            },
+            {
+              "type": "paragraph",
+              "text": "To set a lower and an upper limit, multiply two tests: =FILTER(A2:C9,(C2:C9>=100)*(C2:C9<=300))."
+            },
+            {
+              "type": "paragraph",
+              "text": "See FILTER with multiple conditions (/excel/how-to/filter-multiple-conditions) for more patterns."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-text-that-contains-a-word",
+      "heading": "Filter text that contains a word",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "FILTER has no wildcards, so use SEARCH inside ISNUMBER to match part of a cell:"
+        },
+        {
+          "type": "code",
+          "text": "=FILTER(A2:C9,ISNUMBER(SEARCH(\"pa\",B2:B9)))"
+        },
+        {
+          "type": "paragraph",
+          "text": "SEARCH returns a position when it finds the text and an error when it does not. ISNUMBER turns that into TRUE or FALSE. This returns the three rows where the product contains pa, which means Paper. SEARCH is not case-sensitive."
+        }
+      ]
+    },
+    {
+      "id": "return-only-the-columns-you-need",
+      "heading": "Return only the columns you need",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "If you want one column, point array at it:"
+        },
+        {
+          "type": "code",
+          "text": "=FILTER(C2:C9,A2:A9=\"East\")"
+        },
+        {
+          "type": "paragraph",
+          "text": "This returns just the four East sales figures. The include range can be a different column from the one you return, as long as both have the same number of rows."
+        }
+      ]
+    },
+    {
+      "id": "combine-filter-with-sort-and-unique",
+      "heading": "Combine FILTER with SORT and UNIQUE",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "FILTER keeps the order of the original data. Wrap it in SORT to order the results, or in UNIQUE to remove repeats."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "You want",
+            "Formula"
+          ],
+          "rows": [
+            [
+              "East rows, largest sales first",
+              "=SORT(FILTER(A2:C9,A2:A9=\"East\"),3,-1)"
+            ],
+            [
+              "The distinct products sold in the East",
+              "=UNIQUE(FILTER(B2:B9,A2:A9=\"East\"))"
+            ],
+            [
+              "The total of the East sales",
+              "=SUM(FILTER(C2:C9,A2:A9=\"East\"))"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In the SORT example, 3 is the column to sort by and -1 means descending. The UNIQUE example returns Pens and Paper. The SUM example returns 980, the same as the SUMIF on the SUMIF and SUMIFS page (/excel/functions/sumif-sumifs)."
+        },
+        {
+          "type": "paragraph",
+          "text": "See FILTER + SORT + UNIQUE together (/excel/how-to/filter-sort-unique) and SORT and SORTBY (/excel/functions/sort-sortby)."
+        }
+      ]
+    },
+    {
+      "id": "work-with-the-spilled-results",
+      "heading": "Work with the spilled results",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The block of results is called a spill range. You can only type the formula in its top-left cell, and the rest of the block is controlled by it. To refer to the whole block from another formula, add a hash after the first cell: if the formula is in E2, =E2# points to everything it returns. For example, =ROWS(E2#) counts how many rows came back. See spill ranges and the # operator (/excel/how-to/spill-ranges)."
+        }
+      ]
+    },
+    {
+      "id": "filter-vs-table-filters-vs-advanced-filter",
+      "heading": "FILTER vs Table filters vs Advanced Filter",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "",
+            "FILTER function",
+            "Table or AutoFilter",
+            "Advanced Filter"
+          ],
+          "rows": [
+            [
+              "Changes the source data view",
+              "No",
+              "Yes, hides rows",
+              "Optional"
+            ],
+            [
+              "Updates automatically",
+              "Yes",
+              "No, reapply when data changes",
+              "No"
+            ],
+            [
+              "Handles OR across columns",
+              "Yes",
+              "Limited",
+              "Yes"
+            ],
+            [
+              "Excel versions",
+              "365 and 2021+",
+              "All",
+              "All"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "If you only need to look at some rows once, a Table filter is quicker. If the list feeds a report that must stay current, FILTER is the better tool. See Table filters (/excel/how-to/table-filters)."
+        }
+      ]
+    },
+    {
+      "id": "common-filter-errors-and-how-to-fix-them",
+      "heading": "Common FILTER errors and how to fix them",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "subsection",
+          "heading": "#CALC!",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "No rows matched your condition and you did not set if_empty. Add a third argument such as \"No matches\"."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "#SPILL!",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Something is blocking the cells where the results want to go. Another value, a merged cell, or a table in the way will all cause it. Clear the cells below and to the right of the formula. See #SPILL! error (/excel/errors/spill-error)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "#VALUE!",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The include range is not the same height as the array, for example A2:C9 with A2:A10. Make both cover the same rows. See #VALUE! error (/excel/errors/value-error)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "#NAME?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Either a typo in the function name, or the file is open in a version of Excel that does not have FILTER, such as Excel 2019. See #NAME? error (/excel/errors/name-error)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "The results are missing rows you expect",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Check the data for stray spaces, such as \"East \", and for numbers stored as text. Clean the text with TRIM (/excel/functions/trim). See numbers stored as text (/excel/errors/numbers-stored-as-text)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "heading": "Practice FILTER (free)",
+    "intro": "The fastest way to learn FILTER is to write it. Try these in the Gridwise practice grid. No account needed.",
+    "problems": [
+      {
+        "level": "Easy",
+        "prompt": "The table is in A2:D50 and column C holds the status. Return every row where the status is Active.",
+        "answer": "=FILTER(A2:D50,C2:C50=\"Active\")"
+      },
+      {
+        "level": "Medium",
+        "prompt": "Show No active rows when nothing matches instead of an error.",
+        "answer": "=FILTER(A2:D50,C2:C50=\"Active\",\"No active rows\")"
+      },
+      {
+        "level": "Hard",
+        "prompt": "Column B holds the region and column D holds the amount. Return the Active rows for the East region, sorted by amount from largest to smallest.",
+        "answer": "=SORT(FILTER(A2:D50,(C2:C50=\"Active\")*(B2:B50=\"East\")),4,-1)"
+      }
+    ],
+    "cta": "Unlock all FILTER practice problems",
+    "cta_target": "dynamic filtering track",
+    "dev_note": "render the problem prompts as HTML text and lazy-load the interactive grid. Show the Excel 365 or 2021 badge near the practice section too."
+  },
+  "faq": [
+    {
+      "question": "Which Excel versions have the FILTER function?",
+      "answer": "Excel 365, Excel 2021, and Excel for the web. It is not in Excel 2019, 2016, or earlier. In those versions the formula shows #NAME?."
+    },
+    {
+      "question": "How do I filter with multiple criteria?",
+      "answer": "Multiply the tests for AND and add them for OR, with each test in parentheses. For example, (A2:A9=\"East\")*(B2:B9=\"Pens\") means East and Pens."
+    },
+    {
+      "question": "Why does FILTER return #CALC!?",
+      "answer": "No rows matched. Add the optional third argument to show a message instead, such as \"No matches\"."
+    },
+    {
+      "question": "Why does FILTER return #SPILL!?",
+      "answer": "The cells where the results should appear are not empty. Clear them, or move the formula to a free area."
+    },
+    {
+      "question": "Can FILTER return results from another sheet?",
+      "answer": "Yes. Put the sheet name before each range, for example =FILTER(Data!A2:C9,Data!A2:A9=\"East\"). The formula can live on a different sheet from the data."
+    },
+    {
+      "question": "Is there an alternative to FILTER for older Excel?",
+      "answer": "Use a Table filter or the Advanced Filter command. Both work in every version, but they do not update on their own. See Sort & Filter basics (/excel/how-to/sort-and-filter-basics)."
+    }
+  ],
+  "related_links": [
+    {
+      "label": "Previous lesson",
+      "url": "[previous lesson in the track]"
+    },
+    {
+      "label": "Next lesson",
+      "url": "[next lesson in the track]"
+    },
+    {
+      "label": "UNIQUE function",
+      "url": "/excel/functions/unique"
+    },
+    {
+      "label": "SORT and SORTBY",
+      "url": "/excel/functions/sort-sortby"
+    },
+    {
+      "label": "XLOOKUP function",
+      "url": "/excel/functions/xlookup"
+    },
+    {
+      "label": "Spill ranges and the # operator",
+      "url": "/excel/how-to/spill-ranges"
+    },
+    {
+      "label": "Table filters",
+      "url": "/excel/how-to/table-filters"
+    },
+    {
+      "label": "Track hub: Learn Excel dynamic filtering",
+      "url": "/excel/tracks/dynamic-filtering"
+    }
+  ],
+  "implementation_notes": [
+    "Use one H1 only. All tables and formulas should be HTML text, not images.",
+    "Add JSON-LD for BreadcrumbList, LearningResource, and FAQPage (the FAQ is visible on the page).",
+    "Check every formula and result in Excel 365 before publishing. The sample results (4 East rows, 2 East Pens rows, 7 East or West rows, 5 rows with sales of 100 or more, 3 Paper rows, and a SUM of 980) are based on the 8-row table above.",
+    "Spin-off pages to build later, each linking back to this pillar: /excel/how-to/filter-multiple-conditions, /excel/how-to/filter-contains-text, /excel/how-to/filter-sort-unique, /excel/errors/spill-error.",
+    "Replace the bracketed link placeholders once the linked pages exist, so you do not ship dead links."
+  ]
+}

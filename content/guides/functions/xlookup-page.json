@@ -1,0 +1,554 @@
+{
+  "page": {
+    "url": "gridwise.com/excel/functions/xlookup",
+    "title_tag": "XLOOKUP in Excel: Syntax, Examples & Practice | Gridwise",
+    "title_tag_length": 56,
+    "meta_description": "Learn how to use XLOOKUP in Excel with clear syntax, step-by-step examples, and fixes for common errors. Try free interactive practice problems.",
+    "primary_keyword": "xlookup in excel",
+    "secondary_keywords": [
+      "xlookup formula",
+      "xlookup example",
+      "how to use xlookup",
+      "xlookup vs vlookup",
+      "xlookup practice"
+    ],
+    "target_length_words": 1800,
+    "h1": "XLOOKUP in Excel: Syntax, Examples & Practice",
+    "badge": "Excel 365, Excel 2021 and Excel for the web only. Not available in Excel 2019 or earlier",
+    "last_updated": "[date]"
+  },
+  "intro": "XLOOKUP searches a range for a value and returns the matching value from another range. The syntax is =XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode]). It matches exactly by default, can look in any direction, and lets you choose what to show when nothing is found.",
+  "sections": [
+    {
+      "id": "what-is-xlookup",
+      "heading": "What is XLOOKUP?",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "XLOOKUP is the modern replacement for VLOOKUP, HLOOKUP, and most INDEX MATCH formulas. You give it the value to find, the range to search, and the range to return from. It does not care whether the return column sits to the left or the right of the search column, and it does not break when someone inserts a column."
+        },
+        {
+          "type": "paragraph",
+          "text": "Typical uses include pulling a price from a product ID, finding an employee's department, returning a result for the closest score band, and looking up the last order for a customer."
+        }
+      ]
+    },
+    {
+      "id": "xlookup-syntax-explained",
+      "heading": "XLOOKUP syntax explained",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "code",
+          "text": "=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Argument",
+            "What it does",
+            "Example"
+          ],
+          "rows": [
+            [
+              "lookup_value",
+              "The value you are searching for",
+              "A2"
+            ],
+            [
+              "lookup_array",
+              "The single row or column to search",
+              "$F$2:$F$8"
+            ],
+            [
+              "return_array",
+              "The row or column to return from. It must be the same size as lookup_array",
+              "$G$2:$G$8"
+            ],
+            [
+              "if_not_found",
+              "Optional. What to show when there is no match",
+              "\"Not listed\""
+            ],
+            [
+              "match_mode",
+              "Optional. 0 exact (default), -1 exact or next smaller, 1 exact or next larger, 2 wildcard",
+              "0"
+            ],
+            [
+              "search_mode",
+              "Optional. 1 first to last (default), -1 last to first, 2 or -2 for binary search",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Tip: only the first three arguments are required. Most everyday lookups need nothing more."
+        }
+      ]
+    },
+    {
+      "id": "xlookup-example-step-by-step",
+      "heading": "XLOOKUP example: step by step",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Say you have an order list in columns A and B, and a price list in columns F and G."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Product ID",
+            "Price"
+          ],
+          "rows": [
+            [
+              "P-101",
+              "4.50"
+            ],
+            [
+              "P-102",
+              "12.00"
+            ],
+            [
+              "P-103",
+              "7.25"
+            ],
+            [
+              "P-104",
+              "19.99"
+            ],
+            [
+              "P-105",
+              "3.10"
+            ],
+            [
+              "P-106",
+              "8.75"
+            ],
+            [
+              "P-107",
+              "15.00"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The IDs sit in F2:F8 and the prices in G2:G8. In cell C2, where A2 holds P-103, enter:"
+        },
+        {
+          "type": "code",
+          "text": "=XLOOKUP(A2,$F$2:$F$8,$G$2:$G$8)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Here is what each part does:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "A2 is the product ID to find.",
+            "$F$2:$F$8 is the column Excel searches.",
+            "$G$2:$G$8 is the column Excel returns the answer from."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The result is 7.25. Notice there is no column number and no TRUE or FALSE. The match is exact unless you say otherwise."
+        },
+        {
+          "type": "paragraph",
+          "text": "Now fill the formula down column C. The dollar signs lock both ranges so they do not shift as the formula moves, while A2 changes to A3, A4, and so on. If you are not sure why that works, read relative vs absolute references (/excel/how-to/absolute-vs-relative-references)."
+        }
+      ]
+    },
+    {
+      "id": "show-a-custom-message-when-nothing-is-found",
+      "heading": "Show a custom message when nothing is found",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The fourth argument replaces the #N/A error with text you choose:"
+        },
+        {
+          "type": "code",
+          "text": "=XLOOKUP(A2,$F$2:$F$8,$G$2:$G$8,\"Not listed\")"
+        },
+        {
+          "type": "paragraph",
+          "text": "If A2 holds an ID that is not in the price list, the cell shows Not listed instead of an error. This works without IFERROR or IFNA, and it only reacts to a missing match, so it will not hide other kinds of errors by accident."
+        }
+      ]
+    },
+    {
+      "id": "xlookup-can-look-left",
+      "heading": "XLOOKUP can look left",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "VLOOKUP can only return values from columns to the right of the lookup column. XLOOKUP has no such limit. If the prices are in column F and the IDs are in column G, this still works:"
+        },
+        {
+          "type": "code",
+          "text": "=XLOOKUP(A2,G2:G8,F2:F8)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Because the ranges are separate arguments, inserting or deleting columns in the table does not change the result."
+        }
+      ]
+    },
+    {
+      "id": "return-more-than-one-column",
+      "heading": "Return more than one column",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Point return_array at several columns and XLOOKUP returns the whole row of matches, spilling into the cells beside it:"
+        },
+        {
+          "type": "code",
+          "text": "=XLOOKUP(A2,$F$2:$F$8,$G$2:$H$8)"
+        },
+        {
+          "type": "paragraph",
+          "text": "If G holds the price and H holds the stock level, the formula fills two cells at once. Leave room to the right, or you will see a #SPILL! error."
+        }
+      ]
+    },
+    {
+      "id": "xlookup-match-modes-exact-approximate-and-wildcards",
+      "heading": "XLOOKUP match modes: exact, approximate, and wildcards",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "subsection",
+          "heading": "Exact match (the default)",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "match_mode 0 finds only an identical value. Use it for IDs, names, and codes."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "Approximate match",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Use -1 to return the exact match or the next smaller value, and 1 for the next larger value. This is what you need for grade bands, tax brackets, and commission tiers."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Score (min)",
+                "Grade"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "F"
+                ],
+                [
+                  "60",
+                  "D"
+                ],
+                [
+                  "70",
+                  "C"
+                ],
+                [
+                  "80",
+                  "B"
+                ],
+                [
+                  "90",
+                  "A"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "With this table in E2:F6, the formula =XLOOKUP(85,$E$2:$E$6,$F$2:$F$6,,-1) returns B, because 80 is the next smaller value below 85. The two commas in a row skip the optional if_not_found argument. Unlike VLOOKUP, the table does not need to be sorted for this to work."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "Wildcards",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Set match_mode to 2 to use * for any number of characters and ? for one character. For example, =XLOOKUP(\"P-1*\",F2:F8,G2:G8,,2) returns the price of the first ID that starts with P-1. Without the 2, Excel would look for the literal asterisk."
+            },
+            {
+              "type": "paragraph",
+              "text": "See XLOOKUP and wildcards (/excel/how-to/xlookup-wildcards) for more examples."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "search-from-the-bottom-to-find-the-last-match",
+      "heading": "Search from the bottom to find the last match",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "If a value appears more than once, XLOOKUP returns the first match from the top. To get the last match instead, set search_mode to -1:"
+        },
+        {
+          "type": "code",
+          "text": "=XLOOKUP(A2,F2:F8,G2:G8,,0,-1)"
+        },
+        {
+          "type": "paragraph",
+          "text": "This is handy for finding a customer's latest order in a list sorted by date."
+        }
+      ]
+    },
+    {
+      "id": "xlookup-with-multiple-criteria",
+      "heading": "XLOOKUP with multiple criteria",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To look up a value that depends on two columns, multiply the conditions inside lookup_array and search for 1:"
+        },
+        {
+          "type": "code",
+          "text": "=XLOOKUP(1,(A2:A20=F1)*(B2:B20=G1),C2:C20)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Each comparison returns TRUE or FALSE, and multiplying them gives 1 only on rows where both are true. See XLOOKUP with multiple criteria (/excel/how-to/xlookup-multiple-criteria)."
+        }
+      ]
+    },
+    {
+      "id": "two-way-lookup-with-xlookup",
+      "heading": "Two-way lookup with XLOOKUP",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Nest one XLOOKUP inside another to look up a row and a column at the same time. The inner formula picks the row, and the outer one picks the column:"
+        },
+        {
+          "type": "code",
+          "text": "=XLOOKUP(A2,F2:F6,XLOOKUP(B1,G1:J1,G2:J6))"
+        },
+        {
+          "type": "paragraph",
+          "text": "For older Excel versions, the same result comes from INDEX with two MATCH functions. See INDEX MATCH (/excel/functions/index-match)."
+        }
+      ]
+    },
+    {
+      "id": "xlookup-vs-vlookup-vs-index-match",
+      "heading": "XLOOKUP vs VLOOKUP vs INDEX MATCH",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "",
+            "VLOOKUP",
+            "XLOOKUP",
+            "INDEX MATCH"
+          ],
+          "rows": [
+            [
+              "Looks left",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Safe when columns are inserted",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Default match",
+              "Approximate",
+              "Exact",
+              "Exact (with 0)"
+            ],
+            [
+              "Built-in \"not found\" message",
+              "No",
+              "Yes",
+              "No"
+            ],
+            [
+              "Excel versions",
+              "All",
+              "365 and 2021+",
+              "All"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "If everyone who opens your file has Excel 365 or 2021, use XLOOKUP. If the file goes to people on older versions, INDEX MATCH is safer. Compare them in detail: VLOOKUP vs XLOOKUP (/excel/compare/vlookup-vs-xlookup), XLOOKUP vs INDEX MATCH (/excel/compare/xlookup-vs-index-match)."
+        }
+      ]
+    },
+    {
+      "id": "common-xlookup-errors-and-how-to-fix-them",
+      "heading": "Common XLOOKUP errors and how to fix them",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "subsection",
+          "heading": "#N/A",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Excel could not find the lookup value. The usual causes:"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "The value really is not in the list. Add the if_not_found argument to handle this on purpose.",
+                "A stray space at the end of the value. Wrap the lookup value in TRIM (/excel/functions/trim).",
+                "Numbers stored as text on one side and real numbers on the other. See numbers stored as text (/excel/errors/numbers-stored-as-text).",
+                "A wildcard was used without match_mode 2."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "#VALUE!",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The lookup_array and return_array do not line up, for example F2:F8 with G2:G9. Make both ranges cover the same rows. See #VALUE! error (/excel/errors/value-error)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "#SPILL!",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The result needs more cells than are free, usually because return_array has several columns and something is in the way. Clear the cells to the right or below the formula. See #SPILL! error (/excel/errors/spill-error)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "#NAME?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Either a typo in the function name, or the file is open in a version of Excel that does not have XLOOKUP, such as Excel 2019. See #NAME? error (/excel/errors/name-error)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "heading": "Practice XLOOKUP (free)",
+    "intro": "The fastest way to learn XLOOKUP is to write it. Try these in the Gridwise practice grid. No account needed.",
+    "problems": [
+      {
+        "level": "Easy",
+        "prompt": "Column A holds product IDs and F2:G8 holds the price list. Write the formula in B2 that returns the price for the ID in A2, then fill it down.",
+        "answer": "=XLOOKUP(A2,$F$2:$F$8,$G$2:$G$8)"
+      },
+      {
+        "level": "Medium",
+        "prompt": "Some IDs in column A are not in the price list. Show Not listed for those instead of an error.",
+        "answer": "=XLOOKUP(A2,$F$2:$F$8,$G$2:$G$8,\"Not listed\")"
+      },
+      {
+        "level": "Hard",
+        "prompt": "In this table the prices are in column F and the IDs are in column G. Return the price for the ID in A2.",
+        "answer": "=XLOOKUP(A2,$G$2:$G$8,$F$2:$F$8)"
+      }
+    ],
+    "cta": "Unlock all XLOOKUP practice problems",
+    "cta_target": "lookups track",
+    "dev_note": "render the problem prompts as HTML text and lazy-load the interactive grid. Show the Excel 365 or 2021 badge near the practice section too."
+  },
+  "faq": [
+    {
+      "question": "What is the difference between XLOOKUP and VLOOKUP?",
+      "answer": "XLOOKUP matches exactly by default, can return values from the left, does not use column numbers, and has a built-in not-found message. VLOOKUP works in every Excel version, but defaults to approximate match and breaks when columns move."
+    },
+    {
+      "question": "Which Excel versions have XLOOKUP?",
+      "answer": "Excel 365, Excel 2021, and Excel for the web. It is not in Excel 2019, 2016, or earlier. In those versions the formula shows #NAME?."
+    },
+    {
+      "question": "Can XLOOKUP return multiple values?",
+      "answer": "It can return several columns from the first matching row. It cannot return several matching rows. For that, use the FILTER function (/excel/functions/filter)."
+    },
+    {
+      "question": "Is XLOOKUP case-sensitive?",
+      "answer": "No. XLOOKUP treats uppercase and lowercase text as the same."
+    },
+    {
+      "question": "Should I still learn VLOOKUP?",
+      "answer": "Yes, because it is in millions of existing workbooks and works everywhere. But if your Excel supports it, XLOOKUP is the better formula to write today. See VLOOKUP (/excel/functions/vlookup)."
+    }
+  ],
+  "related_links": [
+    {
+      "label": "Previous lesson",
+      "url": "[previous lesson in the track]"
+    },
+    {
+      "label": "Next lesson",
+      "url": "[next lesson in the track]"
+    },
+    {
+      "label": "VLOOKUP function",
+      "url": "/excel/functions/vlookup"
+    },
+    {
+      "label": "INDEX MATCH",
+      "url": "/excel/functions/index-match"
+    },
+    {
+      "label": "FILTER function",
+      "url": "/excel/functions/filter"
+    },
+    {
+      "label": "IFNA function",
+      "url": "/excel/functions/ifna"
+    },
+    {
+      "label": "Absolute vs relative references",
+      "url": "/excel/how-to/absolute-vs-relative-references"
+    },
+    {
+      "label": "Track hub: Learn Excel lookups",
+      "url": "/excel/tracks/lookups"
+    }
+  ],
+  "implementation_notes": [
+    "Use one H1 only. All tables and formulas should be HTML text, not images.",
+    "Add JSON-LD for BreadcrumbList, LearningResource, and FAQPage (the FAQ is visible on the page).",
+    "Check every formula and result in Excel 365 before publishing, including the 7.25 and B outputs and the two-way lookup.",
+    "Spin-off pages to build later, each linking back to this pillar: /excel/functions/xlookup-wildcards, /excel/how-to/xlookup-multiple-criteria, /excel/how-to/xlookup-return-multiple-columns, /excel/compare/xlookup-vs-index-match.",
+    "Replace the bracketed link placeholders once the linked pages exist, so you do not ship dead links."
+  ]
+}

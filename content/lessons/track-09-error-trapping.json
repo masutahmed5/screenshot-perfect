@@ -1,0 +1,5091 @@
+[
+ {
+  "id": "L101",
+  "number": 101,
+  "track": "09-error-trapping",
+  "level": "advanced",
+  "title": "IFERROR basics",
+  "version_badge": null,
+  "legacy_number": null,
+  "estimated_minutes": 8,
+  "objectives": [
+   "By the end you can replace an error with a value you choose, and you know when IFERROR is hiding a real mistake."
+  ],
+  "about": "IFERROR shows a value you choose when a formula gives any error, and shows the formula's own result when it does not. You give it two things: the formula to try, and what to show if it fails. For example, =IFERROR(B2/C2,0) shows 0 when the division fails. Use it to keep a dashboard tidy where an error is expected, such as a ratio with no data yet. But IFERROR hides every kind of error, including real mistakes such as a misspelled function or a deleted column. A hidden mistake gives a wrong number with no warning. So decide which error you expect first. Then wrap only that formula.",
+  "syntax": "IFERROR(value, value_if_error)",
+  "examples": [
+   {
+    "scenario": "A manager shows 0 where a ratio cannot be worked out.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Revenue",
+     "C1": "Units",
+     "A2": "Paper",
+     "B2": 90,
+     "C2": 0
+    },
+    "start_cell": "D2",
+    "formula": "=IFERROR(B2/C2,0)",
+    "result": "0",
+    "why": "The division fails because the units are 0, so IFERROR shows 0 instead."
+   },
+   {
+    "scenario": "A team lead shows a message instead of an error.",
+    "cells": {
+     "A1": "Region",
+     "B1": "Sales",
+     "C1": "Target",
+     "A2": "West",
+     "B2": 80,
+     "C2": 0
+    },
+    "start_cell": "D2",
+    "formula": "=IFERROR(B2/C2,\"No data\")",
+    "result": "No data",
+    "why": "Text goes in quotation marks, and it replaces the error."
+   },
+   {
+    "scenario": "An analyst leaves the cell looking empty.",
+    "cells": {
+     "A1": "Day",
+     "B1": "Orders",
+     "C1": "Visits",
+     "A2": "Tue",
+     "B2": 0,
+     "C2": 0
+    },
+    "start_cell": "D2",
+    "formula": "=IFERROR(B2/C2,\"\")",
+    "result": "(empty)",
+    "why": "Two quotation marks with nothing between them give an empty look."
+   },
+   {
+    "scenario": "A clerk misspells SUM inside IFERROR.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Amount",
+     "A2": "Pens",
+     "B2": 100,
+     "A3": "Paper",
+     "B3": 50
+    },
+    "start_cell": "D2",
+    "formula": "=IFERROR(SUMM(B2:B3),0)",
+    "result": "0",
+    "why": "SUMM is a typo, but IFERROR hides the #NAME? and shows 0. The total looks valid and is wrong."
+   }
+  ],
+  "watch_out": [
+   "IFERROR hides every error, including #REF! and #NAME?. A hidden real mistake gives a wrong number with no warning.",
+   "Replacing an error with 0 can distort totals and averages. Use \"\" or a message when 0 would mislead.",
+   "Decide which error you expect before you trap it, and wrap only the part that may fail."
+  ],
+  "recap": "You can now trap errors, and you know the risk. Next, IFNA catches only the error you expect from a lookup.",
+  "steps": [
+   {
+    "id": "L101-S1",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "A price list divides revenue by units, but the Paper row has no units yet and shows #DIV/0!. In D2, show 0 instead of the error, ready to fill down to D4.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Revenue",
+        "C1": "Units",
+        "D1": "Price",
+        "A2": "Pens",
+        "B2": 120,
+        "C2": 40,
+        "A3": "Paper",
+        "B3": 90,
+        "C3": 0,
+        "A4": "Ink",
+        "B4": 150,
+        "C4": 50
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 3
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IFERROR(B2/C2,0)"
+     ],
+     "required_functions": [
+      "IFERROR"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "C3": 30
+       },
+       "expect": {
+        "D2": 3
+       }
+      },
+      {
+       "change": {
+        "C2": 0
+       },
+       "expect": {
+        "D2": 0
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "D2",
+      "to": "D4",
+      "direction": "down",
+      "expect": {
+       "D3": 0,
+       "D4": 3
+      }
+     }
+    },
+    "hints": [
+     "Which function replaces an error with a value you choose?",
+     "IFERROR(value, value_if_error) tries the first part and shows the second part if it gives an error. Put the division first and 0 second.",
+     "Type =IFERROR(B2/C2,0) in D2 and fill down. Paper has 0 units, so the division fails and D3 shows 0."
+    ],
+    "explanation": "IFERROR tries the division and shows 0 only when the division fails.",
+    "common_mistakes": [
+     {
+      "pattern": "=B2/C2",
+      "message": "Without IFERROR, the Paper row still shows #DIV/0!. Wrap the division in IFERROR.",
+      "example_formula": "=B2/C2"
+     },
+     {
+      "pattern": "=IFERROR(B2/C2,\"0\")",
+      "message": "Quotation marks make \"0\" text. Type 0 without quotes so it stays a number.",
+      "example_formula": "=IFERROR(B2/C2,\"0\")"
+     },
+     {
+      "pattern": "=IFERROR(B2/C2)",
+      "message": "IFERROR needs a second argument: the value to show when there is an error.",
+      "example_formula": "=IFERROR(B2/C2)"
+     },
+     {
+      "pattern": "=IFERROR(B$2/C2,0)",
+      "message": "B$2 is locked to row 2, so every filled row divides the first revenue. Use B2.",
+      "example_formula": "=IFERROR(B$2/C2,0)"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L101-S2",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "A sales sheet divides sales by target, but the West target is not set, so it is 0. In D2, show the words No data instead of the error, ready to fill down to D4.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Region",
+        "B1": "Sales",
+        "C1": "Target",
+        "D1": "Attainment",
+        "A2": "East",
+        "B2": 120,
+        "C2": 100,
+        "A3": "West",
+        "B3": 80,
+        "C3": 0,
+        "A4": "North",
+        "B4": 60,
+        "C4": 75
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 1.2
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IFERROR(B2/C2,\"No data\")"
+     ],
+     "required_functions": [
+      "IFERROR"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "C3": 100
+       },
+       "expect": {
+        "D2": 1.2
+       }
+      },
+      {
+       "change": {
+        "C2": 0
+       },
+       "expect": {
+        "D2": "No data"
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "D2",
+      "to": "D4",
+      "direction": "down",
+      "expect": {
+       "D3": "No data",
+       "D4": 0.8
+      }
+     }
+    },
+    "hints": [
+     "The replacement is words this time. How do you write words inside a formula?",
+     "Put the words in quotation marks as the second argument of IFERROR. The division goes first, with sales on top and target below.",
+     "Type =IFERROR(B2/C2,\"No data\") in D2 and fill down. West has a target of 0, so D3 shows No data."
+    ],
+    "explanation": "IFERROR replaces the error with the words you gave in quotation marks.",
+    "common_mistakes": [
+     {
+      "pattern": "=IFERROR(B2/C2,NO DATA)",
+      "message": "Text needs quotation marks: \"No data\".",
+      "example_formula": "=IFERROR(B2/C2,No data)"
+     },
+     {
+      "pattern": "=IFERROR(B2/C2,\"\")",
+      "message": "That shows a blank, not the words No data.",
+      "example_formula": "=IFERROR(B2/C2,\"\")"
+     },
+     {
+      "pattern": "=IFERROR(C2/B2,\"NO DATA\")",
+      "message": "The division is upside down. Sales go on top and the target below.",
+      "example_formula": "=IFERROR(C2/B2,\"No data\")"
+     },
+     {
+      "pattern": "=B2/C2",
+      "message": "Without IFERROR, the West row still shows #DIV/0!.",
+      "example_formula": "=B2/C2"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L101-S3",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "A web report divides orders by visits, but one day had no visits at all. In D2, make the cell look empty when the division fails, ready to fill down to D4.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Day",
+        "B1": "Orders",
+        "C1": "Visits",
+        "D1": "Conversion",
+        "A2": "Mon",
+        "B2": 30,
+        "C2": 200,
+        "A3": "Tue",
+        "B3": 0,
+        "C3": 0,
+        "A4": "Wed",
+        "B4": 45,
+        "C4": 300
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 0.15
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IFERROR(B2/C2,\"\")"
+     ],
+     "required_functions": [
+      "IFERROR"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "C3": 10
+       },
+       "expect": {
+        "D2": 0.15
+       }
+      },
+      {
+       "change": {
+        "C2": 0
+       },
+       "expect": {
+        "D2": ""
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "D2",
+      "to": "D4",
+      "direction": "down",
+      "expect": {
+       "D3": "",
+       "D4": 0.15
+      }
+     }
+    },
+    "hints": [
+     "Which value looks empty? How do you write it?",
+     "Two quotation marks with nothing between them are empty text. Use them as the second argument.",
+     "Type =IFERROR(B2/C2,\"\") in D2 and fill down. Tuesday has 0 visits, so D3 looks empty."
+    ],
+    "explanation": "Empty quotation marks make the failed cells look blank, without showing a misleading 0.",
+    "common_mistakes": [
+     {
+      "pattern": "=IFERROR(B2/C2,0)",
+      "message": "That shows 0, which looks like a real rate of 0. The task asks for an empty look.",
+      "example_formula": "=IFERROR(B2/C2,0)"
+     },
+     {
+      "pattern": "=IFERROR(B2/C2,\" \")",
+      "message": "A space is not empty text. Use two quotation marks with nothing between them.",
+      "example_formula": "=IFERROR(B2/C2,\" \")"
+     },
+     {
+      "pattern": "=IFERROR(B2/C2,\"N/A\")",
+      "message": "That shows n/a. The task asks for an empty look.",
+      "example_formula": "=IFERROR(B2/C2,\"n/a\")"
+     },
+     {
+      "pattern": "=B2/C2",
+      "message": "Without IFERROR, the Tuesday row still shows #DIV/0!.",
+      "example_formula": "=B2/C2"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L101-S4",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "The region to report is typed in E2. In F2, return the average sales for that region, or 0 when the region has no sales.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Region",
+        "B1": "Sales",
+        "E1": "Region",
+        "F1": "Average",
+        "A2": "East",
+        "B2": 120,
+        "E2": "West",
+        "A3": "West",
+        "B3": 80,
+        "A4": "East",
+        "B4": 100,
+        "A5": "North",
+        "B5": 60,
+        "A6": "West",
+        "B6": 90,
+        "A7": "South",
+        "B7": 200
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "F2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "F2",
+     "target_cells": [
+      "F2"
+     ],
+     "accepted_values": {
+      "F2": 85
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IFERROR(AVERAGEIF(A2:A7,E2,B2:B7),0)"
+     ],
+     "required_functions": [
+      "IFERROR"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "E2": "Central"
+       },
+       "expect": {
+        "F2": 0
+       }
+      },
+      {
+       "change": {
+        "E2": "East"
+       },
+       "expect": {
+        "F2": 110
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "A region with no rows has nothing to average. What does AVERAGEIF show, and how do you catch it?",
+     "AVERAGEIF gives #DIV/0! when no row matches. Put it first inside IFERROR, with 0 as the value to show.",
+     "Type =IFERROR(AVERAGEIF(A2:A7,E2,B2:B7),0) in F2. West averages 85, and a region with no rows, such as Central, shows 0."
+    ],
+    "explanation": "IFERROR catches the #DIV/0! that AVERAGEIF gives when no row matches.",
+    "common_mistakes": [
+     {
+      "pattern": "=AVERAGEIF(A2:A7,E2,B2:B7)",
+      "message": "For a region with no rows this shows #DIV/0!. Wrap it in IFERROR with 0.",
+      "example_formula": "=AVERAGEIF(A2:A7,E2,B2:B7)"
+     },
+     {
+      "pattern": "=IFERROR(AVERAGEIF(A2:A7,\"E2\",B2:B7),0)",
+      "message": "Quotation marks make \"E2\" literal text, so every region gives 0. Use E2 without quotes.",
+      "example_formula": "=IFERROR(AVERAGEIF(A2:A7,\"E2\",B2:B7),0)"
+     },
+     {
+      "pattern": "=IFERROR(AVERAGEIF(A2:A7,E2,B2:B7),\"\")",
+      "message": "That shows an empty look. The task asks for 0.",
+      "example_formula": "=IFERROR(AVERAGEIF(A2:A7,E2,B2:B7),\"\")"
+     },
+     {
+      "pattern": "=IFERROR(SUMIF(A2:A7,E2,B2:B7),0)",
+      "message": "SUMIF adds the sales instead of averaging them. Use AVERAGEIF.",
+      "example_formula": "=IFERROR(SUMIF(A2:A7,E2,B2:B7),0)"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L101-S5",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "apply",
+    "prompt": "A dashboard total in D2 shows 0, but the amounts in B2:B6 clearly add up to more. The formula wraps IFERROR around a typo. Rewrite D2 so it shows the real total.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Amount",
+        "D1": "Total",
+        "A2": "Pens",
+        "B2": 100,
+        "D2": "=IFERROR(SUMM(B2:B6),0)",
+        "A3": "Paper",
+        "B3": 50,
+        "A4": "Ink",
+        "B4": 40,
+        "A5": "Tape",
+        "B5": 30,
+        "A6": "Glue",
+        "B6": 20
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 240
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=SUM(B2:B6)",
+      "=IFERROR(SUM(B2:B6),0)"
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B2": 200
+       },
+       "expect": {
+        "D2": 340
+       }
+      },
+      {
+       "change": {
+        "B6": 10
+       },
+       "expect": {
+        "D2": 230
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "IFERROR hid something. What would the total show without it?",
+     "Remove IFERROR for a moment and read the error. #NAME? means Excel does not know the function name. Fix the name, then ask whether any trap is needed.",
+     "The function name SUMM is a typo, and IFERROR turned the #NAME? into 0. Type =SUM(B2:B6) in D2. There is no expected error to trap here."
+    ],
+    "explanation": "IFERROR had hidden a typo. Fixing the function name shows the real total.",
+    "common_mistakes": [
+     {
+      "pattern": "=IFERROR(SUMM(B2:B6),0)",
+      "message": "That is the original formula. IFERROR hides the #NAME? caused by SUMM, so the total shows 0.",
+      "example_formula": "=IFERROR(SUMM(B2:B6),0)"
+     },
+     {
+      "pattern": "=SUMM(B2:B6)",
+      "message": "Without IFERROR the typo shows as #NAME?. Correct the function name: SUM.",
+      "example_formula": "=SUMM(B2:B6)"
+     },
+     {
+      "pattern": "=IFERROR(SUMM(B2:B6),\"CHECK\")",
+      "message": "Any replacement hides the error just as 0 did. Fix the typo itself.",
+      "example_formula": "=IFERROR(SUMM(B2:B6),\"Check\")"
+     },
+     {
+      "pattern": "=SUM(B2:B5)",
+      "message": "That fixes the name but stops one row short. Cover B2:B6.",
+      "example_formula": "=SUM(B2:B5)"
+     }
+    ],
+    "engine_support": "needs_engine"
+   }
+  ]
+ },
+ {
+  "id": "L102",
+  "number": 102,
+  "track": "09-error-trapping",
+  "level": "advanced",
+  "title": "IFNA: catch only #N/A",
+  "version_badge": null,
+  "legacy_number": null,
+  "estimated_minutes": 8,
+  "objectives": [
+   "By the end you can catch only the #N/A error from a lookup and let every other error show."
+  ],
+  "about": "IFNA is the precise version of IFERROR. It replaces only the #N/A error, which a lookup returns when it finds no match, and lets every other error through. That matters because a different error, such as #REF! or #VALUE!, signals a real mistake that you want to see. You give it the formula to try and the value to show for #N/A. For example, =IFNA(VLOOKUP(A2,$F$2:$G$5,2,FALSE),\"Not found\") shows Not found for a missing code. It would still show #REF! if the column number were wrong. Use IFNA whenever the only failure you expect is a missing match.",
+  "syntax": "IFNA(value, value_if_na)",
+  "examples": [
+   {
+    "scenario": "A buyer looks up a code that is in the table.",
+    "cells": {
+     "A1": "Code",
+     "B1": "Price",
+     "A2": "P-102",
+     "F1": "Code",
+     "G1": "Price",
+     "F2": "P-101",
+     "G2": 4,
+     "F3": "P-102",
+     "G3": 6
+    },
+    "start_cell": "B2",
+    "formula": "=IFNA(VLOOKUP(A2,F2:G3,2,FALSE),\"Not found\")",
+    "result": "6",
+    "why": "The lookup succeeds, so IFNA passes the price through."
+   },
+   {
+    "scenario": "A buyer looks up a code that is missing.",
+    "cells": {
+     "A1": "Code",
+     "B1": "Price",
+     "A2": "P-109",
+     "F1": "Code",
+     "G1": "Price",
+     "F2": "P-101",
+     "G2": 4,
+     "F3": "P-102",
+     "G3": 6
+    },
+    "start_cell": "B2",
+    "formula": "=IFNA(VLOOKUP(A2,F2:G3,2,FALSE),\"Not found\")",
+    "result": "Not found",
+    "why": "The lookup gives #N/A, and IFNA replaces it with the words Not found."
+   },
+   {
+    "scenario": "An analyst asks for a column that does not exist.",
+    "cells": {
+     "A1": "Code",
+     "B1": "Price",
+     "A2": "P-102",
+     "F1": "Code",
+     "G1": "Price",
+     "F2": "P-101",
+     "G2": 4,
+     "F3": "P-102",
+     "G3": 6
+    },
+    "start_cell": "B2",
+    "formula": "=IFNA(VLOOKUP(A2,F2:G3,3,FALSE),\"Not found\")",
+    "result": "#REF!",
+    "why": "Column 3 does not exist, so the error is #REF!. IFNA lets it through, so the mistake is visible."
+   },
+   {
+    "scenario": "A student uses IFERROR on the same mistake.",
+    "cells": {
+     "A1": "Code",
+     "B1": "Price",
+     "A2": "P-102",
+     "F1": "Code",
+     "G1": "Price",
+     "F2": "P-101",
+     "G2": 4,
+     "F3": "P-102",
+     "G3": 6
+    },
+    "start_cell": "B2",
+    "formula": "=IFERROR(VLOOKUP(A2,F2:G3,3,FALSE),\"Not found\")",
+    "result": "Not found",
+    "why": "IFERROR swallows the #REF! and shows Not found, which hides the wrong column number."
+   }
+  ],
+  "watch_out": [
+   "IFNA catches only #N/A. If you see #REF! or #VALUE! through it, the formula is telling you about a real mistake.",
+   "#N/A can also come from a hidden space or a text number, so check the data before you label a code Not found.",
+   "IFNA needs Excel 2013 or later. In older versions use IF(ISNA(formula),value,formula)."
+  ],
+  "recap": "You can now catch only the missing-match error. Next, preventing #DIV/0! with a test instead of a trap.",
+  "steps": [
+   {
+    "id": "L102-S1",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "An order sheet looks up each code's price, and one code is not in the price table. In C2, show Not found for a missing code, ready to fill down to C4.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Code",
+        "B1": "Qty",
+        "C1": "Price",
+        "F1": "Code",
+        "G1": "Price",
+        "A2": "P-103",
+        "B2": 2,
+        "F2": "P-101",
+        "G2": 4,
+        "A3": "P-109",
+        "B3": 5,
+        "F3": "P-102",
+        "G3": 6,
+        "A4": "P-101",
+        "B4": 3,
+        "F4": "P-103",
+        "G4": 8,
+        "F5": "P-104",
+        "G5": 10
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "C2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "C2",
+     "target_cells": [
+      "C2"
+     ],
+     "accepted_values": {
+      "C2": 8
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IFNA(VLOOKUP(A2,$F$2:$G$5,2,FALSE),\"Not found\")"
+     ],
+     "required_functions": [
+      "IFNA"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "A3": "P-102"
+       },
+       "expect": {
+        "C2": 8
+       }
+      },
+      {
+       "change": {
+        "G4": 9
+       },
+       "expect": {
+        "C2": 9
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "C2",
+      "to": "C4",
+      "direction": "down",
+      "expect": {
+       "C3": "Not found",
+       "C4": 4
+      }
+     }
+    },
+    "hints": [
+     "A missing code makes the lookup return #N/A. Which function catches only that error?",
+     "IFNA(value, value_if_na) shows your value only for #N/A. Put the lookup first, and the words Not found in quotation marks second.",
+     "Type =IFNA(VLOOKUP(A2,$F$2:$G$5,2,FALSE),\"Not found\") in C2 and fill down. P-109 is missing, so C3 shows Not found."
+    ],
+    "explanation": "IFNA replaces only the #N/A from the missing code.",
+    "common_mistakes": [
+     {
+      "pattern": "=VLOOKUP(A2,$F$2:$G$5,2,FALSE)",
+      "message": "Without IFNA the missing code shows #N/A. Wrap the lookup in IFNA.",
+      "example_formula": "=VLOOKUP(A2,$F$2:$G$5,2,FALSE)"
+     },
+     {
+      "pattern": "=IFNA(VLOOKUP(A2,F2:G5,2,FALSE),\"NOT FOUND\")",
+      "message": "Without $ the table slides down when you fill, and the later rows miss their codes. Lock the table.",
+      "example_formula": "=IFNA(VLOOKUP(A2,F2:G5,2,FALSE),\"Not found\")"
+     },
+     {
+      "pattern": "=IFNA(VLOOKUP(A2,$F$2:$G$5,2,FALSE),NOT FOUND)",
+      "message": "Text needs quotation marks: \"Not found\".",
+      "example_formula": "=IFNA(VLOOKUP(A2,$F$2:$G$5,2,FALSE),Not found)"
+     },
+     {
+      "pattern": "=IFNA(VLOOKUP(A2,$F$2:$G$5,2,TRUE),\"NOT FOUND\")",
+      "message": "The TRUE option makes an approximate match, which returns a wrong price for a missing code. Use FALSE.",
+      "example_formula": "=IFNA(VLOOKUP(A2,$F$2:$G$5,2,TRUE),\"Not found\")"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L102-S2",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "A stock sheet looks up each item's price from a code, and one code is unlisted. In C2, show Unlisted for a missing code, ready to fill down to C4.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Code",
+        "C1": "Price",
+        "F1": "Code",
+        "G1": "Price",
+        "A2": "Paper",
+        "B2": "P-104",
+        "F2": "P-101",
+        "G2": 4,
+        "A3": "Folders",
+        "B3": "P-110",
+        "F3": "P-102",
+        "G3": 6,
+        "A4": "Pens",
+        "B4": "P-102",
+        "F4": "P-103",
+        "G4": 8,
+        "F5": "P-104",
+        "G5": 10
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "C2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "C2",
+     "target_cells": [
+      "C2"
+     ],
+     "accepted_values": {
+      "C2": 10
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IFNA(VLOOKUP(B2,$F$2:$G$5,2,FALSE),\"Unlisted\")"
+     ],
+     "required_functions": [
+      "IFNA"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B3": "P-103"
+       },
+       "expect": {
+        "C2": 10
+       }
+      },
+      {
+       "change": {
+        "G5": 12
+       },
+       "expect": {
+        "C2": 12
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "C2",
+      "to": "C4",
+      "direction": "down",
+      "expect": {
+       "C3": "Unlisted",
+       "C4": 6
+      }
+     }
+    },
+    "hints": [
+     "The code is now in column B. Which cell does the lookup read?",
+     "Look up B2 in the table, take column 2, and wrap the lookup in IFNA with Unlisted as the value for #N/A.",
+     "Type =IFNA(VLOOKUP(B2,$F$2:$G$5,2,FALSE),\"Unlisted\") in C2 and fill down. P-110 is not in the table, so C3 shows Unlisted."
+    ],
+    "explanation": "IFNA turns the lookup's #N/A into the word Unlisted.",
+    "common_mistakes": [
+     {
+      "pattern": "=VLOOKUP(B2,$F$2:$G$5,2,FALSE)",
+      "message": "Without IFNA the unlisted code shows #N/A. Wrap the lookup in IFNA.",
+      "example_formula": "=VLOOKUP(B2,$F$2:$G$5,2,FALSE)"
+     },
+     {
+      "pattern": "=IFNA(VLOOKUP(A2,$F$2:$G$5,2,FALSE),\"UNLISTED\")",
+      "message": "A2 holds the item name. The codes are in column B.",
+      "example_formula": "=IFNA(VLOOKUP(A2,$F$2:$G$5,2,FALSE),\"Unlisted\")"
+     },
+     {
+      "pattern": "=IFNA(VLOOKUP(B2,F2:G5,2,FALSE),\"UNLISTED\")",
+      "message": "Without $ the table slides down when you fill. Lock the table.",
+      "example_formula": "=IFNA(VLOOKUP(B2,F2:G5,2,FALSE),\"Unlisted\")"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L102-S3",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "The code to check is typed in E2. In F2, return its price, or Not listed when the code is missing.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Code",
+        "B1": "Price",
+        "E1": "Code",
+        "F1": "Price check",
+        "A2": "P-101",
+        "B2": 4,
+        "E2": "P-104",
+        "A3": "P-102",
+        "B3": 6,
+        "A4": "P-103",
+        "B4": 8,
+        "A5": "P-104",
+        "B5": 10,
+        "A6": "P-105",
+        "B6": 5
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "F2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "F2",
+     "target_cells": [
+      "F2"
+     ],
+     "accepted_values": {
+      "F2": 10
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IFNA(VLOOKUP(E2,A2:B6,2,FALSE),\"Not listed\")",
+      "=IFNA(VLOOKUP(E2,$A$2:$B$6,2,FALSE),\"Not listed\")"
+     ],
+     "required_functions": [
+      "IFNA"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "E2": "P-999"
+       },
+       "expect": {
+        "F2": "Not listed"
+       }
+      },
+      {
+       "change": {
+        "E2": "P-101"
+       },
+       "expect": {
+        "F2": 4
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "The table is on the left this time. Which range does the lookup search?",
+     "Look up E2 in A2:B6, return column 2, and catch only #N/A with IFNA. The value to show is Not listed.",
+     "Type =IFNA(VLOOKUP(E2,A2:B6,2,FALSE),\"Not listed\") in F2. P-104 is in the table, so F2 shows 10. A missing code shows Not listed."
+    ],
+    "explanation": "The criteria is a cell, and IFNA catches only the missing-code error.",
+    "common_mistakes": [
+     {
+      "pattern": "=VLOOKUP(E2,A2:B6,2,FALSE)",
+      "message": "A missing code shows #N/A. Wrap the lookup in IFNA.",
+      "example_formula": "=VLOOKUP(E2,A2:B6,2,FALSE)"
+     },
+     {
+      "pattern": "=IFNA(VLOOKUP(\"E2\",A2:B6,2,FALSE),\"NOT LISTED\")",
+      "message": "Quotation marks make \"E2\" literal text, so every code is Not listed. Use E2 without quotes.",
+      "example_formula": "=IFNA(VLOOKUP(\"E2\",A2:B6,2,FALSE),\"Not listed\")"
+     },
+     {
+      "pattern": "=IFNA(VLOOKUP(E2,A2:B6,1,FALSE),\"NOT LISTED\")",
+      "message": "Column 1 returns the code itself. The price is in column 2.",
+      "example_formula": "=IFNA(VLOOKUP(E2,A2:B6,1,FALSE),\"Not listed\")"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L102-S4",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "The code to check is typed in E2. In F2, return its price using INDEX and MATCH, or Not listed when the code is missing.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Code",
+        "B1": "Price",
+        "E1": "Code",
+        "F1": "Price check",
+        "A2": "P-101",
+        "B2": 4,
+        "E2": "P-103",
+        "A3": "P-102",
+        "B3": 6,
+        "A4": "P-103",
+        "B4": 8,
+        "A5": "P-104",
+        "B5": 10,
+        "A6": "P-105",
+        "B6": 5
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "F2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "F2",
+     "target_cells": [
+      "F2"
+     ],
+     "accepted_values": {
+      "F2": 8
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IFNA(INDEX($B$2:$B$6,MATCH(E2,$A$2:$A$6,0)),\"Not listed\")",
+      "=IFNA(INDEX(B2:B6,MATCH(E2,A2:A6,0)),\"Not listed\")",
+      "=IFNA(VLOOKUP(E2,A2:B6,2,FALSE),\"Not listed\")"
+     ],
+     "required_functions": [
+      "IFNA"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "E2": "P-999"
+       },
+       "expect": {
+        "F2": "Not listed"
+       }
+      },
+      {
+       "change": {
+        "B4": 9
+       },
+       "expect": {
+        "F2": 9
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "MATCH finds the row, and INDEX returns the price. Which function catches only the missing code?",
+     "MATCH with 0 as its last argument finds an exact match and gives #N/A when missing. Wrap the INDEX and MATCH pair in IFNA.",
+     "Type =IFNA(INDEX($B$2:$B$6,MATCH(E2,$A$2:$A$6,0)),\"Not listed\") in F2. MATCH finds row 3, INDEX returns 8, and a missing code shows Not listed."
+    ],
+    "explanation": "MATCH gives #N/A for a missing code, and IFNA turns only that error into Not listed.",
+    "common_mistakes": [
+     {
+      "pattern": "=INDEX($B$2:$B$6,MATCH(E2,$A$2:$A$6,0))",
+      "message": "A missing code shows #N/A. Wrap the pair in IFNA.",
+      "example_formula": "=INDEX($B$2:$B$6,MATCH(E2,$A$2:$A$6,0))"
+     },
+     {
+      "pattern": "=IFNA(INDEX($B$2:$B$6,MATCH(E2,$A$2:$A$6,1)),\"NOT LISTED\")",
+      "message": "The last argument 1 makes an approximate match, which can return a wrong price. Use 0.",
+      "example_formula": "=IFNA(INDEX($B$2:$B$6,MATCH(E2,$A$2:$A$6,1)),\"Not listed\")"
+     },
+     {
+      "pattern": "=IFNA(INDEX($A$2:$A$6,MATCH(E2,$A$2:$A$6,0)),\"NOT LISTED\")",
+      "message": "That returns the code itself. Return the price column B.",
+      "example_formula": "=IFNA(INDEX($A$2:$A$6,MATCH(E2,$A$2:$A$6,0)),\"Not listed\")"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L102-S5",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "apply",
+    "prompt": "The price table in F1:G6 now has only two columns, code and price. The prices in column C show #REF!. In C2, fix the formula so it returns the price, or Not found for a missing code, ready to fill down to C4. Do not hide the real cause.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Code",
+        "B1": "Qty",
+        "C1": "Price",
+        "F1": "Code",
+        "G1": "Price",
+        "A2": "P-103",
+        "B2": 2,
+        "C2": "=IFNA(VLOOKUP(A2,$F$2:$G$6,3,FALSE),\"Not found\")",
+        "F2": "P-101",
+        "G2": 4,
+        "A3": "P-109",
+        "B3": 5,
+        "C3": "=IFNA(VLOOKUP(A3,$F$2:$G$6,3,FALSE),\"Not found\")",
+        "F3": "P-102",
+        "G3": 6,
+        "A4": "P-101",
+        "B4": 3,
+        "C4": "=IFNA(VLOOKUP(A4,$F$2:$G$6,3,FALSE),\"Not found\")",
+        "F4": "P-103",
+        "G4": 8,
+        "F5": "P-104",
+        "G5": 10,
+        "F6": "P-105",
+        "G6": 5
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "C2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "C2",
+     "target_cells": [
+      "C2"
+     ],
+     "accepted_values": {
+      "C2": 8
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IFNA(VLOOKUP(A2,$F$2:$G$6,2,FALSE),\"Not found\")"
+     ],
+     "required_functions": [
+      "IFNA"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "G4": 9
+       },
+       "expect": {
+        "C2": 9
+       }
+      },
+      {
+       "change": {
+        "A3": "P-102"
+       },
+       "expect": {
+        "C2": 8
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "C2",
+      "to": "C4",
+      "direction": "down",
+      "expect": {
+       "C3": "Not found",
+       "C4": 4
+      }
+     }
+    },
+    "hints": [
+     "The #REF! is a real mistake that IFNA let through. What is wrong in the lookup?",
+     "The formula asks for column 3 of a two-column table, so IFNA correctly shows #REF!. Change the column number to 2 and keep IFNA.",
+     "Type =IFNA(VLOOKUP(A2,$F$2:$G$6,2,FALSE),\"Not found\") in C2 and fill down. The price is in column 2, and only P-109 shows Not found."
+    ],
+    "explanation": "IFNA let the #REF! show, so the wrong column number could be fixed. Only the missing code is now trapped.",
+    "common_mistakes": [
+     {
+      "pattern": "=IFNA(VLOOKUP(A2,$F$2:$G$6,3,FALSE),\"NOT FOUND\")",
+      "message": "That is the original formula. Column 3 does not exist, so #REF! shows. Change it to 2.",
+      "example_formula": "=IFNA(VLOOKUP(A2,$F$2:$G$6,3,FALSE),\"Not found\")"
+     },
+     {
+      "pattern": "=IFERROR(VLOOKUP(A2,$F$2:$G$6,3,FALSE),\"NOT FOUND\")",
+      "message": "IFERROR hides the #REF! caused by column 3, so every row says Not found. Fix the column number and use IFNA.",
+      "example_formula": "=IFERROR(VLOOKUP(A2,$F$2:$G$6,3,FALSE),\"Not found\")"
+     },
+     {
+      "pattern": "=VLOOKUP(A2,$F$2:$G$6,2,FALSE)",
+      "message": "The missing code shows #N/A. Wrap the lookup in IFNA.",
+      "example_formula": "=VLOOKUP(A2,$F$2:$G$6,2,FALSE)"
+     },
+     {
+      "pattern": "=IFNA(VLOOKUP(A2,$F$2:$G$6,1,FALSE),\"NOT FOUND\")",
+      "message": "Column 1 returns the code itself. The price is in column 2.",
+      "example_formula": "=IFNA(VLOOKUP(A2,$F$2:$G$6,1,FALSE),\"Not found\")"
+     }
+    ],
+    "engine_support": "needs_engine"
+   }
+  ]
+ },
+ {
+  "id": "L103",
+  "number": 103,
+  "track": "09-error-trapping",
+  "level": "advanced",
+  "title": "Prevent #DIV/0!",
+  "version_badge": null,
+  "legacy_number": null,
+  "estimated_minutes": 8,
+  "objectives": [
+   "By the end you can stop #DIV/0! with a test on the divisor, choose what to show, and keep real data mistakes visible."
+  ],
+  "about": "#DIV/0! appears when a formula divides by zero or by an empty cell. Instead of hiding it, you can prevent it with a test. =IF(C2=0,0,B2/C2) checks the divisor first and divides only when it is safe. Compare it with IFERROR. IFERROR catches the error after it happens, and it hides every other kind of error too. The IF test catches only the case you chose, so a real mistake such as text in the divisor still shows #VALUE!. Prefer the test when you know which case to expect. An empty cell counts as zero in C2=0, so both blank and 0 are caught. Choose what to show: 0, an empty look or a message.",
+  "syntax": "IF(divisor=0, value_if_zero, numerator/divisor) · IFERROR(numerator/divisor, value_if_error)",
+  "examples": [
+   {
+    "scenario": "A manager shows 0 for a row with no units.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Revenue",
+     "C1": "Units",
+     "A2": "Paper",
+     "B2": 90,
+     "C2": 0
+    },
+    "start_cell": "D2",
+    "formula": "=IF(C2=0,0,B2/C2)",
+    "result": "0",
+    "why": "The test finds that the units are 0, so the division never happens."
+   },
+   {
+    "scenario": "A team lead shows a message instead.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Revenue",
+     "C1": "Units",
+     "A2": "Paper",
+     "B2": 90,
+     "C2": 0
+    },
+    "start_cell": "D2",
+    "formula": "=IF(C2=0,\"No units\",B2/C2)",
+    "result": "No units",
+    "why": "The message replaces the division only when the units are 0."
+   },
+   {
+    "scenario": "A clerk leaves the units cell empty.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Revenue",
+     "C1": "Units",
+     "A2": "Tape",
+     "B2": 60
+    },
+    "start_cell": "D2",
+    "formula": "=IF(C2=0,\"No units\",B2/C2)",
+    "result": "No units",
+    "why": "An empty cell counts as 0 in the test, so the message shows."
+   },
+   {
+    "scenario": "An analyst finds text in the units column.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Revenue",
+     "C1": "Units",
+     "A2": "Ink",
+     "B2": 150,
+     "C2": "n/a"
+    },
+    "start_cell": "D2",
+    "formula": "=IF(C2=0,0,B2/C2)",
+    "result": "#VALUE!",
+    "why": "The text n/a is not 0, so the division runs and fails. The #VALUE! stays visible, which is useful."
+   }
+  ],
+  "watch_out": [
+   "The test IF(C2=0,...) prevents only the divide by zero. Text in the divisor still gives #VALUE!, which is what you want to see.",
+   "A cell holding 0 is not equal to an empty string. Test C2=0, not C2=\"\".",
+   "Choose what to show with care. A 0 can look like a real result. An empty look or a message is often clearer."
+  ],
+  "recap": "You can now prevent #DIV/0! precisely. Next, ISERROR with IF, the older way to trap errors.",
+  "steps": [
+   {
+    "id": "L103-S1",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "A price list divides revenue by units, but the Paper row has 0 units. In D2, prevent the error by testing the units first, and show 0 when they are 0, ready to fill down to D4.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Revenue",
+        "C1": "Units",
+        "D1": "Price",
+        "A2": "Pens",
+        "B2": 120,
+        "C2": 40,
+        "A3": "Paper",
+        "B3": 90,
+        "C3": 0,
+        "A4": "Ink",
+        "B4": 150,
+        "C4": 50
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 3
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IF(C2=0,0,B2/C2)"
+     ],
+     "required_functions": [
+      "IF"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "C3": 30
+       },
+       "expect": {
+        "D2": 3
+       }
+      },
+      {
+       "change": {
+        "C2": 0
+       },
+       "expect": {
+        "D2": 0
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "D2",
+      "to": "D4",
+      "direction": "down",
+      "expect": {
+       "D3": 0,
+       "D4": 3
+      }
+     }
+    },
+    "hints": [
+     "Test the divisor before dividing. Which function chooses between two results?",
+     "IF(test, value_if_true, value_if_false). Test whether the units are 0, return 0 if so, and otherwise divide revenue by units.",
+     "Type =IF(C2=0,0,B2/C2) in D2 and fill down. Paper has 0 units, so D3 shows 0 and never divides."
+    ],
+    "explanation": "The IF test checks the divisor first, so the division only runs when it is safe.",
+    "common_mistakes": [
+     {
+      "pattern": "=IF(C2=0,B2/C2,0)",
+      "message": "The results are the wrong way round. When the units are 0, show 0 and do not divide.",
+      "example_formula": "=IF(C2=0,B2/C2,0)"
+     },
+     {
+      "pattern": "=IF(C2=0,\"0\",B2/C2)",
+      "message": "Quotation marks make \"0\" text. Type 0 without quotes so it stays a number.",
+      "example_formula": "=IF(C2=0,\"0\",B2/C2)"
+     },
+     {
+      "pattern": "=IF(C2,0,B2/C2)",
+      "message": "IF(C2,...) treats any non-zero units as TRUE and returns 0. Test C2=0.",
+      "example_formula": "=IF(C2,0,B2/C2)"
+     },
+     {
+      "pattern": "=IF(C$2=0,0,B2/C2)",
+      "message": "C$2 is locked to row 2, so every filled row tests the first units. Use C2.",
+      "example_formula": "=IF(C$2=0,0,B2/C2)"
+     }
+    ],
+    "engine_support": "supported"
+   },
+   {
+    "id": "L103-S2",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "A sales sheet divides sales by target, but the West target is 0. In D2, test the target first and leave the cell looking empty when it is 0, ready to fill down to D4.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Region",
+        "B1": "Sales",
+        "C1": "Target",
+        "D1": "Attainment",
+        "A2": "East",
+        "B2": 120,
+        "C2": 100,
+        "A3": "West",
+        "B3": 80,
+        "C3": 0,
+        "A4": "North",
+        "B4": 60,
+        "C4": 75
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 1.2
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IF(C2=0,\"\",B2/C2)"
+     ],
+     "required_functions": [
+      "IF"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "C3": 100
+       },
+       "expect": {
+        "D2": 1.2
+       }
+      },
+      {
+       "change": {
+        "C2": 0
+       },
+       "expect": {
+        "D2": ""
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "D2",
+      "to": "D4",
+      "direction": "down",
+      "expect": {
+       "D3": "",
+       "D4": 0.8
+      }
+     }
+    },
+    "hints": [
+     "The replacement is an empty look. Which value is empty text?",
+     "Two quotation marks with nothing between them are empty text. Test C2=0, return empty text if true, and otherwise divide.",
+     "Type =IF(C2=0,\"\",B2/C2) in D2 and fill down. West has a target of 0, so D3 looks empty."
+    ],
+    "explanation": "The test returns empty text when the target is 0, and divides otherwise.",
+    "common_mistakes": [
+     {
+      "pattern": "=IF(C2=0,0,B2/C2)",
+      "message": "That shows 0, not an empty look. Use two quotation marks with nothing between them.",
+      "example_formula": "=IF(C2=0,0,B2/C2)"
+     },
+     {
+      "pattern": "=IF(C2=\"\",\"\",B2/C2)",
+      "message": "A cell holding 0 is not equal to empty text, so the test never catches the 0. Test C2=0.",
+      "example_formula": "=IF(C2=\"\",\"\",B2/C2)"
+     },
+     {
+      "pattern": "=IF(C2=0,\"N/A\",B2/C2)",
+      "message": "That shows n/a. The task asks for an empty look.",
+      "example_formula": "=IF(C2=0,\"n/a\",B2/C2)"
+     }
+    ],
+    "engine_support": "supported"
+   },
+   {
+    "id": "L103-S3",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "A web report divides orders by visits, and a day with no visits would cause an error. In D2, test the visits first and show the words No visits when they are 0, ready to fill down to D4.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Day",
+        "B1": "Orders",
+        "C1": "Visits",
+        "D1": "Conversion",
+        "A2": "Mon",
+        "B2": 30,
+        "C2": 200,
+        "A3": "Tue",
+        "B3": 0,
+        "C3": 0,
+        "A4": "Wed",
+        "B4": 45,
+        "C4": 300
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 0.15
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IF(C2=0,\"No visits\",B2/C2)"
+     ],
+     "required_functions": [
+      "IF"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "C3": 10
+       },
+       "expect": {
+        "D2": 0.15
+       }
+      },
+      {
+       "change": {
+        "C2": 0
+       },
+       "expect": {
+        "D2": "No visits"
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "D2",
+      "to": "D4",
+      "direction": "down",
+      "expect": {
+       "D3": "No visits",
+       "D4": 0.15
+      }
+     }
+    },
+    "hints": [
+     "What should the test look at, and what should it show when the test is true?",
+     "Test whether the visits cell equals 0. Show the words in quotation marks when it does, and divide orders by visits when it does not.",
+     "Type =IF(C2=0,\"No visits\",B2/C2) in D2 and fill down. Tuesday has 0 visits, so D3 shows No visits."
+    ],
+    "explanation": "The test on the visits catches the zero before the division runs.",
+    "common_mistakes": [
+     {
+      "pattern": "=B2/C2",
+      "message": "Without the test, Tuesday shows #DIV/0!. Check the visits first.",
+      "example_formula": "=B2/C2"
+     },
+     {
+      "pattern": "=IF(C2=0,NO VISITS,B2/C2)",
+      "message": "Text needs quotation marks: \"No visits\".",
+      "example_formula": "=IF(C2=0,No visits,B2/C2)"
+     },
+     {
+      "pattern": "=IF(B2=0,\"NO VISITS\",B2/C2)",
+      "message": "That tests the orders. The division fails when the visits are 0, so test C2.",
+      "example_formula": "=IF(B2=0,\"No visits\",B2/C2)"
+     }
+    ],
+    "engine_support": "supported"
+   },
+   {
+    "id": "L103-S4",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "A sales list is in B2:B6, and it may be empty at the start of a month. In D2, show No data when there are no numbers in the list, and the average otherwise.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Day",
+        "B1": "Sales",
+        "D1": "Average",
+        "A2": "Mon",
+        "B2": 120,
+        "A3": "Tue",
+        "B3": 80,
+        "A4": "Wed",
+        "B4": 100,
+        "A5": "Thu",
+        "B5": 150,
+        "A6": "Fri",
+        "B6": 60
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 102
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IF(COUNT(B2:B6)=0,\"No data\",AVERAGE(B2:B6))",
+      "=IF(COUNTA(B2:B6)=0,\"No data\",AVERAGE(B2:B6))"
+     ],
+     "required_functions": [
+      "IF"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B2": null,
+        "B3": null,
+        "B4": null,
+        "B5": null,
+        "B6": null
+       },
+       "expect": {
+        "D2": "No data"
+       }
+      },
+      {
+       "change": {
+        "B2": 200
+       },
+       "expect": {
+        "D2": 118
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "AVERAGE of an empty list divides by zero. How can you count the numbers first?",
+     "COUNT counts the numbers in a range. If the count is 0, show No data, and otherwise show AVERAGE of the range.",
+     "Type =IF(COUNT(B2:B6)=0,\"No data\",AVERAGE(B2:B6)) in D2. With sales entered it shows 102. With the list empty it shows No data."
+    ],
+    "explanation": "COUNT checks that there is something to average before AVERAGE runs.",
+    "common_mistakes": [
+     {
+      "pattern": "=AVERAGE(B2:B6)",
+      "message": "With an empty list this shows #DIV/0!. Count the numbers first.",
+      "example_formula": "=AVERAGE(B2:B6)"
+     },
+     {
+      "pattern": "=IF(COUNT(B2:B6)=0,\"NO DATA\")",
+      "message": "With no FALSE result, a list with data shows FALSE. Add AVERAGE(B2:B6).",
+      "example_formula": "=IF(COUNT(B2:B6)=0,\"No data\")"
+     },
+     {
+      "pattern": "=IFERROR(AVERAGE(B2:B6),0)",
+      "message": "That shows 0, which looks like a real average. The task asks for No data.",
+      "example_formula": "=IFERROR(AVERAGE(B2:B6),0)"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L103-S5",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "apply",
+    "prompt": "A price list divides revenue by units. One row has 0 units, and one row has the text n/a typed by mistake. In D2, prevent only the divide by zero, so the n/a entry still shows an error that someone can correct, ready to fill down to D4.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Revenue",
+        "C1": "Units",
+        "D1": "Price",
+        "A2": "Pens",
+        "B2": 120,
+        "C2": 40,
+        "A3": "Paper",
+        "B3": 90,
+        "C3": 0,
+        "A4": "Ink",
+        "B4": 150,
+        "C4": "n/a"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 3
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IF(C2=0,0,B2/C2)"
+     ],
+     "required_functions": [
+      "IF"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "C2": 0
+       },
+       "expect": {
+        "D2": 0
+       }
+      },
+      {
+       "change": {
+        "C3": 30
+       },
+       "expect": {
+        "D2": 3
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "D2",
+      "to": "D4",
+      "direction": "down",
+      "expect": {
+       "D3": 0,
+       "D4": "#VALUE!"
+      }
+     }
+    },
+    "hints": [
+     "One bad entry must stay visible. Which tool catches only the zero?",
+     "An IF test on the units catches only the zero. Text such as n/a is not 0, so the division runs and its #VALUE! stays visible.",
+     "Type =IF(C2=0,0,B2/C2) in D2 and fill down. Paper shows 0, and the n/a row still shows #VALUE!, so the typo gets noticed."
+    ],
+    "explanation": "The IF test prevents only the divide by zero, so the data-entry mistake stays visible.",
+    "common_mistakes": [
+     {
+      "pattern": "=IFERROR(B2/C2,0)",
+      "message": "IFERROR also hides the #VALUE! caused by n/a, so the typo is lost. Test C2=0 instead.",
+      "example_formula": "=IFERROR(B2/C2,0)"
+     },
+     {
+      "pattern": "=IF(ISERROR(B2/C2),0,B2/C2)",
+      "message": "ISERROR hides every error, including the #VALUE! from n/a. Test C2=0 instead.",
+      "example_formula": "=IF(ISERROR(B2/C2),0,B2/C2)"
+     },
+     {
+      "pattern": "=B2/C2",
+      "message": "Without the test, the Paper row shows #DIV/0!. Prevent the zero case.",
+      "example_formula": "=B2/C2"
+     }
+    ],
+    "engine_support": "supported"
+   }
+  ]
+ },
+ {
+  "id": "L104",
+  "number": 104,
+  "track": "09-error-trapping",
+  "level": "advanced",
+  "title": "ISERROR with IF",
+  "version_badge": null,
+  "legacy_number": null,
+  "estimated_minutes": 8,
+  "objectives": [
+   "By the end you can use ISERROR inside IF to trap errors, and use it to count the errors in a range."
+  ],
+  "about": "ISERROR returns TRUE when a value is any error, and FALSE otherwise. Used inside IF, it chooses between two results: =IF(ISERROR(B2/C2),0,B2/C2). This is the older way to trap errors, and it works in every version of Excel. It evaluates the formula twice, once in the test and once in the result, so long formulas become hard to read. IFERROR does the same job in one step. Learn ISERROR for old workbooks and for counting errors: =SUMPRODUCT(--ISERROR(B2:B6)) counts the error cells in a range. Like IFERROR, it hides every kind of error, so use it with care.",
+  "syntax": "ISERROR(value) · IF(ISERROR(formula), value_if_error, formula) · SUMPRODUCT(--ISERROR(range))",
+  "examples": [
+   {
+    "scenario": "A clerk tests a division.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Revenue",
+     "C1": "Units",
+     "A2": "Paper",
+     "B2": 90,
+     "C2": 0
+    },
+    "start_cell": "D2",
+    "formula": "=ISERROR(B2/C2)",
+    "result": "TRUE",
+    "why": "The division gives #DIV/0!, so ISERROR returns TRUE."
+   },
+   {
+    "scenario": "A manager traps the error with IF.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Revenue",
+     "C1": "Units",
+     "A2": "Paper",
+     "B2": 90,
+     "C2": 0
+    },
+    "start_cell": "D2",
+    "formula": "=IF(ISERROR(B2/C2),0,B2/C2)",
+    "result": "0",
+    "why": "TRUE selects the first result, 0. With valid units, FALSE selects the division."
+   },
+   {
+    "scenario": "A supervisor repeats a long lookup.",
+    "cells": {
+     "A1": "Code",
+     "B1": "Price",
+     "A2": "P-109",
+     "F1": "Code",
+     "G1": "Price",
+     "F2": "P-101",
+     "G2": 4,
+     "F3": "P-102",
+     "G3": 6
+    },
+    "start_cell": "B2",
+    "formula": "=IF(ISERROR(VLOOKUP(A2,F2:G3,2,FALSE)),\"Not found\",VLOOKUP(A2,F2:G3,2,FALSE))",
+    "result": "Not found",
+    "why": "The lookup is written twice, which is why IFERROR is shorter."
+   },
+   {
+    "scenario": "An auditor counts the errors in a column.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Margin",
+     "A2": "Pens",
+     "B2": 0.2,
+     "A3": "Paper",
+     "B3": "=NA()",
+     "A4": "Ink",
+     "B4": "=1/0"
+    },
+    "start_cell": "D2",
+    "formula": "=SUMPRODUCT(--ISERROR(B2:B4))",
+    "result": "2",
+    "why": "ISERROR checks every cell, and the double minus turns TRUE into 1, so the count is 2."
+   }
+  ],
+  "watch_out": [
+   "ISERROR is TRUE for every error type. It cannot tell #N/A from #REF!.",
+   "The formula is written twice, once in ISERROR and once as the result. Change both together, or they can disagree.",
+   "IFERROR does the same job without repeating the formula. Use ISERROR for counting errors or for very old workbooks."
+  ],
+  "recap": "You can now trap and count errors the older way. Next, safe lookups that combine IFNA and IFERROR.",
+  "steps": [
+   {
+    "id": "L104-S1",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "A price list divides revenue by units, and one row has 0 units. In D2, use ISERROR inside IF to show 0 when the division fails, ready to fill down to D4.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Revenue",
+        "C1": "Units",
+        "D1": "Price",
+        "A2": "Pens",
+        "B2": 120,
+        "C2": 40,
+        "A3": "Paper",
+        "B3": 90,
+        "C3": 0,
+        "A4": "Ink",
+        "B4": 150,
+        "C4": 50
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 3
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IF(ISERROR(B2/C2),0,B2/C2)"
+     ],
+     "required_functions": [
+      "ISERROR"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "C3": 30
+       },
+       "expect": {
+        "D2": 3
+       }
+      },
+      {
+       "change": {
+        "C2": 0
+       },
+       "expect": {
+        "D2": 0
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "D2",
+      "to": "D4",
+      "direction": "down",
+      "expect": {
+       "D3": 0,
+       "D4": 3
+      }
+     }
+    },
+    "hints": [
+     "Which function reports TRUE when a value is an error?",
+     "ISERROR(value) returns TRUE for any error. Use ISERROR(B2/C2) as the IF test, 0 as the TRUE result, and B2/C2 as the FALSE result.",
+     "Type =IF(ISERROR(B2/C2),0,B2/C2) in D2 and fill down. Paper has 0 units, so the test is TRUE and D3 shows 0."
+    ],
+    "explanation": "ISERROR tests the division, and IF picks 0 only when the test is TRUE.",
+    "common_mistakes": [
+     {
+      "pattern": "=IF(ISERROR(B2/C2),B2/C2,0)",
+      "message": "The results are the wrong way round. When the test is TRUE, show 0.",
+      "example_formula": "=IF(ISERROR(B2/C2),B2/C2,0)"
+     },
+     {
+      "pattern": "=IF(ISERROR(B2/C2),\"0\",B2/C2)",
+      "message": "Quotation marks make \"0\" text. Type 0 without quotes.",
+      "example_formula": "=IF(ISERROR(B2/C2),\"0\",B2/C2)"
+     },
+     {
+      "pattern": "=IF(ISERROR(B2/C2),0)",
+      "message": "With no FALSE result, a valid division shows FALSE. Add B2/C2.",
+      "example_formula": "=IF(ISERROR(B2/C2),0)"
+     },
+     {
+      "pattern": "=IF(ISERROR(B2/C2),0,B$2/C2)",
+      "message": "B$2 in the result is locked to row 2, so every filled row divides the first revenue. Use B2.",
+      "example_formula": "=IF(ISERROR(B2/C2),0,B$2/C2)"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L104-S2",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "A sales sheet divides sales by target, and the West target is 0. In D2, use ISERROR inside IF to show Check when the division fails, ready to fill down to D4.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Region",
+        "B1": "Sales",
+        "C1": "Target",
+        "D1": "Attainment",
+        "A2": "East",
+        "B2": 120,
+        "C2": 100,
+        "A3": "West",
+        "B3": 80,
+        "C3": 0,
+        "A4": "North",
+        "B4": 60,
+        "C4": 75
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 1.2
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IF(ISERROR(B2/C2),\"Check\",B2/C2)"
+     ],
+     "required_functions": [
+      "ISERROR"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "C3": 100
+       },
+       "expect": {
+        "D2": 1.2
+       }
+      },
+      {
+       "change": {
+        "C2": 0
+       },
+       "expect": {
+        "D2": "Check"
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "D2",
+      "to": "D4",
+      "direction": "down",
+      "expect": {
+       "D3": "Check",
+       "D4": 0.8
+      }
+     }
+    },
+    "hints": [
+     "The replacement is a word. How do you write it in the TRUE position?",
+     "Use ISERROR(B2/C2) as the test, the word Check in quotation marks as the TRUE result, and B2/C2 as the FALSE result.",
+     "Type =IF(ISERROR(B2/C2),\"Check\",B2/C2) in D2 and fill down. West has a target of 0, so D3 shows Check."
+    ],
+    "explanation": "The word Check is shown only when the division is an error.",
+    "common_mistakes": [
+     {
+      "pattern": "=IF(ISERROR(B2/C2),CHECK,B2/C2)",
+      "message": "Text needs quotation marks: \"Check\".",
+      "example_formula": "=IF(ISERROR(B2/C2),Check,B2/C2)"
+     },
+     {
+      "pattern": "=IF(ISERROR(B2/C2),\"CHECK\",C2/B2)",
+      "message": "The FALSE result divides the wrong way round. Sales go on top.",
+      "example_formula": "=IF(ISERROR(B2/C2),\"Check\",C2/B2)"
+     },
+     {
+      "pattern": "=B2/C2",
+      "message": "Without the test, West shows #DIV/0!.",
+      "example_formula": "=B2/C2"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L104-S3",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "An order sheet looks up each code's price, and one code is missing. In C2, use ISERROR inside IF to show Unknown for a missing code, and the price otherwise, ready to fill down to C4.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Code",
+        "B1": "Qty",
+        "C1": "Price",
+        "F1": "Code",
+        "G1": "Price",
+        "A2": "P-103",
+        "B2": 2,
+        "F2": "P-101",
+        "G2": 4,
+        "A3": "P-109",
+        "B3": 5,
+        "F3": "P-102",
+        "G3": 6,
+        "A4": "P-101",
+        "B4": 3,
+        "F4": "P-103",
+        "G4": 8,
+        "F5": "P-104",
+        "G5": 10
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "C2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "C2",
+     "target_cells": [
+      "C2"
+     ],
+     "accepted_values": {
+      "C2": 8
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IF(ISERROR(VLOOKUP(A2,$F$2:$G$5,2,FALSE)),\"Unknown\",VLOOKUP(A2,$F$2:$G$5,2,FALSE))"
+     ],
+     "required_functions": [
+      "ISERROR"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "A3": "P-102"
+       },
+       "expect": {
+        "C2": 8
+       }
+      },
+      {
+       "change": {
+        "G4": 9
+       },
+       "expect": {
+        "C2": 9
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "C2",
+      "to": "C4",
+      "direction": "down",
+      "expect": {
+       "C3": "Unknown",
+       "C4": 4
+      }
+     }
+    },
+    "hints": [
+     "The lookup appears twice: once to test it and once to return it. Where does each copy go?",
+     "The first lookup goes inside ISERROR as the test. The second lookup is the FALSE result. Unknown, in quotation marks, is the TRUE result.",
+     "Type =IF(ISERROR(VLOOKUP(A2,$F$2:$G$5,2,FALSE)),\"Unknown\",VLOOKUP(A2,$F$2:$G$5,2,FALSE)) in C2 and fill down."
+    ],
+    "explanation": "The lookup is tested once and returned once, with a word for the failing case.",
+    "common_mistakes": [
+     {
+      "pattern": "=VLOOKUP(A2,$F$2:$G$5,2,FALSE)",
+      "message": "Without the test, the missing code shows #N/A.",
+      "example_formula": "=VLOOKUP(A2,$F$2:$G$5,2,FALSE)"
+     },
+     {
+      "pattern": "=IF(ISERROR(VLOOKUP(A2,F2:G5,2,FALSE)),\"UNKNOWN\",VLOOKUP(A2,F2:G5,2,FALSE))",
+      "message": "Without $ the table slides down when you fill. Lock the table.",
+      "example_formula": "=IF(ISERROR(VLOOKUP(A2,F2:G5,2,FALSE)),\"Unknown\",VLOOKUP(A2,F2:G5,2,FALSE))"
+     },
+     {
+      "pattern": "=IF(ISERROR(VLOOKUP(A2,$F$2:$G$5,2,FALSE)),VLOOKUP(A2,$F$2:$G$5,2,FALSE),\"UNKNOWN\")",
+      "message": "The results are the wrong way round. When the test is TRUE, show Unknown.",
+      "example_formula": "=IF(ISERROR(VLOOKUP(A2,$F$2:$G$5,2,FALSE)),VLOOKUP(A2,$F$2:$G$5,2,FALSE),\"Unknown\")"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L104-S4",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "A margin column in B2:B6 contains some error cells from earlier calculations. In E2, count how many of the cells in B2:B6 are errors.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Margin",
+        "E1": "Error count",
+        "A2": "Pens",
+        "B2": 0.2,
+        "A3": "Paper",
+        "B3": "=NA()",
+        "A4": "Ink",
+        "B4": 0.15,
+        "A5": "Tape",
+        "B5": "=1/0",
+        "A6": "Glue",
+        "B6": 0.3
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "E2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "E2",
+     "target_cells": [
+      "E2"
+     ],
+     "accepted_values": {
+      "E2": 2
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=SUMPRODUCT(--ISERROR(B2:B6))",
+      "=SUMPRODUCT(ISERROR(B2:B6)*1)"
+     ],
+     "required_functions": [
+      "ISERROR"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B2": "=1/0"
+       },
+       "expect": {
+        "E2": 3
+       }
+      },
+      {
+       "change": {
+        "B3": 0.25
+       },
+       "expect": {
+        "E2": 1
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "ISERROR checks one value. How can it check a whole range and then add the answers?",
+     "Give ISERROR the whole range inside SUMPRODUCT. The double minus turns each TRUE into 1, so SUMPRODUCT adds up the errors.",
+     "Type =SUMPRODUCT(--ISERROR(B2:B6)) in E2. Two of the five cells are errors, so the result is 2."
+    ],
+    "explanation": "ISERROR flags each error, and the double minus lets SUMPRODUCT count them.",
+    "common_mistakes": [
+     {
+      "pattern": "=ISERROR(B2:B6)",
+      "message": "That tests the range but does not count the results. Wrap it in SUMPRODUCT with --.",
+      "example_formula": "=ISERROR(B2:B6)"
+     },
+     {
+      "pattern": "=SUMPRODUCT(--ISNUMBER(B2:B6))",
+      "message": "ISNUMBER counts the valid numbers, 3 here. The task asks for the error cells, so use ISERROR.",
+      "example_formula": "=SUMPRODUCT(--ISNUMBER(B2:B6))"
+     },
+     {
+      "pattern": "=COUNT(B2:B6)",
+      "message": "COUNT counts the valid numbers, 3 here. The task asks for the error cells.",
+      "example_formula": "=COUNT(B2:B6)"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L104-S5",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "apply",
+    "prompt": "A price list divides revenue by units, adds the tax rate in H1, and shows blank where the division fails. In D2, use ISERROR inside IF, ready to fill down to D4.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Revenue",
+        "C1": "Units",
+        "D1": "Price",
+        "G1": "Tax rate",
+        "H1": 0.1,
+        "A2": "Pens",
+        "B2": 120,
+        "C2": 40,
+        "A3": "Paper",
+        "B3": 90,
+        "C3": 0,
+        "A4": "Ink",
+        "B4": 150,
+        "C4": 50
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 3.3
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IF(ISERROR(B2/C2),\"\",B2/C2*(1+$H$1))",
+      "=IFERROR(B2/C2*(1+$H$1),\"\")"
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "H1": 0.2
+       },
+       "expect": {
+        "D2": 3.6
+       }
+      },
+      {
+       "change": {
+        "C3": 30
+       },
+       "expect": {
+        "D2": 3.3
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "D2",
+      "to": "D4",
+      "direction": "down",
+      "expect": {
+       "D3": "",
+       "D4": 3.3
+      }
+     }
+    },
+    "hints": [
+     "The test and the result must use the same division. What changes in the result?",
+     "The test is ISERROR(B2/C2). The FALSE result is the same division multiplied by 1 plus the tax rate in H1, with H1 locked using $.",
+     "Type =IF(ISERROR(B2/C2),\"\",B2/C2*(1+$H$1)) in D2 and fill down. Pens shows 3.3, and Paper looks empty."
+    ],
+    "explanation": "ISERROR guards the division, and the result adds the tax from the locked rate cell.",
+    "common_mistakes": [
+     {
+      "pattern": "=IF(ISERROR(B2/C2),\"\",B2/C2)",
+      "message": "That leaves out the tax. Multiply by 1 plus the rate in H1.",
+      "example_formula": "=IF(ISERROR(B2/C2),\"\",B2/C2)"
+     },
+     {
+      "pattern": "=IF(ISERROR(B2/C2),\"\",B2/C2*(1+H1))",
+      "message": "Without $, H1 slides down when you fill. Lock it as $H$1.",
+      "example_formula": "=IF(ISERROR(B2/C2),\"\",B2/C2*(1+H1))"
+     },
+     {
+      "pattern": "=IF(ISERROR(B2/C2),0,B2/C2*(1+$H$1))",
+      "message": "That shows 0 for the failed division. The task asks for blank.",
+      "example_formula": "=IF(ISERROR(B2/C2),0,B2/C2*(1+$H$1))"
+     },
+     {
+      "pattern": "=IF(ISERROR(B2/C2),\"\",B2/C2*$H$1)",
+      "message": "That multiplies by the rate alone and drops the price. Use 1 plus the rate.",
+      "example_formula": "=IF(ISERROR(B2/C2),\"\",B2/C2*$H$1)"
+     }
+    ],
+    "engine_support": "needs_engine"
+   }
+  ]
+ },
+ {
+  "id": "L105",
+  "number": 105,
+  "track": "09-error-trapping",
+  "level": "advanced",
+  "title": "Safe lookups with IFERROR and IFNA",
+  "version_badge": null,
+  "legacy_number": null,
+  "estimated_minutes": 8,
+  "objectives": [
+   "By the end you can build a lookup that names each expected failure, tries a second table, and leaves real mistakes visible."
+  ],
+  "about": "A safe lookup tells the reader what went wrong instead of showing a raw error. IFNA is the first choice for a missing code, because it catches only #N/A. IFERROR fits when more than one failure is expected, such as a missing code or a price of zero. You can also nest IFNA to try a second table when the first has no match. A found code with an empty price returns 0, not an error, so test for that separately. Decide which failures you expect, name each one in a clear message, and leave every other error visible. Lock the table with $ before you fill down.",
+  "syntax": "IFNA(VLOOKUP(...), \"Not found\") · IFNA(VLOOKUP(table 1), IFNA(VLOOKUP(table 2), \"Not found\")) · IFERROR(calculation, value)",
+  "examples": [
+   {
+    "scenario": "A buyer costs an order, and a missing code costs 0.",
+    "cells": {
+     "A1": "Code",
+     "B1": "Qty",
+     "A2": "P-109",
+     "B2": 5,
+     "F1": "Code",
+     "G1": "Price",
+     "F2": "P-101",
+     "G2": 4,
+     "F3": "P-102",
+     "G3": 6
+    },
+    "start_cell": "C2",
+    "formula": "=B2*IFNA(VLOOKUP(A2,F2:G3,2,FALSE),0)",
+    "result": "0",
+    "why": "The missing code gives #N/A, IFNA turns it into 0, and 5 times 0 is 0."
+   },
+   {
+    "scenario": "A clerk tries an archive table when the current table has no match.",
+    "cells": {
+     "A1": "Code",
+     "B1": "Price",
+     "A2": "P-201",
+     "F1": "Current",
+     "F2": "P-101",
+     "G2": 4,
+     "F4": "Archive",
+     "F5": "P-201",
+     "G5": 3
+    },
+    "start_cell": "B2",
+    "formula": "=IFNA(VLOOKUP(A2,F2:G2,2,FALSE),IFNA(VLOOKUP(A2,F5:G5,2,FALSE),\"Not found\"))",
+    "result": "3",
+    "why": "The first lookup fails, so IFNA tries the second table and finds 3."
+   },
+   {
+    "scenario": "An analyst finds a code whose price cell is empty.",
+    "cells": {
+     "A1": "Code",
+     "B1": "Price",
+     "A2": "P-102",
+     "F1": "Code",
+     "G1": "Price",
+     "F2": "P-101",
+     "G2": 4,
+     "F3": "P-102"
+    },
+    "start_cell": "B2",
+    "formula": "=VLOOKUP(A2,F2:G3,2,FALSE)",
+    "result": "0",
+    "why": "The code is found, so there is no error, but an empty price cell comes back as 0."
+   },
+   {
+    "scenario": "A manager expects two kinds of failure.",
+    "cells": {
+     "A1": "Code",
+     "B1": "Budget",
+     "A2": "P-109",
+     "B2": 60,
+     "F1": "Code",
+     "G1": "Price",
+     "F2": "P-101",
+     "G2": 4,
+     "F3": "P-102",
+     "G3": 0
+    },
+    "start_cell": "C2",
+    "formula": "=IFERROR(B2/VLOOKUP(A2,F2:G3,2,FALSE),0)",
+    "result": "0",
+    "why": "A missing code gives #N/A and a price of 0 gives #DIV/0!. IFERROR covers both."
+   }
+  ],
+  "watch_out": [
+   "A found code whose price cell is empty returns 0, not an error. IFNA cannot catch it, so test the result for empty.",
+   "Use IFERROR only when you expect several kinds of failure. Otherwise use IFNA, so real mistakes stay visible.",
+   "Lock the table with $ before you fill down, or the later rows miss their codes."
+  ],
+  "recap": "You can now build lookups that fail clearly. Next, AGGREGATE totals a column that already contains errors.",
+  "steps": [
+   {
+    "id": "L105-S1",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "An order sheet costs each order as quantity times price, and one code is missing from the price table. In C2, show a cost of 0 for a missing code, ready to fill down to C4.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Code",
+        "B1": "Qty",
+        "C1": "Cost",
+        "F1": "Code",
+        "G1": "Price",
+        "A2": "P-103",
+        "B2": 2,
+        "F2": "P-101",
+        "G2": 4,
+        "A3": "P-109",
+        "B3": 5,
+        "F3": "P-102",
+        "G3": 6,
+        "A4": "P-101",
+        "B4": 3,
+        "F4": "P-103",
+        "G4": 8,
+        "F5": "P-104",
+        "G5": 10
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "C2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "C2",
+     "target_cells": [
+      "C2"
+     ],
+     "accepted_values": {
+      "C2": 16
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=B2*IFNA(VLOOKUP(A2,$F$2:$G$5,2,FALSE),0)",
+      "=IFNA(B2*VLOOKUP(A2,$F$2:$G$5,2,FALSE),0)"
+     ],
+     "required_functions": [
+      "IFNA"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "A3": "P-102"
+       },
+       "expect": {
+        "C2": 16
+       }
+      },
+      {
+       "change": {
+        "G4": 9
+       },
+       "expect": {
+        "C2": 18
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "C2",
+      "to": "C4",
+      "direction": "down",
+      "expect": {
+       "C3": 0,
+       "C4": 12
+      }
+     }
+    },
+    "hints": [
+     "The cost multiplies a quantity by a looked-up price. Where should the #N/A be caught?",
+     "Catch the #N/A on the lookup with IFNA and 0 as the fallback price. Multiply the quantity by the result.",
+     "Type =B2*IFNA(VLOOKUP(A2,$F$2:$G$5,2,FALSE),0) in C2 and fill down. P-109 is missing, so its price is 0 and C3 is 0."
+    ],
+    "explanation": "IFNA gives a missing code a price of 0, so the cost is 0 instead of an error.",
+    "common_mistakes": [
+     {
+      "pattern": "=B2*VLOOKUP(A2,$F$2:$G$5,2,FALSE)",
+      "message": "The missing code makes the lookup #N/A, and the multiplication passes it on. Wrap the lookup in IFNA.",
+      "example_formula": "=B2*VLOOKUP(A2,$F$2:$G$5,2,FALSE)"
+     },
+     {
+      "pattern": "=IFNA(VLOOKUP(A2,$F$2:$G$5,2,FALSE),0)",
+      "message": "That returns the price and leaves out the quantity. Multiply by B2.",
+      "example_formula": "=IFNA(VLOOKUP(A2,$F$2:$G$5,2,FALSE),0)"
+     },
+     {
+      "pattern": "=B2*IFNA(VLOOKUP(A2,F2:G5,2,FALSE),0)",
+      "message": "Without $ the table slides down when you fill, and later rows miss their codes. Lock the table.",
+      "example_formula": "=B2*IFNA(VLOOKUP(A2,F2:G5,2,FALSE),0)"
+     },
+     {
+      "pattern": "=B2*IFERROR(VLOOKUP(A2,$F$2:$G$5,3,FALSE),0)",
+      "message": "IFERROR hides the #REF! from column 3, so every cost is 0. Use IFNA and column 2.",
+      "example_formula": "=B2*IFERROR(VLOOKUP(A2,$F$2:$G$5,3,FALSE),0)"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L105-S2",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "Prices are in two tables: current codes in F2:G4 and archived codes in F6:G8. In B2, return the price from the current table, then from the archive, or Not found if neither has the code, ready to fill down to B4.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Code",
+        "B1": "Price",
+        "F1": "Current",
+        "G1": "Price",
+        "A2": "P-203",
+        "F2": "P-101",
+        "G2": 4,
+        "A3": "P-201",
+        "F3": "P-102",
+        "G3": 6,
+        "A4": "P-101",
+        "F4": "P-103",
+        "G4": 8,
+        "F5": "Archive",
+        "G5": "Price",
+        "F6": "P-201",
+        "G6": 3,
+        "F7": "P-202",
+        "G7": 5,
+        "F8": "P-203",
+        "G8": 7
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "B2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "B2",
+     "target_cells": [
+      "B2"
+     ],
+     "accepted_values": {
+      "B2": 7
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IFNA(VLOOKUP(A2,$F$2:$G$4,2,FALSE),IFNA(VLOOKUP(A2,$F$6:$G$8,2,FALSE),\"Not found\"))",
+      "=IFNA(VLOOKUP(A2,$F$6:$G$8,2,FALSE),IFNA(VLOOKUP(A2,$F$2:$G$4,2,FALSE),\"Not found\"))"
+     ],
+     "required_functions": [
+      "IFNA"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "A2": "P-999"
+       },
+       "expect": {
+        "B2": "Not found"
+       }
+      },
+      {
+       "change": {
+        "G8": 9
+       },
+       "expect": {
+        "B2": 9
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "B2",
+      "to": "B4",
+      "direction": "down",
+      "expect": {
+       "B3": 3,
+       "B4": 4
+      }
+     }
+    },
+    "hints": [
+     "If the first table has no match, what should happen next? Which function lets you say that?",
+     "Put the second lookup in the value_if_na slot of the first IFNA. Wrap that second lookup in IFNA too, with Not found as its fallback.",
+     "Type =IFNA(VLOOKUP(A2,$F$2:$G$4,2,FALSE),IFNA(VLOOKUP(A2,$F$6:$G$8,2,FALSE),\"Not found\")) in B2 and fill down."
+    ],
+    "explanation": "IFNA tries the second table only when the first has no match, and names the final failure.",
+    "common_mistakes": [
+     {
+      "pattern": "=IFNA(VLOOKUP(A2,$F$2:$G$4,2,FALSE),\"NOT FOUND\")",
+      "message": "This checks only the current table, so archived codes say Not found. Try the archive before giving up.",
+      "example_formula": "=IFNA(VLOOKUP(A2,$F$2:$G$4,2,FALSE),\"Not found\")"
+     },
+     {
+      "pattern": "=IFNA(VLOOKUP(A2,$F$2:$G$4,2,FALSE),VLOOKUP(A2,$F$6:$G$8,2,FALSE))",
+      "message": "A code in neither table shows #N/A from the second lookup. Wrap that lookup in IFNA too.",
+      "example_formula": "=IFNA(VLOOKUP(A2,$F$2:$G$4,2,FALSE),VLOOKUP(A2,$F$6:$G$8,2,FALSE))"
+     },
+     {
+      "pattern": "=IFNA(VLOOKUP(A2,F2:G4,2,FALSE),IFNA(VLOOKUP(A2,F6:G8,2,FALSE),\"NOT FOUND\"))",
+      "message": "Without $ the tables slide down when you fill. Lock both tables.",
+      "example_formula": "=IFNA(VLOOKUP(A2,F2:G4,2,FALSE),IFNA(VLOOKUP(A2,F6:G8,2,FALSE),\"Not found\"))"
+     },
+     {
+      "pattern": "=VLOOKUP(A2,$F$2:$G$8,2,FALSE)",
+      "message": "One range over both tables still shows #N/A for a code in neither. Name that failure with IFNA.",
+      "example_formula": "=VLOOKUP(A2,$F$2:$G$8,2,FALSE)"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L105-S3",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "Product names carry colours, such as Pen Blue. The word to search for is typed in E2. In F2, return the price of the first product whose name contains that word, or No match when none does.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Product",
+        "B1": "Price",
+        "E1": "Search",
+        "F1": "Price",
+        "A2": "Pen Blue",
+        "B2": 4,
+        "E2": "Paper",
+        "A3": "Pen Black",
+        "B3": 5,
+        "A4": "Paper A4",
+        "B4": 6,
+        "A5": "Ink Red",
+        "B5": 8,
+        "A6": "Tape",
+        "B6": 3
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "F2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "F2",
+     "target_cells": [
+      "F2"
+     ],
+     "accepted_values": {
+      "F2": 6
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IFNA(VLOOKUP(\"*\"&E2&\"*\",$A$2:$B$6,2,FALSE),\"No match\")",
+      "=IFNA(VLOOKUP(\"*\"&E2&\"*\",A2:B6,2,FALSE),\"No match\")"
+     ],
+     "required_functions": [
+      "IFNA"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "E2": "Glue"
+       },
+       "expect": {
+        "F2": "No match"
+       }
+      },
+      {
+       "change": {
+        "E2": "Ink"
+       },
+       "expect": {
+        "F2": 8
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "The word can sit anywhere in the name. How do you make the lookup match part of a text?",
+     "Join stars around the cell with &, so the lookup value becomes *Paper*. Wrap the lookup in IFNA, with No match as the value for #N/A.",
+     "Type =IFNA(VLOOKUP(\"*\"&E2&\"*\",$A$2:$B$6,2,FALSE),\"No match\") in F2. The pattern *Paper* matches Paper A4, so F2 shows 6."
+    ],
+    "explanation": "The wildcards find the word inside the name, and IFNA names the no-match case.",
+    "common_mistakes": [
+     {
+      "pattern": "=VLOOKUP(\"*\"&E2&\"*\",$A$2:$B$6,2,FALSE)",
+      "message": "A word with no match shows #N/A. Wrap the lookup in IFNA.",
+      "example_formula": "=VLOOKUP(\"*\"&E2&\"*\",$A$2:$B$6,2,FALSE)"
+     },
+     {
+      "pattern": "=IFNA(VLOOKUP(E2,$A$2:$B$6,2,FALSE),\"NO MATCH\")",
+      "message": "Without wildcards the whole cell must equal Paper, so nothing matches. Join stars around E2.",
+      "example_formula": "=IFNA(VLOOKUP(E2,$A$2:$B$6,2,FALSE),\"No match\")"
+     },
+     {
+      "pattern": "=IFNA(VLOOKUP(\"*E2*\",$A$2:$B$6,2,FALSE),\"NO MATCH\")",
+      "message": "Quotation marks make *E2* literal text. Join the cell with &: \"*\"&E2&\"*\".",
+      "example_formula": "=IFNA(VLOOKUP(\"*E2*\",$A$2:$B$6,2,FALSE),\"No match\")"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L105-S4",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "A budget sheet divides each budget by the unit price from the price table, to get the units it can buy. A code may be missing, and one item has a price of 0. In C2, show 0 for either failure, ready to fill down to C5.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Code",
+        "B1": "Budget",
+        "C1": "Units",
+        "F1": "Code",
+        "G1": "Price",
+        "A2": "P-103",
+        "B2": 80,
+        "F2": "P-101",
+        "G2": 4,
+        "A3": "P-109",
+        "B3": 60,
+        "F3": "P-102",
+        "G3": 6,
+        "A4": "P-104",
+        "B4": 50,
+        "F4": "P-103",
+        "G4": 8,
+        "A5": "P-101",
+        "B5": 40,
+        "F5": "P-104",
+        "G5": 0
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "C2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "C2",
+     "target_cells": [
+      "C2"
+     ],
+     "accepted_values": {
+      "C2": 10
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IFERROR(B2/VLOOKUP(A2,$F$2:$G$5,2,FALSE),0)"
+     ],
+     "required_functions": [
+      "IFERROR"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "G4": 10
+       },
+       "expect": {
+        "C2": 8
+       }
+      },
+      {
+       "change": {
+        "B5": 20
+       },
+       "expect": {
+        "C2": 10
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "C2",
+      "to": "C5",
+      "direction": "down",
+      "expect": {
+       "C3": 0,
+       "C4": 0,
+       "C5": 10
+      }
+     }
+    },
+    "hints": [
+     "Two different errors can occur here. Which trap covers both?",
+     "A missing code gives #N/A and a price of 0 gives #DIV/0!. IFNA catches only the first, so wrap the whole calculation in IFERROR.",
+     "Type =IFERROR(B2/VLOOKUP(A2,$F$2:$G$5,2,FALSE),0) in C2 and fill down. P-103 gives 10, and the missing code and the zero price both show 0."
+    ],
+    "explanation": "Two failures are expected, so IFERROR around the whole calculation fits.",
+    "common_mistakes": [
+     {
+      "pattern": "=IFNA(B2/VLOOKUP(A2,$F$2:$G$5,2,FALSE),0)",
+      "message": "IFNA catches only #N/A. The price of 0 gives #DIV/0!, which still shows.",
+      "example_formula": "=IFNA(B2/VLOOKUP(A2,$F$2:$G$5,2,FALSE),0)"
+     },
+     {
+      "pattern": "=B2/IFERROR(VLOOKUP(A2,$F$2:$G$5,2,FALSE),0)",
+      "message": "A missing code becomes a price of 0, and the division by 0 fails. Wrap the whole calculation instead.",
+      "example_formula": "=B2/IFERROR(VLOOKUP(A2,$F$2:$G$5,2,FALSE),0)"
+     },
+     {
+      "pattern": "=IFERROR(B2/VLOOKUP(A2,$F$2:$G$5,3,FALSE),0)",
+      "message": "Column 3 does not exist, and IFERROR hides the #REF!, so every row shows 0. Use column 2.",
+      "example_formula": "=IFERROR(B2/VLOOKUP(A2,$F$2:$G$5,3,FALSE),0)"
+     },
+     {
+      "pattern": "=IFERROR(B2/VLOOKUP(A2,F2:G5,2,FALSE),0)",
+      "message": "Without $ the table slides down when you fill, and later rows miss their codes. Lock the table.",
+      "example_formula": "=IFERROR(B2/VLOOKUP(A2,F2:G5,2,FALSE),0)"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L105-S5",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "apply",
+    "prompt": "One product exists in the price table but its price has not been entered yet, so the cell is empty. In C2, show the price; Price missing when the code is found with an empty price; and Not found when the code is not in the table. Fill down to C5.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Code",
+        "B1": "Qty",
+        "C1": "Price",
+        "F1": "Code",
+        "G1": "Price",
+        "A2": "P-103",
+        "B2": 2,
+        "F2": "P-101",
+        "G2": 4,
+        "A3": "P-101",
+        "B3": 4,
+        "F3": "P-102",
+        "A4": "P-102",
+        "B4": 5,
+        "F4": "P-103",
+        "G4": 8,
+        "A5": "P-109",
+        "B5": 3,
+        "F5": "P-104",
+        "G5": 10
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "C2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "C2",
+     "target_cells": [
+      "C2"
+     ],
+     "accepted_values": {
+      "C2": 8
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IFNA(IF(VLOOKUP(A2,$F$2:$G$5,2,FALSE)&\"\"=\"\",\"Price missing\",VLOOKUP(A2,$F$2:$G$5,2,FALSE)),\"Not found\")"
+     ],
+     "required_functions": [
+      "IFNA"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "A2": "P-102"
+       },
+       "expect": {
+        "C2": "Price missing"
+       }
+      },
+      {
+       "change": {
+        "G4": 0
+       },
+       "expect": {
+        "C2": 0
+       }
+      },
+      {
+       "change": {
+        "A2": "P-109"
+       },
+       "expect": {
+        "C2": "Not found"
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "C2",
+      "to": "C5",
+      "direction": "down",
+      "expect": {
+       "C3": 4,
+       "C4": "Price missing",
+       "C5": "Not found"
+      }
+     }
+    },
+    "hints": [
+     "An empty price cell comes back as 0, not an error. How can you test for empty?",
+     "Join the lookup result with empty text using &\"\", so an empty price becomes empty text. Test that against \"\", and keep IFNA outside for a missing code.",
+     "Type =IFNA(IF(VLOOKUP(A2,$F$2:$G$5,2,FALSE)&\"\"=\"\",\"Price missing\",VLOOKUP(A2,$F$2:$G$5,2,FALSE)),\"Not found\") in C2 and fill down."
+    ],
+    "explanation": "IFNA handles the missing code, and the empty-text test handles the empty price.",
+    "common_mistakes": [
+     {
+      "pattern": "=IFNA(VLOOKUP(A2,$F$2:$G$5,2,FALSE),\"NOT FOUND\")",
+      "message": "A found code with an empty price shows 0, not an error, so IFNA cannot catch it. Test the result for empty.",
+      "example_formula": "=IFNA(VLOOKUP(A2,$F$2:$G$5,2,FALSE),\"Not found\")"
+     },
+     {
+      "pattern": "=IF(VLOOKUP(A2,$F$2:$G$5,2,FALSE)&\"\"=\"\",\"PRICE MISSING\",VLOOKUP(A2,$F$2:$G$5,2,FALSE))",
+      "message": "A missing code still shows #N/A. Wrap the whole formula in IFNA.",
+      "example_formula": "=IF(VLOOKUP(A2,$F$2:$G$5,2,FALSE)&\"\"=\"\",\"Price missing\",VLOOKUP(A2,$F$2:$G$5,2,FALSE))"
+     },
+     {
+      "pattern": "=IFNA(IF(VLOOKUP(A2,$F$2:$G$5,2,FALSE)=0,\"PRICE MISSING\",VLOOKUP(A2,$F$2:$G$5,2,FALSE)),\"NOT FOUND\")",
+      "message": "A real price of 0 would also be reported as missing. Test for empty text instead.",
+      "example_formula": "=IFNA(IF(VLOOKUP(A2,$F$2:$G$5,2,FALSE)=0,\"Price missing\",VLOOKUP(A2,$F$2:$G$5,2,FALSE)),\"Not found\")"
+     },
+     {
+      "pattern": "=IFNA(IF(VLOOKUP(A2,F2:G5,2,FALSE)&\"\"=\"\",\"PRICE MISSING\",VLOOKUP(A2,F2:G5,2,FALSE)),\"NOT FOUND\")",
+      "message": "Without $ the table slides down when you fill. Lock the table.",
+      "example_formula": "=IFNA(IF(VLOOKUP(A2,F2:G5,2,FALSE)&\"\"=\"\",\"Price missing\",VLOOKUP(A2,F2:G5,2,FALSE)),\"Not found\")"
+     }
+    ],
+    "engine_support": "needs_engine"
+   }
+  ]
+ },
+ {
+  "id": "L106",
+  "number": 106,
+  "track": "09-error-trapping",
+  "level": "advanced",
+  "title": "Error-proof totals (AGGREGATE)",
+  "version_badge": null,
+  "legacy_number": null,
+  "estimated_minutes": 8,
+  "objectives": [
+   "By the end you can total, average and rank a column that contains errors, and choose the right function and option numbers."
+  ],
+  "about": "AGGREGATE is a summary function that can ignore errors. It takes a function number, an options number and the range. The function number picks the calculation: 9 is SUM, 1 is AVERAGE, 4 is MAX and 5 is MIN. The options number picks what to ignore, and 6 ignores error values. So =AGGREGATE(9,6,B2:B20) adds the numbers in B2:B20 and skips any #N/A or #DIV/0! cells. Plain SUM would return the first error instead. Use AGGREGATE when a source column may contain errors. Function numbers 14 to 19, such as 14 for LARGE, take an extra argument, k. AGGREGATE needs Excel 2010 or later.",
+  "syntax": "AGGREGATE(function_num, options, ref1, [ref2]) · AGGREGATE(function_num, options, array, k) · 9 SUM · 1 AVERAGE · 4 MAX · 5 MIN · 14 LARGE · options 6 ignore errors",
+  "examples": [
+   {
+    "scenario": "A manager totals a column that holds two errors.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Amount",
+     "A2": "Pens",
+     "B2": 10,
+     "A3": "Paper",
+     "B3": "=NA()",
+     "A4": "Ink",
+     "B4": 20,
+     "A5": "Tape",
+     "B5": "=1/0"
+    },
+    "start_cell": "D2",
+    "formula": "=AGGREGATE(9,6,B2:B5)",
+    "result": "30",
+    "why": "Function 9 is SUM and option 6 skips the error cells, so the total is 10 + 20."
+   },
+   {
+    "scenario": "A clerk tries plain SUM on the same column.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Amount",
+     "A2": "Pens",
+     "B2": 10,
+     "A3": "Paper",
+     "B3": "=NA()",
+     "A4": "Ink",
+     "B4": 20,
+     "A5": "Tape",
+     "B5": "=1/0"
+    },
+    "start_cell": "D2",
+    "formula": "=SUM(B2:B5)",
+    "result": "#N/A",
+    "why": "SUM returns the first error it meets."
+   },
+   {
+    "scenario": "An analyst averages the valid scores.",
+    "cells": {
+     "A1": "Region",
+     "B1": "Score",
+     "A2": "East",
+     "B2": 80,
+     "A3": "West",
+     "B3": "=NA()",
+     "A4": "North",
+     "B4": 70
+    },
+    "start_cell": "D2",
+    "formula": "=AGGREGATE(1,6,B2:B4)",
+    "result": "75",
+    "why": "Function 1 is AVERAGE, and the error cell is skipped, so the average is of 80 and 70."
+   },
+   {
+    "scenario": "A student picks an option that ignores nothing.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Amount",
+     "A2": "Pens",
+     "B2": 10,
+     "A3": "Paper",
+     "B3": "=NA()",
+     "A4": "Ink",
+     "B4": 20
+    },
+    "start_cell": "D2",
+    "formula": "=AGGREGATE(9,4,B2:B4)",
+    "result": "#N/A",
+    "why": "Option 4 ignores nothing, so the error still shows."
+   }
+  ],
+  "watch_out": [
+   "Function 9 is SUM, 1 is AVERAGE, 4 is MAX and 5 is MIN. A wrong number gives a different calculation, not an error.",
+   "Option 6 ignores errors. Option 4 ignores nothing, so errors still show.",
+   "AGGREGATE hides the bad cells from the result. Find out why the errors exist, so a real mistake is not hidden."
+  ],
+  "recap": "You can now summarise a column that holds errors. Next, data validation stops bad input at the source.",
+  "steps": [
+   {
+    "id": "L106-S1",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "A cost list has two error cells from earlier lookups. In D2, total the amounts and ignore the errors.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Amount",
+        "D1": "Total",
+        "A2": "Pens",
+        "B2": 100,
+        "A3": "Paper",
+        "B3": "=NA()",
+        "A4": "Ink",
+        "B4": 50,
+        "A5": "Tape",
+        "B5": "=1/0",
+        "A6": "Glue",
+        "B6": 40,
+        "A7": "Pins",
+        "B7": 30
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 220
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=AGGREGATE(9,6,B2:B7)"
+     ],
+     "required_functions": [
+      "AGGREGATE"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B2": 200
+       },
+       "expect": {
+        "D2": 320
+       }
+      },
+      {
+       "change": {
+        "B6": "=NA()"
+       },
+       "expect": {
+        "D2": 180
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "SUM stops at the first error. Which function can skip error cells?",
+     "AGGREGATE(function_num, options, range). Use 9 for SUM, 6 to ignore errors, and the range of amounts.",
+     "Type =AGGREGATE(9,6,B2:B7) in D2. The numbers 100, 50, 40 and 30 are added, and the two error cells are skipped: 220."
+    ],
+    "explanation": "Function 9 sums, and option 6 skips the error cells.",
+    "common_mistakes": [
+     {
+      "pattern": "=SUM(B2:B7)",
+      "message": "SUM returns the first error. Use AGGREGATE with option 6.",
+      "example_formula": "=SUM(B2:B7)"
+     },
+     {
+      "pattern": "=AGGREGATE(9,4,B2:B7)",
+      "message": "Option 4 ignores nothing, so the error still shows. Use option 6.",
+      "example_formula": "=AGGREGATE(9,4,B2:B7)"
+     },
+     {
+      "pattern": "=AGGREGATE(1,6,B2:B7)",
+      "message": "Function 1 is AVERAGE. Use 9 for SUM.",
+      "example_formula": "=AGGREGATE(1,6,B2:B7)"
+     },
+     {
+      "pattern": "=AGGREGATE(9,6,B2:B6)",
+      "message": "The range stops at row 6 and misses the last amount. Cover B2:B7.",
+      "example_formula": "=AGGREGATE(9,6,B2:B6)"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L106-S2",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "A score sheet has two error cells from missing data. In D2, find the average of the valid scores and ignore the errors.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Region",
+        "B1": "Score",
+        "D1": "Average",
+        "A2": "East",
+        "B2": 80,
+        "A3": "West",
+        "B3": "=NA()",
+        "A4": "North",
+        "B4": 70,
+        "A5": "South",
+        "B5": "=1/0",
+        "A6": "Central",
+        "B6": 90
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 80
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=AGGREGATE(1,6,B2:B6)"
+     ],
+     "required_functions": [
+      "AGGREGATE"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B2": 100
+       },
+       "expect": {
+        "D2": 86.6666666667
+       }
+      },
+      {
+       "change": {
+        "B4": "=NA()"
+       },
+       "expect": {
+        "D2": 85
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "Which function number means average, and which option ignores errors?",
+     "Function 1 is AVERAGE and option 6 ignores errors. Give AGGREGATE those two numbers and the range of scores.",
+     "Type =AGGREGATE(1,6,B2:B6) in D2. The valid scores 80, 70 and 90 average to 80."
+    ],
+    "explanation": "Function 1 averages, and option 6 leaves out the error cells.",
+    "common_mistakes": [
+     {
+      "pattern": "=AVERAGE(B2:B6)",
+      "message": "AVERAGE returns the first error. Use AGGREGATE with option 6.",
+      "example_formula": "=AVERAGE(B2:B6)"
+     },
+     {
+      "pattern": "=AGGREGATE(9,6,B2:B6)",
+      "message": "Function 9 is SUM and gives 240. Use 1 for AVERAGE.",
+      "example_formula": "=AGGREGATE(9,6,B2:B6)"
+     },
+     {
+      "pattern": "=AGGREGATE(1,4,B2:B6)",
+      "message": "Option 4 ignores nothing, so the error still shows. Use option 6.",
+      "example_formula": "=AGGREGATE(1,4,B2:B6)"
+     },
+     {
+      "pattern": "=AGGREGATE(4,6,B2:B6)",
+      "message": "Function 4 is MAX and gives 90. Use 1 for AVERAGE.",
+      "example_formula": "=AGGREGATE(4,6,B2:B6)"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L106-S3",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "A sales list has two error cells. In D2, find the best single day, ignoring the errors.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Day",
+        "B1": "Sales",
+        "D1": "Best day",
+        "A2": "Mon",
+        "B2": 120,
+        "A3": "Tue",
+        "B3": "=NA()",
+        "A4": "Wed",
+        "B4": 150,
+        "A5": "Thu",
+        "B5": 90,
+        "A6": "Fri",
+        "B6": "=1/0",
+        "A7": "Sat",
+        "B7": 60
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 150
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=AGGREGATE(4,6,B2:B7)"
+     ],
+     "required_functions": [
+      "AGGREGATE"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B5": 200
+       },
+       "expect": {
+        "D2": 200
+       }
+      },
+      {
+       "change": {
+        "B4": "=NA()"
+       },
+       "expect": {
+        "D2": 120
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "The best day is the largest value. Which function number gives the largest?",
+     "Function 4 is MAX. Give AGGREGATE function 4, option 6 to ignore errors, and the range of sales.",
+     "Type =AGGREGATE(4,6,B2:B7) in D2. The valid sales are 120, 150, 90 and 60, so the largest is 150."
+    ],
+    "explanation": "Function 4 finds the largest value, and option 6 skips the errors.",
+    "common_mistakes": [
+     {
+      "pattern": "=MAX(B2:B7)",
+      "message": "MAX returns the first error. Use AGGREGATE with option 6.",
+      "example_formula": "=MAX(B2:B7)"
+     },
+     {
+      "pattern": "=AGGREGATE(5,6,B2:B7)",
+      "message": "Function 5 is MIN and gives 60. Use 4 for MAX.",
+      "example_formula": "=AGGREGATE(5,6,B2:B7)"
+     },
+     {
+      "pattern": "=AGGREGATE(4,4,B2:B7)",
+      "message": "Option 4 ignores nothing, so the error still shows. Use option 6.",
+      "example_formula": "=AGGREGATE(4,4,B2:B7)"
+     },
+     {
+      "pattern": "=AGGREGATE(9,6,B2:B7)",
+      "message": "Function 9 is SUM. Use 4 for MAX.",
+      "example_formula": "=AGGREGATE(9,6,B2:B7)"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L106-S4",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "The same sales list has two error cells. In D2, find the second-best day, ignoring the errors.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Day",
+        "B1": "Sales",
+        "D1": "Second best",
+        "A2": "Mon",
+        "B2": 120,
+        "A3": "Tue",
+        "B3": "=NA()",
+        "A4": "Wed",
+        "B4": 150,
+        "A5": "Thu",
+        "B5": 90,
+        "A6": "Fri",
+        "B6": "=1/0",
+        "A7": "Sat",
+        "B7": 60
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 120
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=AGGREGATE(14,6,B2:B7,2)"
+     ],
+     "required_functions": [
+      "AGGREGATE"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B2": 160
+       },
+       "expect": {
+        "D2": 150
+       }
+      },
+      {
+       "change": {
+        "B5": 200
+       },
+       "expect": {
+        "D2": 150
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "The second-largest needs a rank. Which function number takes an extra argument?",
+     "Function 14 is LARGE, and it takes a rank k after the range. Use option 6 to ignore errors and k = 2.",
+     "Type =AGGREGATE(14,6,B2:B7,2) in D2. The valid sales rank 150, 120, 90, 60, so the second largest is 120."
+    ],
+    "explanation": "Function 14 returns the k-th largest, with k = 2 for the second.",
+    "common_mistakes": [
+     {
+      "pattern": "=LARGE(B2:B7,2)",
+      "message": "LARGE returns the first error. Use AGGREGATE with option 6.",
+      "example_formula": "=LARGE(B2:B7,2)"
+     },
+     {
+      "pattern": "=AGGREGATE(14,6,B2:B7,1)",
+      "message": "A rank of 1 is the largest, 150. The second largest needs k = 2.",
+      "example_formula": "=AGGREGATE(14,6,B2:B7,1)"
+     },
+     {
+      "pattern": "=AGGREGATE(15,6,B2:B7,2)",
+      "message": "Function 15 is SMALL and gives the second smallest. Use 14 for LARGE.",
+      "example_formula": "=AGGREGATE(15,6,B2:B7,2)"
+     },
+     {
+      "pattern": "=AGGREGATE(14,4,B2:B7,2)",
+      "message": "Option 4 ignores nothing, so the error still shows. Use option 6.",
+      "example_formula": "=AGGREGATE(14,4,B2:B7,2)"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L106-S5",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "apply",
+    "prompt": "An order sheet looks up each price and works out each cost. One code is missing from the table, so its cost shows #N/A. In F2, total the costs in D2:D5 and ignore the error.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Code",
+        "B1": "Qty",
+        "C1": "Price",
+        "D1": "Cost",
+        "F1": "Total cost",
+        "G1": "Code",
+        "H1": "Price",
+        "A2": "P-103",
+        "B2": 2,
+        "C2": "=VLOOKUP(A2,$G$2:$H$5,2,FALSE)",
+        "D2": "=B2*C2",
+        "G2": "P-101",
+        "H2": 4,
+        "A3": "P-109",
+        "B3": 5,
+        "C3": "=VLOOKUP(A3,$G$2:$H$5,2,FALSE)",
+        "D3": "=B3*C3",
+        "G3": "P-102",
+        "H3": 6,
+        "A4": "P-101",
+        "B4": 3,
+        "C4": "=VLOOKUP(A4,$G$2:$H$5,2,FALSE)",
+        "D4": "=B4*C4",
+        "G4": "P-103",
+        "H4": 8,
+        "A5": "P-104",
+        "B5": 4,
+        "C5": "=VLOOKUP(A5,$G$2:$H$5,2,FALSE)",
+        "D5": "=B5*C5",
+        "G5": "P-104",
+        "H5": 10
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "F2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "F2",
+     "target_cells": [
+      "F2"
+     ],
+     "accepted_values": {
+      "F2": 68
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=AGGREGATE(9,6,D2:D5)"
+     ],
+     "required_functions": [
+      "AGGREGATE"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "H2": 5
+       },
+       "expect": {
+        "F2": 71
+       }
+      },
+      {
+       "change": {
+        "B2": 3
+       },
+       "expect": {
+        "F2": 76
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "The error comes from a lookup, and it spread to the cost. Which range do you total?",
+     "Total the cost column D2:D5 with function 9 and option 6, which ignores the #N/A. The costs are 16, 12 and 40.",
+     "Type =AGGREGATE(9,6,D2:D5) in F2. The missing code gives #N/A in D3, which is skipped, so the total is 68."
+    ],
+    "explanation": "AGGREGATE skips the #N/A that spread from the missing code and totals the other costs.",
+    "common_mistakes": [
+     {
+      "pattern": "=SUM(D2:D5)",
+      "message": "SUM returns the #N/A from the missing code. Use AGGREGATE with option 6.",
+      "example_formula": "=SUM(D2:D5)"
+     },
+     {
+      "pattern": "=AGGREGATE(9,6,C2:C5)",
+      "message": "That totals the prices, not the costs. Total column D.",
+      "example_formula": "=AGGREGATE(9,6,C2:C5)"
+     },
+     {
+      "pattern": "=AGGREGATE(9,6,D2:D4)",
+      "message": "The range stops at row 4 and misses the last cost. Cover D2:D5.",
+      "example_formula": "=AGGREGATE(9,6,D2:D4)"
+     },
+     {
+      "pattern": "=AGGREGATE(9,4,D2:D5)",
+      "message": "Option 4 ignores nothing, so the error still shows. Use option 6.",
+      "example_formula": "=AGGREGATE(9,4,D2:D5)"
+     }
+    ],
+    "engine_support": "needs_engine"
+   }
+  ]
+ },
+ {
+  "id": "L107",
+  "number": 107,
+  "track": "09-error-trapping",
+  "level": "advanced",
+  "title": "Data validation: stop bad input",
+  "version_badge": null,
+  "legacy_number": null,
+  "estimated_minutes": 8,
+  "objectives": [
+   "By the end you can set rules that refuse bad entries: number limits, drop-down lists, dates and a custom duplicate check."
+  ],
+  "about": "Data validation stops bad input before it reaches the sheet, so many errors never happen. You choose the cells, then a rule: whole numbers between limits, a drop-down list, decimals, dates or a custom formula. When someone types a value that breaks the rule, Excel shows an error alert, and the Stop style refuses the entry. Validation checks only new entries. It does not clean data that is already there, and pasting can bypass it. Circle Invalid Data marks existing entries that break the rule. Together with error trapping, validation keeps a dashboard clean at the source.",
+  "syntax": "Data > Data Tools > Data Validation (Mac: Data > Validation) · Allow: Whole number, Decimal, List, Date, Custom · Error Alert tab: Stop · Data > Data Validation > Circle Invalid Data",
+  "examples": [
+   {
+    "scenario": "A clerk limits quantities to whole numbers from 1 to 100.",
+    "cells": {
+     "A1": "Item",
+     "B1": "Qty",
+     "A2": "Pens",
+     "B2": 10
+    },
+    "start_cell": "B2",
+    "formula": "Select B2:B10, then Data > Data Validation > Whole number > between > 1 and 100 > OK",
+    "result": "Entries outside 1 to 100, or with decimals, are refused",
+    "why": "Typing 150 or 2.5 is now refused with a Stop alert."
+   },
+   {
+    "scenario": "A supervisor offers a drop-down list of statuses.",
+    "cells": {
+     "A1": "Invoice",
+     "B1": "Status",
+     "A2": "INV-1",
+     "B2": "Open"
+    },
+    "start_cell": "B2",
+    "formula": "Select B2:B10, then Data > Data Validation > List > Source: Open,Paid,Overdue > OK",
+    "result": "A drop-down offers Open, Paid and Overdue",
+    "why": "The cells show a drop-down arrow, and other words are refused."
+   },
+   {
+    "scenario": "An analyst allows only dates in one year.",
+    "cells": {
+     "A1": "Order",
+     "B1": "Date",
+     "A2": "O-1",
+     "B2": "15-Mar-2026"
+    },
+    "start_cell": "B2",
+    "formula": "Select B2:B10, then Data > Data Validation > Date > between > 01-Jan-2026 and 31-Dec-2026 > OK",
+    "result": "Dates outside 2026 are refused",
+    "why": "A date in 2027, or text, is refused."
+   },
+   {
+    "scenario": "A coordinator prevents duplicate order numbers.",
+    "cells": {
+     "A1": "Order",
+     "A2": 1001
+    },
+    "start_cell": "A2",
+    "formula": "Select A2:A20, then Data > Data Validation > Custom > Formula: =COUNTIF($A$2:$A$20,A2)=1 > OK",
+    "result": "A repeated order number is refused",
+    "why": "The rule counts how often the new entry appears. A second 1001 makes the count 2, so it is refused."
+   }
+  ],
+  "watch_out": [
+   "Validation checks only new entries. Existing bad data stays until you clean it. Use Circle Invalid Data to find it.",
+   "Pasting a value can bypass the rule. Validation protects typed entries, not every route into a cell.",
+   "In a custom rule, write the formula for the first cell of the range. Lock the range with $ and leave the first cell relative."
+  ],
+  "recap": "You can now stop bad input at the source. Next, a practice dashboard brings the error-trapping tools together.",
+  "steps": [
+   {
+    "id": "L107-S1",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "Quantities are entered in B2:B10. Set a validation rule so that only whole numbers from 1 to 100 are accepted, and anything else is refused with a Stop alert.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Qty",
+        "A2": "Pens",
+        "B2": 10,
+        "A3": "Paper",
+        "B3": 25
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "B2"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "B2",
+     "target_cells": [],
+     "accepted_values": {},
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null,
+     "expected_validation": [
+      {
+       "range": "B2:B10",
+       "type": "whole_number",
+       "operator": "between",
+       "min": 1,
+       "max": 100,
+       "error_style": "stop"
+      }
+     ]
+    },
+    "hints": [
+     "Which rule type allows only whole numbers inside limits?",
+     "Select B2:B10, open Data > Data Validation, choose Allow: Whole number, then Data: between. Enter 1 as the minimum and 100 as the maximum.",
+     "Select B2:B10 and open Data > Data Validation. Under Allow choose Whole number, under Data choose between, enter 1 and 100, keep the Stop alert and press OK."
+    ],
+    "explanation": "A whole-number rule with limits 1 and 100 refuses decimals and values outside the range.",
+    "common_mistakes": [
+     {
+      "pattern": "type=decimal",
+      "message": "A decimal rule would allow 2.5. Choose Whole number for quantities."
+     },
+     {
+      "pattern": "min=0",
+      "message": "The minimum is 0, so 0 would be accepted. Quantities start at 1."
+     },
+     {
+      "pattern": "range=B2",
+      "message": "The rule covers one cell only. Select B2:B10 first."
+     }
+    ],
+    "engine_support": "menu_only"
+   },
+   {
+    "id": "L107-S2",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "Statuses are entered in C2:C10. Set a validation rule that offers a drop-down list with Open, Paid and Overdue, and refuses any other entry.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Invoice",
+        "B1": "Amount",
+        "C1": "Status",
+        "A2": "INV-1",
+        "B2": 120,
+        "C2": "Open",
+        "A3": "INV-2",
+        "B3": 80,
+        "C3": "Paid"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "C2"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "C2",
+     "target_cells": [],
+     "accepted_values": {},
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null,
+     "expected_validation": [
+      {
+       "range": "C2:C10",
+       "type": "list",
+       "source": "Open,Paid,Overdue",
+       "error_style": "stop"
+      }
+     ]
+    },
+    "hints": [
+     "A fixed set of allowed words needs a particular rule type. Which one?",
+     "Select C2:C10, open Data > Data Validation, and choose Allow: List. Type the three words in the Source box, separated by commas.",
+     "Select C2:C10 and open Data > Data Validation. Under Allow choose List, type Open,Paid,Overdue in Source, keep in-cell dropdown ticked, and press OK."
+    ],
+    "explanation": "A list rule offers only the three words and refuses everything else.",
+    "common_mistakes": [
+     {
+      "pattern": "type=text_length",
+      "message": "A text length rule limits characters, not the words. Choose List."
+     },
+     {
+      "pattern": "source=Open Paid Overdue",
+      "message": "Separate the words with commas in the Source box."
+     },
+     {
+      "pattern": "range=C2",
+      "message": "The rule covers one cell only. Select C2:C10 first."
+     }
+    ],
+    "engine_support": "menu_only"
+   },
+   {
+    "id": "L107-S3",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "Prices are entered in B2:B10. Set a validation rule so that only numbers of zero or more are accepted, including decimals such as 4.50, and negative numbers are refused.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Price",
+        "A2": "Pens",
+        "B2": 4.5,
+        "A3": "Paper",
+        "B3": 6
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "B2"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "B2",
+     "target_cells": [],
+     "accepted_values": {},
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null,
+     "expected_validation": [
+      {
+       "range": "B2:B10",
+       "type": "decimal",
+       "operator": "greater_than_or_equal",
+       "value": 0,
+       "error_style": "stop"
+      }
+     ]
+    },
+    "hints": [
+     "Prices can have decimals. Which rule type allows them?",
+     "Select B2:B10, open Data > Data Validation, choose Allow: Decimal, and set Data to greater than or equal to 0.",
+     "Select B2:B10 and open Data > Data Validation. Under Allow choose Decimal, under Data choose greater than or equal to, enter 0, and press OK."
+    ],
+    "explanation": "A decimal rule with a minimum of 0 accepts prices such as 4.50 and refuses negative numbers.",
+    "common_mistakes": [
+     {
+      "pattern": "type=whole_number",
+      "message": "A whole-number rule would refuse 4.50. Choose Decimal."
+     },
+     {
+      "pattern": "operator=greater_than",
+      "message": "Greater than 0 would refuse a price of 0. The task allows zero or more."
+     },
+     {
+      "pattern": "range=B2",
+      "message": "The rule covers one cell only. Select B2:B10 first."
+     }
+    ],
+    "engine_support": "menu_only"
+   },
+   {
+    "id": "L107-S4",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "Order dates are entered in B2:B10. Set a validation rule so that only dates from 1 January 2026 to 31 December 2026 are accepted.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Order",
+        "B1": "Date",
+        "A2": "O-1",
+        "B2": 46096,
+        "A3": "O-2",
+        "B3": 46114
+       },
+       "formats": {
+        "B2": "dd-mmm-yyyy",
+        "B3": "dd-mmm-yyyy"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "B2"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "B2",
+     "target_cells": [],
+     "accepted_values": {},
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null,
+     "expected_validation": [
+      {
+       "range": "B2:B10",
+       "type": "date",
+       "operator": "between",
+       "start": "2026-01-01",
+       "end": "2026-12-31",
+       "error_style": "stop"
+      }
+     ]
+    },
+    "hints": [
+     "Which rule type understands dates?",
+     "Select B2:B10, open Data > Data Validation, and choose Allow: Date. Set Data to between, with 1/1/2026 as the start and 12/31/2026 as the end.",
+     "Select B2:B10 and open Data > Data Validation. Under Allow choose Date, under Data choose between, enter the start and end dates of 2026, and press OK."
+    ],
+    "explanation": "A date rule with a start and an end date refuses dates outside 2026 and text.",
+    "common_mistakes": [
+     {
+      "pattern": "type=whole_number",
+      "message": "A whole-number rule does not check dates. Choose Date."
+     },
+     {
+      "pattern": "end=2027-12-31",
+      "message": "The end date is in 2027. The task ends on 31 December 2026."
+     },
+     {
+      "pattern": "range=B2",
+      "message": "The rule covers one cell only. Select B2:B10 first."
+     }
+    ],
+    "engine_support": "menu_only"
+   },
+   {
+    "id": "L107-S5",
+    "type": "menu_action",
+    "surface": "sheet",
+    "difficulty": "apply",
+    "prompt": "Order numbers are entered in A2:A20 and must be unique. Set a validation rule that refuses an order number that already appears in the range.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Order",
+        "B1": "Customer",
+        "A2": 1001,
+        "B2": "Amina",
+        "A3": 1002,
+        "B3": "Daniel"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "A2"
+    ],
+    "validation": {
+     "mode": "state",
+     "start_cell": "A2",
+     "target_cells": [],
+     "accepted_values": {},
+     "accepted_patterns": [],
+     "reference_solutions": [],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": false,
+     "recalc_variants": [],
+     "fill_test": null,
+     "expected_validation": [
+      {
+       "range": "A2:A20",
+       "type": "custom",
+       "formula": "=COUNTIF($A$2:$A$20,A2)=1",
+       "error_style": "stop"
+      }
+     ]
+    },
+    "hints": [
+     "The rule must count how often an entry appears. Which allow type accepts a formula?",
+     "Choose Allow: Custom, and type a COUNTIF test for the first cell, A2. Lock the range with $ and leave A2 relative. It must equal 1.",
+     "Select A2:A20, open Data > Data Validation, choose Custom, and type =COUNTIF($A$2:$A$20,A2)=1 in Formula. A repeated order number makes the count 2, so it is refused."
+    ],
+    "explanation": "The custom formula counts each new entry in the locked range, and only a count of 1 is allowed.",
+    "common_mistakes": [
+     {
+      "pattern": "formula=COUNTIF(A2:A20,A2)=1",
+      "message": "Without $, the range slides down for each cell and stops counting the whole list. Lock it as $A$2:$A$20."
+     },
+     {
+      "pattern": "formula=COUNTIF($A$2:$A$20,A2)<=1",
+      "message": "That also works for a single entry, but the standard test is =1. Check the rule type and range."
+     },
+     {
+      "pattern": "type=list",
+      "message": "A list rule offers fixed words. A duplicate check needs Custom with a COUNTIF formula."
+     }
+    ],
+    "engine_support": "menu_only"
+   }
+  ]
+ },
+ {
+  "id": "L108",
+  "number": 108,
+  "track": "09-error-trapping",
+  "level": "advanced",
+  "title": "Dashboard error-trap practice",
+  "version_badge": null,
+  "legacy_number": null,
+  "estimated_minutes": 8,
+  "objectives": [
+   "By the end you can build dashboard figures that trap only expected errors, name each failure, and leave real mistakes visible."
+  ],
+  "about": "This is a practice lesson, so there is no new material. You will build parts of a sales dashboard from messy lists. They contain a zero target, a code missing from the price list, and error cells. For each figure, name the failure you expect, then choose the tool: an IF test, IFNA, IFERROR or AGGREGATE. Trap only what you expect and show a clear message. Leave real mistakes, such as typed text, visible. Each figure should answer one clear question that Maria might ask. Before you finish each formula, change one input and check that the figure follows.",
+  "syntax": "IF(divisor=0, ...) · IFNA(lookup, ...) · IFERROR(calculation, ...) · AGGREGATE(9, 6, range)",
+  "examples": [
+   {
+    "scenario": "A director sees attainment, with a message for a missing target.",
+    "cells": {
+     "A1": "Region",
+     "B1": "Sales",
+     "C1": "Target",
+     "A2": "West",
+     "B2": 80,
+     "C2": 0
+    },
+    "start_cell": "D2",
+    "formula": "=IF(C2=0,\"No target\",B2/C2)",
+    "result": "No target",
+    "why": "The test catches the zero target and names it."
+   },
+   {
+    "scenario": "A buyer sees a clear message for an unknown code.",
+    "cells": {
+     "A1": "Code",
+     "B1": "Price",
+     "A2": "P-109",
+     "F1": "Code",
+     "G1": "Price",
+     "F2": "P-101",
+     "G2": 4,
+     "F3": "P-102",
+     "G3": 6
+    },
+    "start_cell": "B2",
+    "formula": "=IFNA(VLOOKUP(A2,F2:G3,2,FALSE),\"Not found\")",
+    "result": "Not found",
+    "why": "IFNA names the missing code and leaves other errors visible."
+   },
+   {
+    "scenario": "A manager totals a column with an error cell.",
+    "cells": {
+     "A1": "Region",
+     "B1": "Sales",
+     "A2": "East",
+     "B2": 120,
+     "A3": "West",
+     "B3": "=NA()",
+     "A4": "North",
+     "B4": 60
+    },
+    "start_cell": "D2",
+    "formula": "=AGGREGATE(9,6,B2:B4)",
+    "result": "180",
+    "why": "Option 6 skips the error, so the total is 180."
+   }
+  ],
+  "watch_out": [
+   "Trap only the errors you expect, and leave real data mistakes visible so someone can correct them.",
+   "Say what you trapped. A message such as No target is clearer than a 0 that looks like a real result."
+  ],
+  "recap": "You can now build a dashboard that stays honest. Next comes the Track 09 checkpoint.",
+  "steps": [
+   {
+    "id": "L108-S1",
+    "type": "scenario",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "Maria needs attainment for each region: sales divided by target. Some regions have no target yet, and the target is 0. In D2, show the words No target for those regions, ready to fill down to D5.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Region",
+        "B1": "Sales",
+        "C1": "Target",
+        "D1": "Attainment",
+        "A2": "East",
+        "B2": 120,
+        "C2": 100,
+        "A3": "West",
+        "B3": 80,
+        "C3": 0,
+        "A4": "North",
+        "B4": 60,
+        "C4": 75,
+        "A5": "South",
+        "B5": 90,
+        "C5": 100
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 1.2
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IF(C2=0,\"No target\",B2/C2)"
+     ],
+     "required_functions": [
+      "IF"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "C3": 100
+       },
+       "expect": {
+        "D2": 1.2
+       }
+      },
+      {
+       "change": {
+        "C2": 0
+       },
+       "expect": {
+        "D2": "No target"
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "D2",
+      "to": "D5",
+      "direction": "down",
+      "expect": {
+       "D3": "No target",
+       "D4": 0.8,
+       "D5": 0.9
+      }
+     }
+    },
+    "hints": [
+     "The only failure you expect is a target of 0. Which tool catches only that?",
+     "An IF test on the target catches only the zero. Return the words No target when the target is 0, and divide sales by target otherwise.",
+     "Type =IF(C2=0,\"No target\",B2/C2) in D2 and fill down. West has a target of 0, so D3 shows No target."
+    ],
+    "explanation": "The IF test names the one failure you expect and divides in every other case.",
+    "common_mistakes": [
+     {
+      "pattern": "=B2/C2",
+      "message": "Without the test, West shows #DIV/0!. Check the target first.",
+      "example_formula": "=B2/C2"
+     },
+     {
+      "pattern": "=IF(C2=0,\"NO TARGET\")",
+      "message": "With no FALSE result, a region with a target shows FALSE. Add B2/C2.",
+      "example_formula": "=IF(C2=0,\"No target\")"
+     },
+     {
+      "pattern": "=IF(C2=0,0,B2/C2)",
+      "message": "That shows 0, which looks like a real 0% attainment. The task asks for the words No target.",
+      "example_formula": "=IF(C2=0,0,B2/C2)"
+     }
+    ],
+    "engine_support": "supported"
+   },
+   {
+    "id": "L108-S2",
+    "type": "scenario",
+    "surface": "sheet",
+    "difficulty": "guided",
+    "prompt": "Maria also needs the price of each product from the price list. A code may be missing from the list. In C2, show Not found for a missing code, ready to fill down to C5.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Code",
+        "B1": "Qty",
+        "C1": "Price",
+        "F1": "Code",
+        "G1": "Price",
+        "A2": "P-103",
+        "B2": 2,
+        "F2": "P-101",
+        "G2": 4,
+        "A3": "P-101",
+        "B3": 5,
+        "F3": "P-102",
+        "G3": 6,
+        "A4": "P-109",
+        "B4": 3,
+        "F4": "P-103",
+        "G4": 8,
+        "A5": "P-104",
+        "B5": 1,
+        "F5": "P-104",
+        "G5": 10
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "C2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "C2",
+     "target_cells": [
+      "C2"
+     ],
+     "accepted_values": {
+      "C2": 8
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IFNA(VLOOKUP(A2,$F$2:$G$5,2,FALSE),\"Not found\")"
+     ],
+     "required_functions": [
+      "IFNA"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "A4": "P-102"
+       },
+       "expect": {
+        "C2": 8
+       }
+      },
+      {
+       "change": {
+        "G4": 9
+       },
+       "expect": {
+        "C2": 9
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "C2",
+      "to": "C5",
+      "direction": "down",
+      "expect": {
+       "C3": 4,
+       "C4": "Not found",
+       "C5": 10
+      }
+     }
+    },
+    "hints": [
+     "The only failure you expect here is a code with no match. Which tool catches only #N/A?",
+     "IFNA catches only #N/A. Put the lookup first with the table locked using $, and Not found in quotation marks second.",
+     "Type =IFNA(VLOOKUP(A2,$F$2:$G$5,2,FALSE),\"Not found\") in C2 and fill down. P-109 is not listed, so C4 shows Not found."
+    ],
+    "explanation": "IFNA names the missing code, and any other error would still show.",
+    "common_mistakes": [
+     {
+      "pattern": "=VLOOKUP(A2,$F$2:$G$5,2,FALSE)",
+      "message": "Without IFNA, a missing code shows #N/A. Wrap the lookup in IFNA.",
+      "example_formula": "=VLOOKUP(A2,$F$2:$G$5,2,FALSE)"
+     },
+     {
+      "pattern": "=IFNA(VLOOKUP(A2,F2:G5,2,FALSE),\"NOT FOUND\")",
+      "message": "Without $ the table slides down when you fill, and later rows miss their codes. Lock the table.",
+      "example_formula": "=IFNA(VLOOKUP(A2,F2:G5,2,FALSE),\"Not found\")"
+     },
+     {
+      "pattern": "=IFNA(VLOOKUP(A2,$F$2:$G$5,3,FALSE),\"NOT FOUND\")",
+      "message": "Column 3 does not exist, so #REF! shows. The price is in column 2.",
+      "example_formula": "=IFNA(VLOOKUP(A2,$F$2:$G$5,3,FALSE),\"Not found\")"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L108-S3",
+    "type": "scenario",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "Some regional sales cells contain errors from a broken import. In D2, give Maria the total sales, ignoring the error cells.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Region",
+        "B1": "Sales",
+        "D1": "Total sales",
+        "A2": "East",
+        "B2": 120,
+        "A3": "West",
+        "B3": "=NA()",
+        "A4": "North",
+        "B4": 60,
+        "A5": "South",
+        "B5": 90,
+        "A6": "Central",
+        "B6": "=1/0"
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 270
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=AGGREGATE(9,6,B2:B6)"
+     ],
+     "required_functions": [
+      "AGGREGATE"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B2": 200
+       },
+       "expect": {
+        "D2": 350
+       }
+      },
+      {
+       "change": {
+        "B4": "=NA()"
+       },
+       "expect": {
+        "D2": 210
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "A plain total stops at the first error. Which function can skip error cells?",
+     "AGGREGATE with function 9 for a total and option 6 to ignore errors, over the sales range.",
+     "Type =AGGREGATE(9,6,B2:B6) in D2. The valid sales 120, 60 and 90 add up to 270."
+    ],
+    "explanation": "AGGREGATE totals the valid sales and skips the error cells.",
+    "common_mistakes": [
+     {
+      "pattern": "=SUM(B2:B6)",
+      "message": "SUM returns the first error. Use AGGREGATE with option 6.",
+      "example_formula": "=SUM(B2:B6)"
+     },
+     {
+      "pattern": "=IFERROR(SUM(B2:B6),0)",
+      "message": "That shows 0 for the whole total because of one bad cell. Use AGGREGATE to skip only the errors.",
+      "example_formula": "=IFERROR(SUM(B2:B6),0)"
+     },
+     {
+      "pattern": "=AGGREGATE(9,4,B2:B6)",
+      "message": "Option 4 ignores nothing, so the error still shows. Use option 6.",
+      "example_formula": "=AGGREGATE(9,4,B2:B6)"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L108-S4",
+    "type": "scenario",
+    "surface": "sheet",
+    "difficulty": "independent",
+    "prompt": "Attainment values are in D2:D5, and regions with no target show the words No target. In F2, give Maria the average attainment of the regions that have a target, or No data when none has one.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Region",
+        "B1": "Sales",
+        "C1": "Target",
+        "D1": "Attainment",
+        "F1": "Average",
+        "A2": "East",
+        "B2": 120,
+        "C2": 100,
+        "D2": 1.2,
+        "A3": "West",
+        "B3": 80,
+        "C3": 0,
+        "D3": "No target",
+        "A4": "North",
+        "B4": 60,
+        "C4": 75,
+        "D4": 0.8,
+        "A5": "South",
+        "B5": 90,
+        "C5": 90,
+        "D5": 1.0
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "F2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "F2",
+     "target_cells": [
+      "F2"
+     ],
+     "accepted_values": {
+      "F2": 1
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IFERROR(AVERAGE(D2:D5),\"No data\")",
+      "=IF(COUNT(D2:D5)=0,\"No data\",AVERAGE(D2:D5))"
+     ],
+     "required_functions": [],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "D2": "No target",
+        "D4": "No target",
+        "D5": "No target"
+       },
+       "expect": {
+        "F2": "No data"
+       }
+      },
+      {
+       "change": {
+        "D3": 1.4
+       },
+       "expect": {
+        "F2": 1.1
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [
+     "AVERAGE skips the words, but an all-words list has nothing to average. How do you name that case?",
+     "AVERAGE ignores text such as No target. If every value is text, it gives #DIV/0!. Wrap it in IFERROR with No data, because that is the only failure expected.",
+     "Type =IFERROR(AVERAGE(D2:D5),\"No data\") in F2. The numbers 1.2, 0.8 and 1 average to 1, and a list of only words shows No data."
+    ],
+    "explanation": "AVERAGE skips the words, and IFERROR names the one case where nothing is left to average.",
+    "common_mistakes": [
+     {
+      "pattern": "=AVERAGE(D2:D5)",
+      "message": "If every region lacks a target, this shows #DIV/0!. Wrap it in IFERROR with No data.",
+      "example_formula": "=AVERAGE(D2:D5)"
+     },
+     {
+      "pattern": "=IFERROR(AVERAGE(D2:D5),0)",
+      "message": "That shows 0 when there is no data, which looks like a real average. The task asks for No data.",
+      "example_formula": "=IFERROR(AVERAGE(D2:D5),0)"
+     },
+     {
+      "pattern": "=SUM(D2:D5)/COUNTA(D2:D5)",
+      "message": "COUNTA counts the words too, so the average is too low. AVERAGE skips the words.",
+      "example_formula": "=SUM(D2:D5)/COUNTA(D2:D5)"
+     }
+    ],
+    "engine_support": "needs_engine"
+   },
+   {
+    "id": "L108-S5",
+    "type": "scenario",
+    "surface": "sheet",
+    "difficulty": "apply",
+    "prompt": "Maria's attainment column has a zero target for West, and a typed n/a in the North sales that came from a data-entry mistake. In D2, show No target for a zero target, but keep the n/a mistake visible as an error so it gets corrected. Fill down to D5.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Region",
+        "B1": "Sales",
+        "C1": "Target",
+        "D1": "Attainment",
+        "A2": "East",
+        "B2": 120,
+        "C2": 100,
+        "A3": "West",
+        "B3": 80,
+        "C3": 0,
+        "A4": "North",
+        "B4": "n/a",
+        "C4": 75,
+        "A5": "South",
+        "B5": 90,
+        "C5": 100
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 1.2
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IF(C2=0,\"No target\",B2/C2)"
+     ],
+     "required_functions": [
+      "IF"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "C2": 0
+       },
+       "expect": {
+        "D2": "No target"
+       }
+      },
+      {
+       "change": {
+        "C3": 100
+       },
+       "expect": {
+        "D2": 1.2
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "D2",
+      "to": "D5",
+      "direction": "down",
+      "expect": {
+       "D3": "No target",
+       "D4": "#VALUE!",
+       "D5": 0.9
+      }
+     }
+    },
+    "hints": [
+     "One problem is expected, and one is a real mistake. Which tool traps only the expected one?",
+     "An IF test on the target traps only the zero. Text in the sales still makes the division fail, so its #VALUE! stays visible.",
+     "Type =IF(C2=0,\"No target\",B2/C2) in D2 and fill down. West shows No target, and North shows #VALUE!, which points to the n/a typo."
+    ],
+    "explanation": "The IF test traps only the zero target, so the n/a typo stays visible and can be fixed.",
+    "common_mistakes": [
+     {
+      "pattern": "=IFERROR(B2/C2,\"NO TARGET\")",
+      "message": "IFERROR also hides the #VALUE! caused by n/a and mislabels it No target. Test C2=0 instead.",
+      "example_formula": "=IFERROR(B2/C2,\"No target\")"
+     },
+     {
+      "pattern": "=IF(ISERROR(B2/C2),\"NO TARGET\",B2/C2)",
+      "message": "ISERROR hides every error, including the n/a typo. Test C2=0 instead.",
+      "example_formula": "=IF(ISERROR(B2/C2),\"No target\",B2/C2)"
+     },
+     {
+      "pattern": "=B2/C2",
+      "message": "Without the test, West shows #DIV/0!. Trap the zero target.",
+      "example_formula": "=B2/C2"
+     }
+    ],
+    "engine_support": "supported"
+   }
+  ],
+  "brief": "You are building a one-page sales dashboard for Maria, the sales director. The source lists have gaps and errors, and every figure must stay honest."
+ },
+ {
+  "id": "T09-CP",
+  "kind": "checkpoint",
+  "number": null,
+  "track": "09-error-trapping",
+  "level": "advanced",
+  "title": "Track 09 Checkpoint: Error trapping",
+  "about": "Three problems, one per level. Passing a level unlocks the next. Easy has hints on, Medium offers a hint only after a wrong attempt, and Hard has no hints.",
+  "steps": [
+   {
+    "id": "T09-E",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "easy",
+    "prompt": "A shop's price list divides revenue by units, but the Paper row has no units yet and shows #DIV/0!. In D2, show 0 instead of the error, ready to fill down to D4.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Revenue",
+        "C1": "Units",
+        "D1": "Price",
+        "A2": "Pens",
+        "B2": 120,
+        "C2": 40,
+        "A3": "Paper",
+        "B3": 90,
+        "C3": 0,
+        "A4": "Ink",
+        "B4": 150,
+        "C4": 50
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 3
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IFERROR(B2/C2,0)"
+     ],
+     "required_functions": [
+      "IFERROR"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "C3": 30
+       },
+       "expect": {
+        "D2": 3
+       }
+      },
+      {
+       "change": {
+        "C2": 0
+       },
+       "expect": {
+        "D2": 0
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "D2",
+      "to": "D4",
+      "direction": "down",
+      "expect": {
+       "D3": 0,
+       "D4": 3
+      }
+     }
+    },
+    "hints": [
+     "Which function replaces an error with a value you choose?",
+     "IFERROR(value, value_if_error) tries the division and shows the second value if it fails. Use 0 as the second value.",
+     "Type =IFERROR(B2/C2,0) in D2 and fill down. Paper has 0 units, so D3 shows 0."
+    ],
+    "explanation": "IFERROR tries the division and shows 0 only when the division fails.",
+    "common_mistakes": [
+     {
+      "pattern": "=B2/C2",
+      "message": "Without IFERROR, the Paper row still shows #DIV/0!. Wrap the division in IFERROR.",
+      "example_formula": "=B2/C2"
+     },
+     {
+      "pattern": "=IFERROR(B2/C2,\"0\")",
+      "message": "Quotation marks make \"0\" text. Type 0 without quotes.",
+      "example_formula": "=IFERROR(B2/C2,\"0\")"
+     },
+     {
+      "pattern": "=IFERROR(B$2/C2,0)",
+      "message": "B$2 is locked to row 2, so every filled row divides the first revenue. Use B2.",
+      "example_formula": "=IFERROR(B$2/C2,0)"
+     }
+    ],
+    "engine_support": "needs_engine",
+    "hints_policy": "always"
+   },
+   {
+    "id": "T09-M",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "medium",
+    "prompt": "An order sheet looks up each code's price in the table in F1:G8, and some codes are not listed. In C2, show the price, or the words Not found for a missing code, ready to fill down to C4. Only a missing code should be trapped.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Code",
+        "B1": "Qty",
+        "C1": "Price",
+        "F1": "Code",
+        "G1": "Price",
+        "A2": "P-104",
+        "B2": 2,
+        "F2": "P-101",
+        "G2": 4,
+        "A3": "P-101",
+        "B3": 5,
+        "F3": "P-102",
+        "G3": 6,
+        "A4": "P-999",
+        "B4": 3,
+        "F4": "P-103",
+        "G4": 8,
+        "F5": "P-104",
+        "G5": 10,
+        "F6": "P-105",
+        "G6": 5,
+        "F7": "P-106",
+        "G7": 7,
+        "F8": "P-107",
+        "G8": 9
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "C2"
+    ],
+    "validation": {
+     "mode": "multi_cell",
+     "start_cell": "C2",
+     "target_cells": [
+      "C2"
+     ],
+     "accepted_values": {
+      "C2": 10
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=IFNA(VLOOKUP(A2,$F$2:$G$8,2,FALSE),\"Not found\")"
+     ],
+     "required_functions": [
+      "IFNA"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "A4": "P-107"
+       },
+       "expect": {
+        "C2": 10
+       }
+      },
+      {
+       "change": {
+        "G5": 12
+       },
+       "expect": {
+        "C2": 12
+       }
+      }
+     ],
+     "fill_test": {
+      "from": "C2",
+      "to": "C4",
+      "direction": "down",
+      "expect": {
+       "C3": 4,
+       "C4": "Not found"
+      }
+     }
+    },
+    "hints": [
+     "Only one failure is expected: a code with no match. Which function catches only that error?",
+     "IFNA catches only #N/A. Put the lookup first, with the table locked using $, and Not found in quotation marks second.",
+     "Type =IFNA(VLOOKUP(A2,$F$2:$G$8,2,FALSE),\"Not found\") in C2 and fill down. P-999 is not in the table, so C4 shows Not found."
+    ],
+    "explanation": "IFNA names the missing code and lets any other error show.",
+    "common_mistakes": [
+     {
+      "pattern": "=VLOOKUP(A2,$F$2:$G$8,2,FALSE)",
+      "message": "Without IFNA, a missing code shows #N/A. Wrap the lookup in IFNA.",
+      "example_formula": "=VLOOKUP(A2,$F$2:$G$8,2,FALSE)"
+     },
+     {
+      "pattern": "=IFNA(VLOOKUP(A2,F2:G8,2,FALSE),\"NOT FOUND\")",
+      "message": "Without $ the table slides down when you fill, and later rows miss their codes. Lock the table.",
+      "example_formula": "=IFNA(VLOOKUP(A2,F2:G8,2,FALSE),\"Not found\")"
+     },
+     {
+      "pattern": "=IFNA(VLOOKUP(A2,$F$2:$G$8,3,FALSE),\"NOT FOUND\")",
+      "message": "Column 3 does not exist, so #REF! shows. The price is in column 2.",
+      "example_formula": "=IFNA(VLOOKUP(A2,$F$2:$G$8,3,FALSE),\"Not found\")"
+     }
+    ],
+    "engine_support": "needs_engine",
+    "hints_policy": "after_wrong_attempt"
+   },
+   {
+    "id": "T09-H",
+    "type": "formula",
+    "surface": "sheet",
+    "difficulty": "hard",
+    "prompt": "A dashboard total covers B2:B20, and the list grows. Some cells hold errors from broken lookups. In D2, return the total of the valid numbers, ignoring the error cells.",
+    "workbook": {
+     "sheets": [
+      {
+       "name": "Sheet1",
+       "cells": {
+        "A1": "Item",
+        "B1": "Amount",
+        "D1": "Total",
+        "A2": "Pens",
+        "B2": 100,
+        "A3": "Paper",
+        "B3": "=NA()",
+        "A4": "Ink",
+        "B4": 50,
+        "A5": "Tape",
+        "B5": "=1/0",
+        "A6": "Glue",
+        "B6": 40,
+        "A7": "Pins",
+        "B7": 30,
+        "A8": "Tags",
+        "B8": "=NA()",
+        "A9": "Clips",
+        "B9": 20,
+        "A10": "Pads",
+        "B10": 60,
+        "A11": "Tape2",
+        "B11": 10,
+        "A12": "Cards",
+        "B12": 25
+       }
+      }
+     ]
+    },
+    "target_cells": [
+     "D2"
+    ],
+    "validation": {
+     "mode": "value",
+     "start_cell": "D2",
+     "target_cells": [
+      "D2"
+     ],
+     "accepted_values": {
+      "D2": 335
+     },
+     "accepted_patterns": [],
+     "reference_solutions": [
+      "=AGGREGATE(9,6,B2:B20)"
+     ],
+     "required_functions": [
+      "AGGREGATE"
+     ],
+     "required_text": [],
+     "forbid_hardcoded": true,
+     "recalc_variants": [
+      {
+       "change": {
+        "B2": 200
+       },
+       "expect": {
+        "D2": 435
+       }
+      },
+      {
+       "change": {
+        "A13": "Gum",
+        "B13": 50
+       },
+       "expect": {
+        "D2": 385
+       }
+      },
+      {
+       "change": {
+        "A13": "Gum",
+        "B13": "=NA()"
+       },
+       "expect": {
+        "D2": 335
+       }
+      }
+     ],
+     "fill_test": null
+    },
+    "hints": [],
+    "explanation": "AGGREGATE with function 9 and option 6 totals the numbers, skips the error cells, and covers rows added later.",
+    "common_mistakes": [
+     {
+      "pattern": "=SUM(B2:B20)",
+      "message": "SUM returns the first error. Use AGGREGATE with option 6.",
+      "example_formula": "=SUM(B2:B20)"
+     },
+     {
+      "pattern": "=AGGREGATE(9,4,B2:B20)",
+      "message": "Option 4 ignores nothing, so the error still shows. Use option 6.",
+      "example_formula": "=AGGREGATE(9,4,B2:B20)"
+     },
+     {
+      "pattern": "=AGGREGATE(9,6,B2:B12)",
+      "message": "That stops at row 12, so rows added later are missed. Cover rows 2 to 20.",
+      "example_formula": "=AGGREGATE(9,6,B2:B12)"
+     },
+     {
+      "pattern": "=IFERROR(SUM(B2:B20),0)",
+      "message": "That shows 0 because of one bad cell. Skip only the error cells.",
+      "example_formula": "=IFERROR(SUM(B2:B20),0)"
+     }
+    ],
+    "engine_support": "needs_engine",
+    "hints_policy": "none"
+   }
+  ]
+ }
+]
