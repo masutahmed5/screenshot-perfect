@@ -523,16 +523,6 @@
         "level": "Easy",
         "prompt": "Column A holds regions and column C holds sales for rows 2 to 20. Write a formula that totals the East sales.",
         "answer": "=SUMIF(A2:A20,\"East\",C2:C20)"
-      },
-      {
-        "level": "Medium",
-        "prompt": "Column B holds products. Total the East sales of Pens only.",
-        "answer": "=SUMIFS(C2:C20,A2:A20,\"East\",B2:B20,\"Pens\")"
-      },
-      {
-        "level": "Hard",
-        "prompt": "Total the East sales of any product starting with \"P\" where sales are at least 100 (rows 2 to 20).",
-        "answer": "=SUMIFS(C2:C20,A2:A20,\"East\",B2:B20,\"P*\",C2:C20,\">=100\")"
       }
     ],
     "cta": "Unlock all SUMIF and SUMIFS practice problems",

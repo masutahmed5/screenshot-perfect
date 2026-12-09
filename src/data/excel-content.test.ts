@@ -19,12 +19,12 @@ describe("excel guide registry", () => {
 });
 
 describe("block-based guide normalization", () => {
-  it("uses the supplied SUMIFS wildcard and minimum-sales conditions for Hard practice", () => {
-    const hard = getPublishedGuide("functions", "sumif-sumifs")?.richContent?.practicePrompts?.find((prompt) => prompt.difficulty === "Hard");
-    if (!hard) throw new Error("Hard practice missing");
-    expect(hard.expectedFormula).toBe('=SUMIFS(C2:C20,A2:A20,"East",B2:B20,"P*",C2:C20,">=100")');
-    const cells = { ...hard.initialCells, A10: "East", B10: "Pens", C10: "99", A11: "East", B11: "Staples", C11: "200", A12: "West", B12: "Paper", C12: "300", A13: "East", B13: "Pencils", C13: "100", E2: hard.expectedFormula };
-    expect(new Workbook(cells).get("E2")).toBe(1080);
+  it("keeps only the single Easy practice problem on every guide", () => {
+    for (const g of publishedGuides()) {
+      const prompts = g.richContent?.practicePrompts ?? [];
+      expect(prompts.length).toBeLessThanOrEqual(1);
+      expect(prompts.every((p) => p.difficulty === "Easy")).toBe(true);
+    }
   });
   it("accepts explicit curriculum lesson IDs in authored CTAs", () => {
     const guide = normalizeGuide("content/guides/functions/example.json", { title: "Example", intro: "Example", ...{ practice: { cta: "Practice", cta_target: "L078" } } });
@@ -47,13 +47,13 @@ describe("block-based guide normalization", () => {
     expect(guide?.faqs).toHaveLength(5);
   });
 
-  it("uses the worked-example table for all three practice grids and maps the CTA", () => {
+  it("uses the worked-example table for the Easy practice grid and maps the CTA", () => {
     const guide = getPublishedGuide("functions", "sumif-sumifs");
     if (!guide) throw new Error("SUMIF guide missing");
     const prompts = guide.richContent?.practicePrompts ?? [];
-    expect(prompts).toHaveLength(3);
+    expect(prompts).toHaveLength(1);
     expect(prompts.every((prompt) => prompt.initialCells.A1 === "Region" && prompt.initialCells.C9 === "60" && prompt.targetCell === "E2")).toBe(true);
-    expect(prompts.map((prompt) => new Workbook({ ...prompt.initialCells, E2: prompt.expectedFormula }).get("E2"))).toEqual([980, 270, 980]);
+    expect(prompts.map((prompt) => new Workbook({ ...prompt.initialCells, E2: prompt.expectedFormula }).get("E2"))).toEqual([980]);
     expect(guide.cta).toMatchObject({ lessonId: "L082", trackId: "08" });
   });
 

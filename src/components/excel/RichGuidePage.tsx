@@ -1,3 +1,4 @@
+import { getSkillTrack } from "@/lib/skill-tracks";
 import { Link } from "@tanstack/react-router";
 import { AlertTriangle, ArrowRight, BookOpen, Check, Lightbulb, X } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -69,8 +70,8 @@ export function RichGuidePage({ guide }: { guide: ExcelGuideItem }) {
             <section id="practice" className="scroll-mt-24 rounded-3xl border bg-accent/40 p-6 md:p-10">
               <p className="text-xs font-semibold uppercase tracking-wider text-primary">Hands-on</p>
               <h2 className="mt-2 font-serif text-3xl">Practice {topic} (free)</h2>
-              <p className="mt-3 text-muted-foreground">The fastest way to learn {topic} is to write it. Try these in the Gridwise practice grid. No account needed.</p>
-              <div className="mt-6 space-y-6">{rc.practicePrompts.map((p) => <MiniPracticeWidget key={p.prompt} prompt={p} />)}</div>
+              <p className="mt-3 text-muted-foreground">The fastest way to learn {topic} is to write it. Try this in the Gridwise practice grid. No account needed.</p>
+              <div className="mt-6 space-y-6">{rc.practicePrompts.slice(0, 1).map((p) => <MiniPracticeWidget key={p.prompt} prompt={p} />)}</div>
               {guide.cta && <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Button asChild size="lg" className="h-auto min-h-10 max-w-full whitespace-normal px-4 py-2 text-center"><Link to="/practice/$lessonId" params={{ lessonId: guide.cta.lessonId }}>{guide.cta.label}<ArrowRight className="size-4" /></Link></Button>
                 {guide.cta.trackId && <Button asChild variant="outline" size="lg" className="h-auto min-h-10 max-w-full whitespace-normal px-4 py-2 text-center"><Link to="/learn/track/$trackId" params={{ trackId: guide.cta.trackId }}>{guide.cta.trackLabel}</Link></Button>}
@@ -88,8 +89,8 @@ export function RichGuidePage({ guide }: { guide: ExcelGuideItem }) {
           {guide.keepLearning?.length ? (
             <section className="rounded-3xl border p-6 md:p-10">
               <h2 className="font-serif text-2xl">Keep learning</h2>
-              <ul className="mt-5 grid gap-3 sm:grid-cols-2">{guide.keepLearning.map((r) => <li key={r.slug} className="flex items-center gap-3 rounded-xl bg-muted px-4 py-3 text-sm"><ArrowRight className="size-4 shrink-0 text-primary" /><SafeExcelLink category={r.category} slug={r.slug}>{r.label}</SafeExcelLink></li>)}
-                {guide.cta?.trackId && <li className="flex items-center gap-3 rounded-xl bg-muted px-4 py-3 text-sm"><ArrowRight className="size-4 shrink-0 text-primary" /><Link to="/learn/track/$trackId" params={{ trackId: guide.cta.trackId }} className="text-primary hover:underline">{guide.cta.trackLabel ?? `Browse Module ${guide.cta.trackId}`}</Link></li>}
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">{guide.keepLearning.slice(0, guide.cta?.trackId ? 2 : 3).map((r) => <li key={r.slug} className="flex items-center gap-3 rounded-xl bg-muted px-4 py-3 text-sm"><ArrowRight className="size-4 shrink-0 text-primary" /><SafeExcelLink category={r.category} slug={r.slug}>{r.label}</SafeExcelLink></li>)}
+                {guide.cta?.trackId && <li className="flex items-center gap-3 rounded-xl bg-muted px-4 py-3 text-sm"><ArrowRight className="size-4 shrink-0 text-primary" /><Link to="/learn/track/$trackId" params={{ trackId: guide.cta.trackId }} className="text-primary hover:underline">{moduleLabel(guide.cta.trackId)}</Link></li>}
               </ul>
             </section>
           ) : null}
@@ -97,6 +98,11 @@ export function RichGuidePage({ guide }: { guide: ExcelGuideItem }) {
       </div>
     </ExcelLayout>
   );
+}
+
+function moduleLabel(id: string) {
+  const t = getSkillTrack(id);
+  return t ? `Module ${id}: ${t.title}` : `Module ${id}`;
 }
 
 function RichSection({ section: s }: { section: GuideSection }) {
