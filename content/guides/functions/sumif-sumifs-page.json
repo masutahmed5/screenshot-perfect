@@ -1,0 +1,605 @@
+{
+  "page": {
+    "url": "gridwise.com/excel/functions/sumif-sumifs",
+    "title_tag": "SUMIF & SUMIFS in Excel: Examples & Practice | Gridwise",
+    "title_tag_length": 55,
+    "meta_description": "Learn SUMIF and SUMIFS in Excel: syntax, multiple criteria, wildcards, and fixes for common errors. Try free interactive practice problems.",
+    "primary_keyword": "sumif in excel",
+    "secondary_keywords": [
+      "sumifs formula",
+      "sumif multiple criteria",
+      "sumif example",
+      "sumif wildcard",
+      "sumif practice"
+    ],
+    "target_length_words": 1800,
+    "h1": "SUMIF and SUMIFS in Excel: Syntax, Examples & Practice",
+    "badge": "Works in Excel 2007 and later, including 365",
+    "last_updated": "[date]"
+  },
+  "intro": "SUMIF adds up the numbers in a range that meet one condition. SUMIFS does the same with two or more conditions. The syntax is =SUMIF(range, criteria, [sum_range]) and =SUMIFS(sum_range, criteria_range1, criteria1, ...). Note that the sum range comes first in SUMIFS but last in SUMIF.",
+  "sections": [
+    {
+      "id": "what-are-sumif-sumifs",
+      "heading": "What are SUMIF and SUMIFS?",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "They are the formulas you reach for when you ask \"how much?\" about part of your data: total sales for the East region, spending on one category, revenue from orders above a certain size. Instead of filtering and adding by hand, you describe the condition once and Excel does the rest, and the answer updates when the data changes."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use SUMIF when you have one condition. Use SUMIFS when you have more than one. SUMIFS also works with a single condition, so many people use it every time."
+        }
+      ]
+    },
+    {
+      "id": "sumif-syntax",
+      "heading": "SUMIF syntax explained",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "code",
+          "text": "=SUMIF(range, criteria, [sum_range])"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Argument",
+            "What it does",
+            "Example"
+          ],
+          "rows": [
+            [
+              "range",
+              "The cells Excel checks against your condition",
+              "A2:A9"
+            ],
+            [
+              "criteria",
+              "The condition, as text, a number, or a cell reference",
+              "\"East\""
+            ],
+            [
+              "sum_range",
+              "The cells to add up. If left out, Excel adds the cells in range itself",
+              "C2:C9"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sumif-example",
+      "heading": "SUMIF example: step by step",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Here is a small sales table in A1:C9."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Region",
+            "Product",
+            "Sales"
+          ],
+          "rows": [
+            [
+              "East",
+              "Pens",
+              "120"
+            ],
+            [
+              "East",
+              "Paper",
+              "300"
+            ],
+            [
+              "West",
+              "Pens",
+              "80"
+            ],
+            [
+              "East",
+              "Pens",
+              "150"
+            ],
+            [
+              "West",
+              "Paper",
+              "220"
+            ],
+            [
+              "North",
+              "Pens",
+              "95"
+            ],
+            [
+              "East",
+              "Paper",
+              "410"
+            ],
+            [
+              "West",
+              "Pens",
+              "60"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "To total the sales for the East region, enter:"
+        },
+        {
+          "type": "code",
+          "text": "=SUMIF(A2:A9,\"East\",C2:C9)"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "A2:A9 is where Excel looks for the condition.",
+            "\"East\" is the condition. Text criteria go in quotation marks.",
+            "C2:C9 holds the numbers to add for each matching row."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Excel finds four East rows (120, 300, 150, and 410) and returns 980."
+        },
+        {
+          "type": "paragraph",
+          "text": "To avoid typing the criteria, put the word in a cell, for example F1, and write =SUMIF(A2:A9,F1,C2:C9). Now you can change F1 to West and the total updates."
+        }
+      ]
+    },
+    {
+      "id": "criteria-operators-wildcards",
+      "heading": "SUMIF criteria: operators and wildcards",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The criteria argument is more flexible than it looks."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "You want",
+            "Criteria",
+            "Example result on the table above"
+          ],
+          "rows": [
+            [
+              "Greater than or equal to a number",
+              "\">=100\"",
+              "=SUMIF(C2:C9,\">=100\") returns 1200"
+            ],
+            [
+              "Everything except one value",
+              "\"<>East\"",
+              "=SUMIF(A2:A9,\"<>East\",C2:C9) returns 455"
+            ],
+            [
+              "Text that starts with letters",
+              "\"Pa*\"",
+              "=SUMIF(B2:B9,\"Pa*\",C2:C9) returns 930"
+            ],
+            [
+              "Any single character",
+              "\"P?ns\"",
+              "Matches Pens"
+            ],
+            [
+              "A number in a cell",
+              "\">\"&F1",
+              "Joins the operator to the value in F1"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "The asterisk * stands for any number of characters and the question mark ? for exactly one.",
+            "When an operator and a cell reference go together, join them with an ampersand, as in \">\"&F1.",
+            "Criteria are not case-sensitive. \"east\" and \"EAST\" match the same cells."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "See the full guide to wildcard characters in Excel: /excel/how-to/excel-wildcards"
+        }
+      ]
+    },
+    {
+      "id": "sumifs-syntax",
+      "heading": "SUMIFS syntax explained",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "code",
+          "text": "=SUMIFS(sum_range, criteria_range1, criteria1, [criteria_range2, criteria2], ...)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Argument",
+            "What it does",
+            "Example"
+          ],
+          "rows": [
+            [
+              "sum_range",
+              "The cells to add up (comes first)",
+              "C2:C9"
+            ],
+            [
+              "criteria_range1",
+              "The first range to check",
+              "A2:A9"
+            ],
+            [
+              "criteria1",
+              "The first condition",
+              "\"East\""
+            ],
+            [
+              "criteria_range2, criteria2",
+              "Another range and condition. You can add up to 127 pairs",
+              "B2:B9, \"Pens\""
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "SUMIFS uses AND logic: a row is added only if it meets every condition."
+        }
+      ]
+    },
+    {
+      "id": "sumifs-example",
+      "heading": "SUMIFS example: step by step",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To total East sales of pens only:"
+        },
+        {
+          "type": "code",
+          "text": "=SUMIFS(C2:C9,A2:A9,\"East\",B2:B9,\"Pens\")"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "C2:C9 is the sum range, listed first.",
+            "A2:A9,\"East\" is the first condition pair.",
+            "B2:B9,\"Pens\" is the second condition pair."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Only two rows meet both conditions (120 and 150), so the result is 270."
+        },
+        {
+          "type": "paragraph",
+          "text": "You can also use the same range twice to set a lower and an upper limit. To add sales from 100 to 300 inclusive:"
+        },
+        {
+          "type": "code",
+          "text": "=SUMIFS(C2:C9,C2:C9,\">=100\",C2:C9,\"<=300\")"
+        },
+        {
+          "type": "paragraph",
+          "text": "This returns 790 (120, 300, 150, and 220)."
+        }
+      ]
+    },
+    {
+      "id": "sumif-vs-sumifs",
+      "heading": "SUMIF vs SUMIFS",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "",
+            "SUMIF",
+            "SUMIFS"
+          ],
+          "rows": [
+            [
+              "Number of conditions",
+              "One",
+              "One to 127"
+            ],
+            [
+              "Argument order",
+              "range, criteria, sum_range",
+              "sum_range first, then range and criteria pairs"
+            ],
+            [
+              "Sum range",
+              "Optional",
+              "Required"
+            ],
+            [
+              "Size of the ranges",
+              "Sum range is resized from its top-left cell",
+              "All ranges must be the same size, or you get #VALUE!"
+            ],
+            [
+              "Excel versions",
+              "All",
+              "2007 and later"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The argument order is the most common source of mistakes when moving between the two. If you only remember one thing: in SUMIFS, the numbers you want to add come first."
+        }
+      ]
+    },
+    {
+      "id": "or-logic",
+      "heading": "How to use OR logic with SUMIF",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "SUMIFS cannot do OR within a single criteria range, because every pair must be true. To add East and West sales, you have two options."
+        },
+        {
+          "type": "paragraph",
+          "text": "Add two SUMIFs:"
+        },
+        {
+          "type": "code",
+          "text": "=SUMIF(A2:A9,\"East\",C2:C9)+SUMIF(A2:A9,\"West\",C2:C9)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Or use an array constant:"
+        },
+        {
+          "type": "code",
+          "text": "=SUM(SUMIF(A2:A9,{\"East\",\"West\"},C2:C9))"
+        },
+        {
+          "type": "paragraph",
+          "text": "Both return 1340. The second is shorter, but the first is easier to read and edit."
+        }
+      ]
+    },
+    {
+      "id": "sumif-dates",
+      "heading": "SUMIF with dates",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To add sales on or after a date, join the operator to a date value:"
+        },
+        {
+          "type": "code",
+          "text": "=SUMIFS(C2:C100,D2:D100,\">=\"&DATE(2026,1,1),D2:D100,\"<=\"&DATE(2026,3,31))"
+        },
+        {
+          "type": "paragraph",
+          "text": "This totals column C where the dates in column D fall in the first quarter of 2026. Building dates with the DATE function avoids regional date-format problems. See: /excel/functions/date"
+        }
+      ]
+    },
+    {
+      "id": "common-problems",
+      "heading": "Common SUMIF and SUMIFS problems and how to fix them",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "subsection",
+          "heading": "The result is 0 but you expect a number",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The usual causes:"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "The numbers in the sum range are stored as text. Excel ignores them. See /excel/errors/numbers-stored-as-text",
+                "The condition has a stray space, such as \"East \" in the data. Clean the data with TRIM (/excel/functions/trim).",
+                "An operator was typed without quotation marks, for example >100 instead of \">100\"."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "#VALUE!",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "In SUMIFS, the sum range and criteria ranges are different sizes, for example C2:C9 with A2:A10. Make every range cover the same rows. See /excel/errors/value-error"
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "A total that is too high",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Your data may contain subtotal rows that get counted along with the details. Exclude them with a condition:"
+            },
+            {
+              "type": "code",
+              "text": "=SUMIF(A2:A20,\"<>Subtotal\",B2:B20)"
+            },
+            {
+              "type": "paragraph",
+              "text": "See /excel/how-to/debug-sum-formula"
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "Results change when you copy the formula down",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Ranges shift when you fill a formula down. Lock them with dollar signs, for example:"
+            },
+            {
+              "type": "code",
+              "text": "=SUMIF($A$2:$A$9,F2,$C$2:$C$9)"
+            },
+            {
+              "type": "paragraph",
+              "text": "See /excel/how-to/absolute-vs-relative-references"
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "#NAME?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A typo in the function name, such as SUMIFF. See /excel/errors/name-error"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sumif-vs-sumproduct-vs-pivot",
+      "heading": "SUMIF vs SUMPRODUCT vs pivot tables",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Tool",
+            "Best for"
+          ],
+          "rows": [
+            [
+              "SUMIF / SUMIFS",
+              "Quick conditional totals that update with the data"
+            ],
+            [
+              "SUMPRODUCT",
+              "Conditions SUMIFS cannot handle, such as OR across columns or calculations inside the condition"
+            ],
+            [
+              "Pivot table",
+              "Totals for every category at once, with drag-and-drop grouping"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "If you find yourself writing a SUMIFS for every region, product, and month, a pivot table (/excel/how-to/pivot-tables-for-beginners) will do the same work in seconds."
+        },
+        {
+          "type": "paragraph",
+          "text": "See also SUMPRODUCT: /excel/functions/sumproduct"
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "heading": "Practice SUMIF and SUMIFS (free)",
+    "intro": "The fastest way to learn conditional sums is to write them. Try these in the Gridwise practice grid. No account needed.",
+    "problems": [
+      {
+        "level": "Easy",
+        "prompt": "Column A holds regions and column C holds sales for rows 2 to 20. Write a formula that totals the East sales.",
+        "answer": "=SUMIF(A2:A20,\"East\",C2:C20)"
+      },
+      {
+        "level": "Medium",
+        "prompt": "Column B holds products. Total the East sales of Pens only.",
+        "answer": "=SUMIFS(C2:C20,A2:A20,\"East\",B2:B20,\"Pens\")"
+      },
+      {
+        "level": "Hard",
+        "prompt": "Count the East sales that are at least 100 and at most 500. (This one uses COUNTIFS, the counting version of SUMIFS.)",
+        "answer": "=COUNTIFS(A2:A20,\"East\",C2:C20,\">=100\",C2:C20,\"<=500\")"
+      }
+    ],
+    "cta": "Unlock all SUMIF and SUMIFS practice problems",
+    "cta_target": "conditional summaries track",
+    "dev_note": "Render the problem prompts as HTML text and lazy-load the interactive grid. Consider swapping the Hard problem for a SUMIFS version so the page stays on topic."
+  },
+  "faq": [
+    {
+      "question": "What is the difference between SUMIF and SUMIFS?",
+      "answer": "SUMIF handles one condition. SUMIFS handles one or more and puts the sum range first. SUMIFS needs Excel 2007 or later."
+    },
+    {
+      "question": "Can SUMIF use multiple criteria?",
+      "answer": "Not directly. Use SUMIFS for multiple conditions that must all be true. For OR logic, add two SUMIFs together or use an array constant inside SUM."
+    },
+    {
+      "question": "Is SUMIF case-sensitive?",
+      "answer": "No. SUMIF and SUMIFS treat uppercase and lowercase text as the same. For a case-sensitive total you need SUMPRODUCT with the EXACT function."
+    },
+    {
+      "question": "Why does SUMIF return 0?",
+      "answer": "Usually because the numbers are stored as text, the criteria has a stray space, or the criteria does not match the data exactly. Check the cells with ISNUMBER and clean the text with TRIM."
+    },
+    {
+      "question": "How do I sum if a cell contains certain text?",
+      "answer": "Use wildcards on both sides of the text: =SUMIF(A2:A9,\"*east*\",C2:C9) adds every row where column A contains the word east anywhere in the cell."
+    }
+  ],
+  "related_links": [
+    {
+      "label": "Previous lesson",
+      "url": "[previous lesson in the track]"
+    },
+    {
+      "label": "Next lesson",
+      "url": "[next lesson in the track]"
+    },
+    {
+      "label": "COUNTIF and COUNTIFS",
+      "url": "/excel/functions/countif-countifs"
+    },
+    {
+      "label": "AVERAGEIF and AVERAGEIFS",
+      "url": "/excel/functions/averageif-averageifs"
+    },
+    {
+      "label": "SUMPRODUCT",
+      "url": "/excel/functions/sumproduct"
+    },
+    {
+      "label": "Pivot tables for beginners",
+      "url": "/excel/how-to/pivot-tables-for-beginners"
+    },
+    {
+      "label": "Absolute vs relative references",
+      "url": "/excel/how-to/absolute-vs-relative-references"
+    },
+    {
+      "label": "Track hub: Learn Excel conditional summaries",
+      "url": "/excel/tracks/conditional-summaries"
+    }
+  ],
+  "implementation_notes": [
+    "Use one H1 only. All tables and formulas should be HTML text, not images.",
+    "Add JSON-LD for BreadcrumbList, LearningResource, and FAQPage (the FAQ is visible on the page).",
+    "Check every formula and result in a real worksheet before publishing. The sample results (980, 270, 790, 1200, 455, 930, 1340) are based on the 8-row table above.",
+    "Spin-off pages to build later, each linking back to this pillar: /excel/functions/sumifs, /excel/how-to/sum-if-multiple-criteria, /excel/how-to/sumif-wildcards, /excel/compare/sumif-vs-sumifs.",
+    "Replace the bracketed link placeholders once the linked pages exist, so you do not ship dead links."
+  ]
+}
