@@ -62,3 +62,8 @@
 ## Block-based guide adapter
 - [x] Extend only the guide normalizer to accept nested page metadata, block sections, related links and practice problems while preserving canonical guides.
 - [x] Verify SUMIF/SUMIFS rendering data and practice results (980, 270, 4), canonical VLOOKUP behavior, sitemap registration and browser display — nine tests pass; clean URL, hub, sitemap, SSR content, CTA and live Easy practice verified.
+
+## SUMIF/SUMIFS publishing checklist
+- [x] Replace Hard practice with the supplied SUMIFS wildcard formula; clean metadata, notes and related links; retain the combined slug.
+- [x] Render inline guide references safely and accept the explicit L082 CTA without changing lesson behavior.
+- [x] Verify reference answers, safe links, page metadata, hub/sitemap and desktop/mobile practice in the browser — 14 tests pass; Hard returns 980 and Correct; CTA opens SUMIFS Function; no raw paths, runtime errors or mobile overflow; VLOOKUP remains available.

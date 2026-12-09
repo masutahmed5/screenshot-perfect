@@ -1,6 +1,6 @@
 {
   "page": {
-    "url": "gridwise.com/excel/functions/sumif-sumifs",
+    "url": "/excel/functions/sumif-sumifs",
     "title_tag": "SUMIF & SUMIFS in Excel: Examples & Practice | Gridwise",
     "title_tag_length": 55,
     "meta_description": "Learn SUMIF and SUMIFS in Excel: syntax, multiple criteria, wildcards, and fixes for common errors. Try free interactive practice problems.",
@@ -15,7 +15,7 @@
     "target_length_words": 1800,
     "h1": "SUMIF and SUMIFS in Excel: Syntax, Examples & Practice",
     "badge": "Works in Excel 2007 and later, including 365",
-    "last_updated": "[date]"
+    "last_updated": "2026-12-09"
   },
   "intro": "SUMIF adds up the numbers in a range that meet one condition. SUMIFS does the same with two or more conditions. The syntax is =SUMIF(range, criteria, [sum_range]) and =SUMIFS(sum_range, criteria_range1, criteria1, ...). Note that the sum range comes first in SUMIFS but last in SUMIF.",
   "sections": [
@@ -211,7 +211,7 @@
         },
         {
           "type": "paragraph",
-          "text": "See the full guide to wildcard characters in Excel: /excel/how-to/excel-wildcards"
+          "text": "See the full guide to wildcard characters in Excel: [wildcard characters in Excel](/excel/how-to/excel-wildcards)"
         }
       ]
     },
@@ -392,7 +392,7 @@
         },
         {
           "type": "paragraph",
-          "text": "This totals column C where the dates in column D fall in the first quarter of 2026. Building dates with the DATE function avoids regional date-format problems. See: /excel/functions/date"
+          "text": "This totals column C where the dates in column D fall in the first quarter of 2026. Building dates with the DATE function avoids regional date-format problems. See: [DATE function](/excel/functions/date)"
         }
       ]
     },
@@ -413,8 +413,8 @@
               "type": "list",
               "ordered": false,
               "items": [
-                "The numbers in the sum range are stored as text. Excel ignores them. See /excel/errors/numbers-stored-as-text",
-                "The condition has a stray space, such as \"East \" in the data. Clean the data with TRIM (/excel/functions/trim).",
+                "The numbers in the sum range are stored as text. Excel ignores them. See [numbers stored as text](/excel/errors/numbers-stored-as-text)",
+                "The condition has a stray space, such as \"East \" in the data. Clean the data with [TRIM](/excel/functions/trim).",
                 "An operator was typed without quotation marks, for example >100 instead of \">100\"."
               ]
             }
@@ -426,7 +426,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "In SUMIFS, the sum range and criteria ranges are different sizes, for example C2:C9 with A2:A10. Make every range cover the same rows. See /excel/errors/value-error"
+              "text": "In SUMIFS, the sum range and criteria ranges are different sizes, for example C2:C9 with A2:A10. Make every range cover the same rows. See [#VALUE! error](/excel/errors/value-error)"
             }
           ]
         },
@@ -444,7 +444,7 @@
             },
             {
               "type": "paragraph",
-              "text": "See /excel/how-to/debug-sum-formula"
+              "text": "See [debugging a SUM formula](/excel/how-to/debug-sum-formula)"
             }
           ]
         },
@@ -462,7 +462,7 @@
             },
             {
               "type": "paragraph",
-              "text": "See /excel/how-to/absolute-vs-relative-references"
+              "text": "See [absolute vs relative references](/excel/how-to/absolute-vs-relative-references)"
             }
           ]
         },
@@ -472,7 +472,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "A typo in the function name, such as SUMIFF. See /excel/errors/name-error"
+              "text": "A typo in the function name, such as SUMIFF. See [#NAME? error](/excel/errors/name-error)"
             }
           ]
         }
@@ -506,11 +506,11 @@
         },
         {
           "type": "paragraph",
-          "text": "If you find yourself writing a SUMIFS for every region, product, and month, a pivot table (/excel/how-to/pivot-tables-for-beginners) will do the same work in seconds."
+          "text": "If you find yourself writing a SUMIFS for every region, product, and month, a [pivot table](/excel/how-to/pivot-tables-for-beginners) will do the same work in seconds."
         },
         {
           "type": "paragraph",
-          "text": "See also SUMPRODUCT: /excel/functions/sumproduct"
+          "text": "See also SUMPRODUCT: [SUMPRODUCT](/excel/functions/sumproduct)"
         }
       ]
     }
@@ -531,13 +531,12 @@
       },
       {
         "level": "Hard",
-        "prompt": "Count the East sales that are at least 100 and at most 500. (This one uses COUNTIFS, the counting version of SUMIFS.)",
-        "answer": "=COUNTIFS(A2:A20,\"East\",C2:C20,\">=100\",C2:C20,\"<=500\")"
+        "prompt": "Total the East sales of any product starting with \"P\" where sales are at least 100 (rows 2 to 20).",
+        "answer": "=SUMIFS(C2:C20,A2:A20,\"East\",B2:B20,\"P*\",C2:C20,\">=100\")"
       }
     ],
     "cta": "Unlock all SUMIF and SUMIFS practice problems",
-    "cta_target": "conditional summaries track",
-    "dev_note": "Render the problem prompts as HTML text and lazy-load the interactive grid. Consider swapping the Hard problem for a SUMIFS version so the page stays on topic."
+    "cta_target": "L082"
   },
   "faq": [
     {
@@ -563,14 +562,6 @@
   ],
   "related_links": [
     {
-      "label": "Previous lesson",
-      "url": "[previous lesson in the track]"
-    },
-    {
-      "label": "Next lesson",
-      "url": "[next lesson in the track]"
-    },
-    {
       "label": "COUNTIF and COUNTIFS",
       "url": "/excel/functions/countif-countifs"
     },
@@ -589,17 +580,6 @@
     {
       "label": "Absolute vs relative references",
       "url": "/excel/how-to/absolute-vs-relative-references"
-    },
-    {
-      "label": "Track hub: Learn Excel conditional summaries",
-      "url": "/excel/tracks/conditional-summaries"
     }
-  ],
-  "implementation_notes": [
-    "Use one H1 only. All tables and formulas should be HTML text, not images.",
-    "Add JSON-LD for BreadcrumbList, LearningResource, and FAQPage (the FAQ is visible on the page).",
-    "Check every formula and result in a real worksheet before publishing. The sample results (980, 270, 790, 1200, 455, 930, 1340) are based on the 8-row table above.",
-    "Spin-off pages to build later, each linking back to this pillar: /excel/functions/sumifs, /excel/how-to/sum-if-multiple-criteria, /excel/how-to/sumif-wildcards, /excel/compare/sumif-vs-sumifs.",
-    "Replace the bracketed link placeholders once the linked pages exist, so you do not ship dead links."
   ]
 }

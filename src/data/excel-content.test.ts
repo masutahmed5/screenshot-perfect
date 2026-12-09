@@ -19,6 +19,24 @@ describe("excel guide registry", () => {
 });
 
 describe("block-based guide normalization", () => {
+  it("uses the supplied SUMIFS wildcard and minimum-sales conditions for Hard practice", () => {
+    const hard = getPublishedGuide("functions", "sumif-sumifs")?.richContent?.practicePrompts?.find((prompt) => prompt.difficulty === "Hard");
+    if (!hard) throw new Error("Hard practice missing");
+    expect(hard.expectedFormula).toBe('=SUMIFS(C2:C20,A2:A20,"East",B2:B20,"P*",C2:C20,">=100")');
+    const cells = { ...hard.initialCells, A10: "East", B10: "Pens", C10: "99", A11: "East", B11: "Staples", C11: "200", A12: "West", B12: "Paper", C12: "300", A13: "East", B13: "Pencils", C13: "100", E2: hard.expectedFormula };
+    expect(new Workbook(cells).get("E2")).toBe(1080);
+  });
+  it("accepts explicit curriculum lesson IDs in authored CTAs", () => {
+    const guide = normalizeGuide("content/guides/functions/example.json", { title: "Example", intro: "Example", ...{ practice: { cta: "Practice", cta_target: "L078" } } });
+    expect(guide?.cta?.lessonId).toBe("L078");
+    expect(getPublishedGuide("functions", "sumif-sumifs")?.cta?.lessonId).toBe("L082");
+  });
+  it("publishes only the combined SUMIF/SUMIFS guide", () => {
+    expect(getPublishedGuide("functions", "sumif-sumifs")?.slug).toBe("sumif-sumifs");
+    expect(getPublishedGuide("functions", "sumif")).toBeUndefined();
+    expect(getPublishedGuide("functions", "sumifs")).toBeUndefined();
+    expect(getPublishedGuide("functions", "sumif-sumifs-page")).toBeUndefined();
+  });
   it("loads the nested SUMIF guide at its clean URL with rich content", () => {
     const guide = getPublishedGuide("functions", "sumif-sumifs");
     expect(guide?.metaTitle).toBe("SUMIF & SUMIFS in Excel: Examples & Practice | Gridwise");
@@ -30,26 +48,28 @@ describe("block-based guide normalization", () => {
   });
 
   it("uses the worked-example table for all three practice grids and maps the CTA", () => {
-    const guide = getPublishedGuide("functions", "sumif-sumifs")!;
+    const guide = getPublishedGuide("functions", "sumif-sumifs");
+    if (!guide) throw new Error("SUMIF guide missing");
     const prompts = guide.richContent?.practicePrompts ?? [];
     expect(prompts).toHaveLength(3);
     expect(prompts.every((prompt) => prompt.initialCells.A1 === "Region" && prompt.initialCells.C9 === "60" && prompt.targetCell === "E2")).toBe(true);
-    expect(prompts.map((prompt) => new Workbook({ ...prompt.initialCells, E2: prompt.expectedFormula }).get("E2"))).toEqual([980, 270, 4]);
+    expect(prompts.map((prompt) => new Workbook({ ...prompt.initialCells, E2: prompt.expectedFormula }).get("E2"))).toEqual([980, 270, 980]);
     expect(guide.cta).toMatchObject({ lessonId: "L082", trackId: "08" });
   });
 
   it("keeps canonical VLOOKUP sections and practice data unchanged", () => {
-    const guide = getPublishedGuide("functions", "vlookup")!;
+    const guide = getPublishedGuide("functions", "vlookup");
+    if (!guide) throw new Error("VLOOKUP guide missing");
     expect(normalizeGuide("content/guides/functions/vlookup.json", guide)?.sections).toBe(guide.sections);
     expect(normalizeGuide("content/guides/functions/vlookup.json", guide)?.richContent).toBe(guide.richContent);
     expect(guide.richContent?.practicePrompts?.[0]?.targetCell).toBe("B2");
   });
 
   it("drops placeholders and non-guide URLs from normalized related links", () => {
-    const guide = getPublishedGuide("functions", "sumif-sumifs")!;
-    expect(guide.keepLearning?.some((ref) => ref.slug === "countif-countifs")).toBe(true);
-    expect(guide.keepLearning?.some((ref) => ref.label === "Previous lesson")).toBe(false);
-    expect(guide.keepLearning?.every((ref) => ["functions", "errors", "how-to", "compare"].includes(ref.category))).toBe(true);
+    const guide = getPublishedGuide("functions", "sumif-sumifs");
+    expect(guide?.keepLearning?.some((ref) => ref.slug === "countif-countifs")).toBe(true);
+    expect(guide?.keepLearning?.some((ref) => ref.label === "Previous lesson")).toBe(false);
+    expect(guide?.keepLearning?.every((ref) => ["functions", "errors", "how-to", "compare"].includes(ref.category))).toBe(true);
   });
 });
 
@@ -63,8 +83,8 @@ describe("VLOOKUP guide worked examples", () => {
     expect(new Workbook(g).get("H1")).toBe("B");
   });
   it("practice prompts all target B2 like the worked example and CTA opens L043", () => {
-    const v = getPublishedGuide("functions", "vlookup")!;
-    expect(v.richContent?.practicePrompts?.every((p) => p.targetCell === "B2")).toBe(true);
-    expect(v.cta?.lessonId).toBe("L043");
+    const v = getPublishedGuide("functions", "vlookup");
+    expect(v?.richContent?.practicePrompts?.every((p) => p.targetCell === "B2")).toBe(true);
+    expect(v?.cta?.lessonId).toBe("L043");
   });
 });

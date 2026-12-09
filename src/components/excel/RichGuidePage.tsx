@@ -6,6 +6,7 @@ import { CATEGORY_LABELS, type ExcelGuideItem, type GuideSection, type GuideTabl
 import { ExcelLayout } from "./ExcelChrome";
 import { MiniPracticeWidget } from "./MiniPracticeWidget";
 import { SafeExcelLink } from "./SafeExcelLink";
+import { GuideProse } from "./GuideProse";
 
 /** Magazine-style guide layout: contents rail, section cards, callouts and sheet-like tables. Presentation only. */
 export function RichGuidePage({ guide }: { guide: ExcelGuideItem }) {
@@ -53,7 +54,7 @@ export function RichGuidePage({ guide }: { guide: ExcelGuideItem }) {
             <section id="compare" className="scroll-mt-24 rounded-3xl bg-foreground p-6 text-background md:p-10">
               <p className="text-xs font-semibold uppercase tracking-wider opacity-70">Which lookup?</p>
               <h2 className="mt-2 font-serif text-3xl">{rc.comparisonTitle ?? "Comparison"}</h2>
-              {rc.comparisonIntro?.map((p) => <p key={p} className="mt-4 leading-relaxed opacity-80">{p}</p>)}
+              {rc.comparisonIntro?.map((p) => <p key={p} className="mt-4 leading-relaxed opacity-80"><GuideProse text={p} /></p>)}
               <div className="mt-6 overflow-x-auto rounded-2xl bg-background text-foreground">
                 <table className="w-full text-left text-sm">
                   <thead><tr className="border-b bg-muted">{rc.comparisonTable.headers.map((h, i) => <th key={i} className={`px-4 py-3 font-semibold ${i === 1 ? "text-primary" : ""}`}>{h}</th>)}</tr></thead>
@@ -71,8 +72,8 @@ export function RichGuidePage({ guide }: { guide: ExcelGuideItem }) {
               <p className="mt-3 text-muted-foreground">The fastest way to learn {topic} is to write it. Try these in the Gridwise practice grid. No account needed.</p>
               <div className="mt-6 space-y-6">{rc.practicePrompts.map((p) => <MiniPracticeWidget key={p.prompt} prompt={p} />)}</div>
               {guide.cta && <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Button asChild size="lg"><Link to="/practice/$lessonId" params={{ lessonId: guide.cta.lessonId }}>{guide.cta.label}<ArrowRight className="size-4" /></Link></Button>
-                {guide.cta.trackId && <Button asChild variant="outline" size="lg"><Link to="/learn/track/$trackId" params={{ trackId: guide.cta.trackId }}>{guide.cta.trackLabel}</Link></Button>}
+                <Button asChild size="lg" className="h-auto min-h-10 max-w-full whitespace-normal px-4 py-2 text-center"><Link to="/practice/$lessonId" params={{ lessonId: guide.cta.lessonId }}>{guide.cta.label}<ArrowRight className="size-4" /></Link></Button>
+                {guide.cta.trackId && <Button asChild variant="outline" size="lg" className="h-auto min-h-10 max-w-full whitespace-normal px-4 py-2 text-center"><Link to="/learn/track/$trackId" params={{ trackId: guide.cta.trackId }}>{guide.cta.trackLabel}</Link></Button>}
               </div>}
             </section>
           ) : null}
@@ -88,7 +89,7 @@ export function RichGuidePage({ guide }: { guide: ExcelGuideItem }) {
             <section className="rounded-3xl border p-6 md:p-10">
               <h2 className="font-serif text-2xl">Keep learning</h2>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">{guide.keepLearning.map((r) => <li key={r.slug} className="flex items-center gap-3 rounded-xl bg-muted px-4 py-3 text-sm"><ArrowRight className="size-4 shrink-0 text-primary" /><SafeExcelLink category={r.category} slug={r.slug}>{r.label}</SafeExcelLink></li>)}
-                {guide.cta?.trackId && <li className="flex items-center gap-3 rounded-xl bg-muted px-4 py-3 text-sm"><ArrowRight className="size-4 shrink-0 text-primary" /><Link to="/learn/track/$trackId" params={{ trackId: guide.cta.trackId }} className="text-primary hover:underline">Module 05 hub: Learn Excel lookups</Link></li>}
+                {guide.cta?.trackId && <li className="flex items-center gap-3 rounded-xl bg-muted px-4 py-3 text-sm"><ArrowRight className="size-4 shrink-0 text-primary" /><Link to="/learn/track/$trackId" params={{ trackId: guide.cta.trackId }} className="text-primary hover:underline">{guide.cta.trackLabel ?? `Browse Module ${guide.cta.trackId}`}</Link></li>}
               </ul>
             </section>
           ) : null}
@@ -107,8 +108,8 @@ function RichSection({ section: s }: { section: GuideSection }) {
       <h2 className={s.eyebrow ? "mt-2 font-serif text-3xl tracking-tight" : "text-lg font-semibold"}>{s.heading}</h2>
       <div className={hasAside && !s.subsections ? "mt-5 grid gap-8 md:grid-cols-[minmax(0,1fr)_240px]" : "mt-5"}>
         <div className="min-w-0">
-          {s.paragraphs && !s.subsections && s.paragraphs.map((p) => <p key={p} className="mb-4 leading-relaxed text-muted-foreground">{p}</p>)}
-          {s.bullets && <ul className="grid gap-2">{s.bullets.map((b) => <li key={b} className="flex gap-3 rounded-xl bg-muted px-4 py-3 text-sm leading-relaxed"><span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" />{b}</li>)}</ul>}
+          {s.paragraphs && !s.subsections && s.paragraphs.map((p) => <p key={p} className="mb-4 leading-relaxed text-muted-foreground"><GuideProse text={p} /></p>)}
+          {s.bullets && <ul className="grid gap-2">{s.bullets.map((b) => <li key={b} className="flex gap-3 rounded-xl bg-muted px-4 py-3 text-sm leading-relaxed"><span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" /><span><GuideProse text={b} /></span></li>)}</ul>}
           {s.code && !s.subsections && <FormulaBar code={s.code} caption={s.codeCaption} />}
           {s.steps && <ol className="mt-5 space-y-3">{s.steps.map((st, i) => <li key={st} className="flex gap-3"><span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">{i + 1}</span><span className="pt-0.5 leading-relaxed text-muted-foreground"><Mono text={st} /></span></li>)}</ol>}
           {s.result && <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-success-soft px-4 py-2 text-sm text-success"><Check className="size-4" />The result is <span className="font-mono font-semibold">{s.result}</span></p>}
@@ -124,7 +125,7 @@ function RichSection({ section: s }: { section: GuideSection }) {
               <div key={sub.heading} className="rounded-2xl border bg-background p-5">
                 <h3 className={`font-semibold ${sub.heading.startsWith("#") ? "inline-flex rounded-md bg-destructive/10 px-2 py-0.5 font-mono text-destructive" : ""}`}>{sub.heading}</h3>
                 {sub.paragraphs?.map((p) => <p key={p} className="mt-3 text-sm leading-relaxed text-muted-foreground"><Mono text={p} /></p>)}
-                {sub.bullets && <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">{sub.bullets.map((b) => <li key={b} className="flex gap-2"><span className="mt-2 size-1 shrink-0 rounded-full bg-muted-foreground" />{b}</li>)}</ul>}
+                {sub.bullets && <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">{sub.bullets.map((b) => <li key={b} className="flex gap-2"><span className="mt-2 size-1 shrink-0 rounded-full bg-muted-foreground" /><span><GuideProse text={b} /></span></li>)}</ul>}
                 {sub.code && <FormulaBar code={sub.code} />}
                 {sub.seeAlso && <SeeAlso refs={sub.seeAlso} />}
               </div>
@@ -133,13 +134,13 @@ function RichSection({ section: s }: { section: GuideSection }) {
           {s.table && s.table.headers.length === 2 && <div className="md:w-56"><SheetTable table={s.table} /></div>}
         </div>
       )}
-      {s.subsections && s.paragraphs?.map((p) => <p key={p} className="mt-5 leading-relaxed text-muted-foreground">{p}</p>)}
+      {s.subsections && s.paragraphs?.map((p) => <p key={p} className="mt-5 leading-relaxed text-muted-foreground"><GuideProse text={p} /></p>)}
       {s.subsections && s.code && <FormulaBar code={s.code} />}
 
       {s.callout && (
         <div className={`mt-6 flex gap-3 rounded-2xl border-l-4 p-4 text-sm leading-relaxed ${s.callout.tone === "tip" ? "border-primary bg-accent" : "border-warning bg-warning-soft"}`}>
           {s.callout.tone === "tip" ? <Lightbulb className="mt-0.5 size-4 shrink-0 text-primary" /> : <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" />}
-          <p><span className="font-semibold">{s.callout.tone === "tip" ? "Tip: " : "Warning: "}</span>{s.callout.text}</p>
+          <p><span className="font-semibold">{s.callout.tone === "tip" ? "Tip: " : "Warning: "}</span><GuideProse text={s.callout.text} /></p>
         </div>
       )}
       {s.seeAlso && <SeeAlso refs={s.seeAlso} />}
@@ -195,6 +196,6 @@ function SeeAlso({ refs }: { refs: RelatedRef[] }) {
 /** Renders cell refs / formulas at the start of a step in monospace. */
 function Mono({ text }: { text: string }) {
   const m = text.match(/^(\S+)( .*)$/);
-  if (m && /[$\d]/.test(m[1]!) && /^[A-Z$0-9:]+$/.test(m[1]!)) return <><span className="font-mono text-foreground">{m[1]}</span>{m[2]}</>;
-  return <>{text}</>;
+  if (m?.[1] && m[2] && /[$\d]/.test(m[1]) && /^[A-Z$0-9:]+$/.test(m[1])) return <><span className="font-mono text-foreground">{m[1]}</span><GuideProse text={m[2]} /></>;
+  return <GuideProse text={text} />;
 }

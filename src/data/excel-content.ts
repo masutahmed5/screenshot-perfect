@@ -252,6 +252,10 @@ function nestedCta(value: unknown): ExcelGuideItem["cta"] {
   const label = text(value.cta);
   const target = text(value.cta_target)?.toLowerCase();
   if (!label || !target) return undefined;
+  if (/^l\d{3}$/.test(target)) return {
+    label, lessonId: target.toUpperCase(),
+    ...(target === "l082" ? { trackId: "08", trackLabel: "Browse all Module 08 conditional summaries lessons" } : {}),
+  };
   if (target.includes("conditional summaries")) return {
     label, lessonId: "L082", trackId: "08", trackLabel: "Browse all Module 08 conditional summaries lessons",
   };
