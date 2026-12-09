@@ -58,3 +58,7 @@
 - [x] Compact only the structured practice workspace and increase its text sizes by 0.5px; verified Track 01 navigation, level filtering, mobile layout, and a correct formula in the live spreadsheet.
 
 - [x] Excel guides: registry, SafeExcelLink, mini practice widget, /excel hub, functions/errors/how-to/compare/shortcuts routes, nav+footer, sitemaps, practice noindex
+
+## Block-based guide adapter
+- [x] Extend only the guide normalizer to accept nested page metadata, block sections, related links and practice problems while preserving canonical guides.
+- [x] Verify SUMIF/SUMIFS rendering data and practice results (980, 270, 4), canonical VLOOKUP behavior, sitemap registration and browser display — nine tests pass; clean URL, hub, sitemap, SSR content, CTA and live Easy practice verified.

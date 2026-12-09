@@ -18,6 +18,41 @@ describe("excel guide registry", () => {
   });
 });
 
+describe("block-based guide normalization", () => {
+  it("loads the nested SUMIF guide at its clean URL with rich content", () => {
+    const guide = getPublishedGuide("functions", "sumif-sumifs");
+    expect(guide?.metaTitle).toBe("SUMIF & SUMIFS in Excel: Examples & Practice | Gridwise");
+    expect(guide?.topic).toBe("SUMIF and SUMIFS");
+    expect(guide?.excelVersion).toBe("Excel 2007+");
+    expect(guide?.sections?.some((section) => (section.id ?? "") === "sumif-example" && section.code === '=SUMIF(A2:A9,"East",C2:C9)')).toBe(true);
+    expect(guide?.sections?.filter((section) => (section.id ?? "").startsWith("or-logic")).flatMap((section) => [section.code]).filter(Boolean)).toHaveLength(2);
+    expect(guide?.faqs).toHaveLength(5);
+  });
+
+  it("uses the worked-example table for all three practice grids and maps the CTA", () => {
+    const guide = getPublishedGuide("functions", "sumif-sumifs")!;
+    const prompts = guide.richContent?.practicePrompts ?? [];
+    expect(prompts).toHaveLength(3);
+    expect(prompts.every((prompt) => prompt.initialCells.A1 === "Region" && prompt.initialCells.C9 === "60" && prompt.targetCell === "E2")).toBe(true);
+    expect(prompts.map((prompt) => new Workbook({ ...prompt.initialCells, E2: prompt.expectedFormula }).get("E2"))).toEqual([980, 270, 4]);
+    expect(guide.cta).toMatchObject({ lessonId: "L082", trackId: "08" });
+  });
+
+  it("keeps canonical VLOOKUP sections and practice data unchanged", () => {
+    const guide = getPublishedGuide("functions", "vlookup")!;
+    expect(normalizeGuide("content/guides/functions/vlookup.json", guide)?.sections).toBe(guide.sections);
+    expect(normalizeGuide("content/guides/functions/vlookup.json", guide)?.richContent).toBe(guide.richContent);
+    expect(guide.richContent?.practicePrompts?.[0]?.targetCell).toBe("B2");
+  });
+
+  it("drops placeholders and non-guide URLs from normalized related links", () => {
+    const guide = getPublishedGuide("functions", "sumif-sumifs")!;
+    expect(guide.keepLearning?.some((ref) => ref.slug === "countif-countifs")).toBe(true);
+    expect(guide.keepLearning?.some((ref) => ref.label === "Previous lesson")).toBe(false);
+    expect(guide.keepLearning?.every((ref) => ["functions", "errors", "how-to", "compare"].includes(ref.category))).toBe(true);
+  });
+});
+
 describe("VLOOKUP guide worked examples", () => {
   const prices = { F2: "P-101", G2: "4.5", F3: "P-102", G3: "12", F4: "P-103", G4: "7.25", F5: "P-104", G5: "19.99", F6: "P-105", G6: "3.1", F7: "P-106", G7: "8.75", F8: "P-107", G8: "15" };
   it("exact match for P-103 in B2 returns 7.25", () => {

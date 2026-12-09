@@ -1,5 +1,5 @@
 export type GuideCategory = "functions" | "errors" | "how-to" | "compare";
-export type ExcelVersion = "All Excel versions" | "Excel 365 / 2021+" | "Excel 2019+";
+export type ExcelVersion = "All Excel versions" | "Excel 365 / 2021+" | "Excel 2019+" | "Excel 2007+";
 
 export interface PracticePrompt {
   difficulty: "Easy" | "Medium" | "Hard";
@@ -71,21 +71,247 @@ export const CATEGORY_LABELS: Record<GuideCategory, string> = {
 const guideFiles = import.meta.glob("../../content/guides/*/*.json", { eager: true, import: "default" }) as Record<string, Partial<ExcelGuideItem>>;
 const CATEGORIES: GuideCategory[] = ["functions", "errors", "how-to", "compare"];
 
+type JsonRecord = Record<string, unknown>;
+
+function isRecord(value: unknown): value is JsonRecord {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+function text(value: unknown): string | undefined {
+  return typeof value === "string" && value.trim() ? value.trim() : undefined;
+}
+function columnName(index: number): string {
+  let name = "";
+  for (let n = index + 1; n > 0; n = Math.floor((n - 1) / 26)) name = String.fromCharCode(65 + ((n - 1) % 26)) + name;
+  return name;
+}
+function columnIndex(letters: string): number {
+  return [...letters.toUpperCase()].reduce((n, letter) => n * 26 + letter.charCodeAt(0) - 64, 0) - 1;
+}
+function sectionEyebrow(heading: string): string {
+  if (/syntax/i.test(heading)) return "Syntax";
+  if (/example/i.test(heading)) return "Worked example";
+  if (/problem|error|fix/i.test(heading)) return "Troubleshooting";
+  if (/\bvs\b|compar/i.test(heading)) return "Comparison";
+  if (/^what (is|are)/i.test(heading)) return "The basics";
+  return "Techniques";
+}
+function normalizeTable(value: unknown): GuideTable | undefined {
+  if (!isRecord(value) || !Array.isArray(value.headers) || !Array.isArray(value.rows)) return undefined;
+  const headers = value.headers.map(String);
+  const rows = value.rows.filter(Array.isArray).map((row) => row.map(String));
+  if (!headers.length || !rows.length) return undefined;
+  return {
+    headers, rows,
+    ...(text(value.caption) ? { caption: text(value.caption) } : {}),
+    ...(text(value.range) ? { range: text(value.range) } : {}),
+  };
+}
+
+/** Convert authored block sections without changing already-canonical sections. */
+function normalizeSections(value: unknown): GuideSection[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  if (!value.some((section) => isRecord(section) && Array.isArray(section.blocks))) return value as GuideSection[];
+  const output: GuideSection[] = [];
+
+  const normalizeSubsections = (blocks: unknown[]): GuideSubsection[] => {
+    const subs: GuideSubsection[] = [];
+    for (const value of blocks) {
+      if (!isRecord(value) || value.type !== "subsection") continue;
+      const heading = text(value.heading) ?? "Details";
+      const sub: GuideSubsection = { heading };
+      for (const block of Array.isArray(value.blocks) ? value.blocks : []) {
+        if (!isRecord(block)) continue;
+        const body = text(block.text);
+        if (block.type === "paragraph" && body) (sub.paragraphs ??= []).push(body);
+        if (block.type === "list" && Array.isArray(block.items)) {
+          const items = block.items.map(String).filter(Boolean);
+          if (block.ordered === true) (sub.paragraphs ??= []).push(...items.map((item, i) => `${i + 1}. ${item}`));
+          else (sub.bullets ??= []).push(...items);
+        }
+        if (block.type === "code" && body) {
+          if (sub.code) (sub.paragraphs ??= []).push(body);
+          else sub.code = body;
+        }
+      }
+      subs.push(sub);
+    }
+    return subs;
+  };
+
+  value.forEach((value, sectionIndex) => {
+    if (!isRecord(value)) return;
+    const heading = text(value.heading) ?? `Guide section ${sectionIndex + 1}`;
+    const id = text(value.id) ?? `section-${sectionIndex + 1}`;
+    const eyebrow = text(value.eyebrow) ?? sectionEyebrow(heading);
+    let current: GuideSection = { id, heading, eyebrow };
+    let part = 1;
+    const continueSection = () => {
+      output.push(current);
+      part += 1;
+      current = { id: `${id}-${part}`, heading: `${heading} (continued)`, eyebrow };
+    };
+
+    for (const block of Array.isArray(value.blocks) ? value.blocks : []) {
+      if (!isRecord(block)) continue;
+      const body = text(block.text);
+      if (block.type === "paragraph" && body) (current.paragraphs ??= []).push(body);
+      if (block.type === "list" && Array.isArray(block.items)) {
+        const items = block.items.map(String).filter(Boolean);
+        if (block.ordered === true) (current.steps ??= []).push(...items);
+        else (current.bullets ??= []).push(...items);
+      }
+      if (block.type === "code" && body) {
+        if (current.code) continueSection();
+        current.code = body;
+      }
+      if (block.type === "table") {
+        const table = normalizeTable(block);
+        if (table) {
+          if (current.table) continueSection();
+          current.table = table;
+        }
+      }
+      if (block.type === "subsection") {
+        const subs = normalizeSubsections([block]);
+        if (subs.length) (current.subsections ??= []).push(...subs);
+      }
+    }
+    output.push(current);
+  });
+  return output;
+}
+
+function normalizeRelated(value: unknown): RelatedRef[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  const refs = value.flatMap((item): RelatedRef[] => {
+    if (!isRecord(item)) return [];
+    const label = text(item.label);
+    const url = text(item.url);
+    const match = url?.match(/\/excel\/(functions|errors|how-to|compare)\/([^/?#]+)/);
+    if (!label || !match?.[1] || !match[2]) return [];
+    return [{ category: match[1] as GuideCategory, slug: match[2], label }];
+  });
+  return refs.length ? refs : undefined;
+}
+
+function cellsFromTable(table: GuideTable): { initialCells: Record<string, string>; targetCell: string; cols: number; rows: number } {
+  const start = table.range?.match(/^\$?([A-Z]+)\$?(\d+)/i);
+  const startCol = start?.[1] ? columnIndex(start[1]) : 0;
+  const startRow = start?.[2] ? Number(start[2]) : 1;
+  const initialCells: Record<string, string> = {};
+  [table.headers, ...table.rows].forEach((row, rowOffset) => {
+    row.forEach((value, colOffset) => { initialCells[`${columnName(startCol + colOffset)}${startRow + rowOffset}`] = value; });
+  });
+  const targetCol = startCol + table.headers.length + 1;
+  return {
+    initialCells,
+    targetCell: `${columnName(targetCol)}${startRow + 1}`,
+    cols: targetCol + 1,
+    rows: Math.max(20, startRow + table.rows.length),
+  };
+}
+
+function sampleGrid(sections: GuideSection[] | undefined) {
+  const table = sections?.find((section) => /example|sample|data/i.test(`${section.id ?? ""} ${section.heading}`) && section.table)?.table;
+  return table ? cellsFromTable(table) : undefined;
+}
+
+function normalizePractice(value: unknown, sections: GuideSection[] | undefined): PracticePrompt[] | undefined {
+  if (!isRecord(value) || !Array.isArray(value.problems)) return undefined;
+  const fallback = sampleGrid(sections);
+  const prompts = value.problems.flatMap((item): PracticePrompt[] => {
+    if (!isRecord(item)) return [];
+    const prompt = text(item.prompt);
+    const expectedFormula = text(item.expectedFormula) ?? text(item.answer);
+    if (!prompt || !expectedFormula) return [];
+    const ownCells = isRecord(item.initialCells)
+      ? Object.fromEntries(Object.entries(item.initialCells).map(([cell, cellValue]) => [cell, String(cellValue)]))
+      : undefined;
+    const grid = ownCells ? {
+      initialCells: ownCells,
+      targetCell: text(item.targetCell) ?? "B2",
+      cols: typeof item.cols === "number" ? item.cols : 5,
+      rows: typeof item.rows === "number" ? item.rows : 6,
+    } : fallback;
+    if (!grid) return [];
+    const level = text(item.difficulty) ?? text(item.level);
+    return [{
+      difficulty: level === "Medium" || level === "Hard" ? level : "Easy",
+      prompt, expectedFormula,
+      initialCells: grid.initialCells,
+      targetCell: text(item.targetCell) ?? grid.targetCell,
+      cols: typeof item.cols === "number" ? item.cols : grid.cols,
+      rows: typeof item.rows === "number" ? item.rows : grid.rows,
+    }];
+  });
+  return prompts.length ? prompts : undefined;
+}
+
+function nestedCta(value: unknown): ExcelGuideItem["cta"] {
+  if (!isRecord(value)) return undefined;
+  const label = text(value.cta);
+  const target = text(value.cta_target)?.toLowerCase();
+  if (!label || !target) return undefined;
+  if (target.includes("conditional summaries")) return {
+    label, lessonId: "L082", trackId: "08", trackLabel: "Browse all Module 08 conditional summaries lessons",
+  };
+  return undefined;
+}
+
+function derivedSyntax(sections: GuideSection[] | undefined): ExcelGuideItem["syntax"] {
+  const section = sections?.find((item) => /syntax/i.test(item.heading) && item.code && item.table);
+  if (!section?.code || !section.table) return undefined;
+  return {
+    formula: section.code,
+    args: section.table.rows.map((row) => ({ name: row[0] ?? "", description: row[1] ?? "" })),
+  };
+}
+
+function derivedVersion(raw: Partial<ExcelGuideItem>, page: JsonRecord): ExcelVersion {
+  if (raw.excelVersion) return raw.excelVersion;
+  const badge = text(page.badge) ?? "";
+  if (/2007/.test(badge)) return "Excel 2007+";
+  if (/365|2021/.test(badge)) return "Excel 365 / 2021+";
+  return "All Excel versions";
+}
+
 export function normalizeGuide(path: string, raw: Partial<ExcelGuideItem>): ExcelGuideItem | null {
+  const source = raw as unknown as JsonRecord;
+  const page = isRecord(source.page) ? source.page : {};
   const m = path.match(/guides\/([^/]+)\/([^/]+)\.json$/);
-  const category = (raw.category ?? m?.[1]) as GuideCategory;
-  const slug = raw.slug ?? m?.[2];
-  if (!slug || !CATEGORIES.includes(category) || !raw.title || !raw.intro) {
+  const url = text(page.url)?.match(/\/excel\/(functions|errors|how-to|compare)\/([^/?#]+)/);
+  const category = (raw.category ?? url?.[1] ?? m?.[1]) as GuideCategory;
+  const fileSlug = m?.[2]?.replace(/-page$/, "");
+  const slug = raw.slug ?? url?.[2] ?? fileSlug;
+  const h1 = raw.h1 ?? text(page.h1);
+  const title = raw.title ?? h1;
+  const intro = raw.intro;
+  if (!slug || !CATEGORIES.includes(category) || !title || !intro) {
     console.warn(`[guides] skipped ${path}: needs title, intro and a valid category folder`);
     return null;
   }
+
+  const sections = normalizeSections(raw.sections);
+  const related = raw.related ?? normalizeRelated(source.related_links);
+  const practicePrompts = raw.richContent?.practicePrompts ?? normalizePractice(source.practice, sections);
+  const richContent = raw.richContent ?? (practicePrompts ? { practicePrompts } : undefined);
+  const published = raw.published ?? (typeof page.published === "boolean" ? page.published : true);
+  const topic = raw.topic ?? h1?.replace(/\s+in Excel.*$/i, "") ?? title;
+
   return {
     ...raw, slug, category, layout: "rich",
-    published: raw.published !== false,
-    title: raw.title, intro: raw.intro,
-    metaTitle: raw.metaTitle ?? `${raw.title} | Gridwise`,
-    metaDescription: raw.metaDescription ?? raw.intro,
-    excelVersion: raw.excelVersion ?? "All Excel versions",
+    published: published !== false,
+    title, intro, h1, topic,
+    metaTitle: raw.metaTitle ?? text(page.title_tag) ?? `${title} | Gridwise`,
+    metaDescription: raw.metaDescription ?? text(page.meta_description) ?? intro,
+    excelVersion: derivedVersion(raw, page),
+    sections,
+    syntax: raw.syntax ?? derivedSyntax(sections),
+    faqs: raw.faqs ?? (Array.isArray(source.faq) ? source.faq as ExcelGuideItem["faqs"] : undefined),
+    related,
+    keepLearning: raw.keepLearning ?? related,
+    richContent,
+    cta: raw.cta ?? nestedCta(source.practice),
   } as ExcelGuideItem;
 }
 
