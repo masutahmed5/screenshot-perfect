@@ -23,6 +23,7 @@ import { Route as ExcelShortcutsRouteImport } from './routes/excel.shortcuts'
 import { Route as PracticeLessonIdRouteImport } from './routes/practice.$lessonId'
 import { Route as ExcelCompareSlugRouteImport } from './routes/excel.compare.$slug'
 import { Route as ExcelErrorsSlugRouteImport } from './routes/excel.errors.$slug'
+import { Route as ExcelFunctionsIndexRouteImport } from './routes/excel.functions.index'
 import { Route as ExcelFunctionsSlugRouteImport } from './routes/excel.functions.$slug'
 import { Route as ExcelHowToSlugRouteImport } from './routes/excel.how-to.$slug'
 import { Route as LearnTrackTrackIdRouteImport } from './routes/learn_.track.$trackId'
@@ -97,6 +98,11 @@ const ExcelErrorsSlugRoute = ExcelErrorsSlugRouteImport.update({
   path: '/excel/errors/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExcelFunctionsIndexRoute = ExcelFunctionsIndexRouteImport.update({
+  id: '/excel/functions/',
+  path: '/excel/functions/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExcelFunctionsSlugRoute = ExcelFunctionsSlugRouteImport.update({
   id: '/excel/functions/$slug',
   path: '/excel/functions/$slug',
@@ -131,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/excel/functions/$slug': typeof ExcelFunctionsSlugRoute
   '/excel/how-to/$slug': typeof ExcelHowToSlugRoute
   '/learn/track/$trackId': typeof LearnTrackTrackIdRoute
+  '/excel/functions/': typeof ExcelFunctionsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -150,6 +157,7 @@ export interface FileRoutesByTo {
   '/excel/functions/$slug': typeof ExcelFunctionsSlugRoute
   '/excel/how-to/$slug': typeof ExcelHowToSlugRoute
   '/learn/track/$trackId': typeof LearnTrackTrackIdRoute
+  '/excel/functions': typeof ExcelFunctionsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -170,6 +178,7 @@ export interface FileRoutesById {
   '/excel/functions/$slug': typeof ExcelFunctionsSlugRoute
   '/excel/how-to/$slug': typeof ExcelHowToSlugRoute
   '/learn_/track/$trackId': typeof LearnTrackTrackIdRoute
+  '/excel/functions/': typeof ExcelFunctionsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -191,6 +200,7 @@ export interface FileRouteTypes {
     | '/excel/functions/$slug'
     | '/excel/how-to/$slug'
     | '/learn/track/$trackId'
+    | '/excel/functions/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -210,6 +220,7 @@ export interface FileRouteTypes {
     | '/excel/functions/$slug'
     | '/excel/how-to/$slug'
     | '/learn/track/$trackId'
+    | '/excel/functions'
   id:
     | '__root__'
     | '/'
@@ -229,6 +240,7 @@ export interface FileRouteTypes {
     | '/excel/functions/$slug'
     | '/excel/how-to/$slug'
     | '/learn_/track/$trackId'
+    | '/excel/functions/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -249,6 +261,7 @@ export interface RootRouteChildren {
   ExcelFunctionsSlugRoute: typeof ExcelFunctionsSlugRoute
   ExcelHowToSlugRoute: typeof ExcelHowToSlugRoute
   LearnTrackTrackIdRoute: typeof LearnTrackTrackIdRoute
+  ExcelFunctionsIndexRoute: typeof ExcelFunctionsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -351,6 +364,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExcelErrorsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/excel/functions/': {
+      id: '/excel/functions/'
+      path: '/excel/functions'
+      fullPath: '/excel/functions/'
+      preLoaderRoute: typeof ExcelFunctionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/excel/functions/$slug': {
       id: '/excel/functions/$slug'
       path: '/excel/functions/$slug'
@@ -393,6 +413,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExcelFunctionsSlugRoute: ExcelFunctionsSlugRoute,
   ExcelHowToSlugRoute: ExcelHowToSlugRoute,
   LearnTrackTrackIdRoute: LearnTrackTrackIdRoute,
+  ExcelFunctionsIndexRoute: ExcelFunctionsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
