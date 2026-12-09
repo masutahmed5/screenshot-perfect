@@ -1,5 +1,10 @@
 # Tasks
 
+## Publish FILTER, COUNTIF/COUNTIFS and XLOOKUP guides
+- [x] Clean the five checklist issues in the three guide files, retaining one Easy practice problem and valid existing destinations; FILTER uses available lessons because its full module has no content yet.
+- [x] Verify reference answers, guide links, search metadata and desktop/mobile rendering without changing lesson behavior — 18 tests passed; all three Easy exercises show Correct, valid CTAs open, clean slugs appear in the hub/sitemap, and mobile overflow/runtime checks pass.
+- [ ] Publish the checked guides.
+
 ## Landing FAQ and module terminology
 - [x] Rebuild only the landing FAQ as a separate responsive band with the supplied questions, answers and existing module links; keep collapsed answers in the DOM.
 - [x] Replace remaining learner-facing “track” wording with “module” while retaining internal route and data identifiers.

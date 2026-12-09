@@ -1,6 +1,6 @@
 {
   "page": {
-    "url": "gridwise.com/excel/functions/filter",
+    "url": "/excel/functions/filter",
     "title_tag": "FILTER Function in Excel: Examples & Practice | Gridwise",
     "title_tag_length": 56,
     "meta_description": "Learn the FILTER function in Excel: syntax, multiple criteria, OR logic, sorting results, and fixes for common errors. Try free practice problems.",
@@ -15,7 +15,7 @@
     "target_length_words": 1800,
     "h1": "FILTER Function in Excel: Syntax, Examples & Practice",
     "badge": "Excel 365, Excel 2021 and Excel for the web only. Not available in Excel 2019 or earlier",
-    "last_updated": "[date]"
+    "last_updated": "2026-12-09"
   },
   "intro": "FILTER returns only the rows (or columns) of a range that meet a condition you set. The syntax is =FILTER(array, include, [if_empty]). The results spill into the cells below the formula and update automatically when the source data changes.",
   "sections": [
@@ -81,7 +81,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Here is a small sales table in A1:C9. It is the same table used on the SUMIF and SUMIFS page (/excel/functions/sumif-sumifs)."
+          "text": "Here is a small sales table in A1:C9. [It is the same table used on the SUMIF and SUMIFS page](/excel/functions/sumif-sumifs)."
         },
         {
           "type": "table",
@@ -241,7 +241,7 @@
             },
             {
               "type": "paragraph",
-              "text": "See FILTER with multiple conditions (/excel/how-to/filter-multiple-conditions) for more patterns."
+              "text": "[See FILTER with multiple conditions](/excel/how-to/filter-multiple-conditions) for more patterns."
             }
           ]
         }
@@ -317,11 +317,11 @@
         },
         {
           "type": "paragraph",
-          "text": "In the SORT example, 3 is the column to sort by and -1 means descending. The UNIQUE example returns Pens and Paper. The SUM example returns 980, the same as the SUMIF on the SUMIF and SUMIFS page (/excel/functions/sumif-sumifs)."
+          "text": "In the SORT example, 3 is the column to sort by and -1 means descending. The UNIQUE example returns Pens and Paper. The SUM example returns 980, [the same as the SUMIF on the SUMIF and SUMIFS page](/excel/functions/sumif-sumifs)."
         },
         {
           "type": "paragraph",
-          "text": "See FILTER + SORT + UNIQUE together (/excel/how-to/filter-sort-unique) and SORT and SORTBY (/excel/functions/sort-sortby)."
+          "text": "[See FILTER + SORT + UNIQUE together](/excel/how-to/filter-sort-unique) [and SORT and SORTBY](/excel/functions/sort-sortby)."
         }
       ]
     },
@@ -332,7 +332,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The block of results is called a spill range. You can only type the formula in its top-left cell, and the rest of the block is controlled by it. To refer to the whole block from another formula, add a hash after the first cell: if the formula is in E2, =E2# points to everything it returns. For example, =ROWS(E2#) counts how many rows came back. See spill ranges and the # operator (/excel/how-to/spill-ranges)."
+          "text": "The block of results is called a spill range. You can only type the formula in its top-left cell, and the rest of the block is controlled by it. To refer to the whole block from another formula, add a hash after the first cell: if the formula is in E2, =E2# points to everything it returns. For example, =ROWS(E2#) counts how many rows came back. [See spill ranges and the # operator](/excel/how-to/spill-ranges)."
         }
       ]
     },
@@ -378,7 +378,7 @@
         },
         {
           "type": "paragraph",
-          "text": "If you only need to look at some rows once, a Table filter is quicker. If the list feeds a report that must stay current, FILTER is the better tool. See Table filters (/excel/how-to/table-filters)."
+          "text": "If you only need to look at some rows once, a Table filter is quicker. If the list feeds a report that must stay current, FILTER is the better tool. [See Table filters](/excel/how-to/table-filters)."
         }
       ]
     },
@@ -403,7 +403,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Something is blocking the cells where the results want to go. Another value, a merged cell, or a table in the way will all cause it. Clear the cells below and to the right of the formula. See #SPILL! error (/excel/errors/spill-error)."
+              "text": "Something is blocking the cells where the results want to go. Another value, a merged cell, or a table in the way will all cause it. Clear the cells below and to the right of the formula. [See #SPILL! error](/excel/errors/spill-error)."
             }
           ]
         },
@@ -413,7 +413,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The include range is not the same height as the array, for example A2:C9 with A2:A10. Make both cover the same rows. See #VALUE! error (/excel/errors/value-error)."
+              "text": "The include range is not the same height as the array, for example A2:C9 with A2:A10. Make both cover the same rows. [See #VALUE! error](/excel/errors/value-error)."
             }
           ]
         },
@@ -423,7 +423,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Either a typo in the function name, or the file is open in a version of Excel that does not have FILTER, such as Excel 2019. See #NAME? error (/excel/errors/name-error)."
+              "text": "Either a typo in the function name, or the file is open in a version of Excel that does not have FILTER, such as Excel 2019. [See #NAME? error](/excel/errors/name-error)."
             }
           ]
         },
@@ -433,7 +433,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Check the data for stray spaces, such as \"East \", and for numbers stored as text. Clean the text with TRIM (/excel/functions/trim). See numbers stored as text (/excel/errors/numbers-stored-as-text)."
+              "text": "Check the data for stray spaces, such as \"East \", and for numbers stored as text. [Clean the text with TRIM](/excel/functions/trim). [See numbers stored as text](/excel/how-to/numbers-stored-as-text)."
             }
           ]
         }
@@ -442,27 +442,17 @@
   ],
   "practice": {
     "heading": "Practice FILTER (free)",
-    "intro": "The fastest way to learn FILTER is to write it. Try these in the Gridwise practice grid. No account needed.",
+    "intro": "The fastest way to learn FILTER is to write it. Try this in the Gridwise practice grid. No account needed.",
     "problems": [
       {
         "level": "Easy",
-        "prompt": "The table is in A2:D50 and column C holds the status. Return every row where the status is Active.",
-        "answer": "=FILTER(A2:D50,C2:C50=\"Active\")"
-      },
-      {
-        "level": "Medium",
-        "prompt": "Show No active rows when nothing matches instead of an error.",
-        "answer": "=FILTER(A2:D50,C2:C50=\"Active\",\"No active rows\")"
-      },
-      {
-        "level": "Hard",
-        "prompt": "Column B holds the region and column D holds the amount. Return the Active rows for the East region, sorted by amount from largest to smallest.",
-        "answer": "=SORT(FILTER(A2:D50,(C2:C50=\"Active\")*(B2:B50=\"East\")),4,-1)"
+        "prompt": "The sales table is in A2:C9. In E2, use FILTER inside SUM to total the sales in column C where the region in column A is East.",
+        "answer": "=SUM(FILTER(C2:C9,A2:A9=\"East\"))",
+        "targetCell": "E2",
+        "cols": 7
       }
     ],
-    "cta": "Unlock all FILTER practice problems",
-    "cta_target": "dynamic filtering track",
-    "dev_note": "render the problem prompts as HTML text and lazy-load the interactive grid. Show the Excel 365 or 2021 badge near the practice section too."
+    "cta": "Browse available Excel practice lessons"
   },
   "faq": [
     {
@@ -487,18 +477,10 @@
     },
     {
       "question": "Is there an alternative to FILTER for older Excel?",
-      "answer": "Use a Table filter or the Advanced Filter command. Both work in every version, but they do not update on their own. See Sort & Filter basics (/excel/how-to/sort-and-filter-basics)."
+      "answer": "Use a Table filter or the Advanced Filter command. Both work in every version, but they do not update on their own. [See Sort & Filter basics](/excel/how-to/sort-and-filter-basics)."
     }
   ],
   "related_links": [
-    {
-      "label": "Previous lesson",
-      "url": "[previous lesson in the track]"
-    },
-    {
-      "label": "Next lesson",
-      "url": "[next lesson in the track]"
-    },
     {
       "label": "UNIQUE function",
       "url": "/excel/functions/unique"
@@ -518,17 +500,10 @@
     {
       "label": "Table filters",
       "url": "/excel/how-to/table-filters"
-    },
-    {
-      "label": "Track hub: Learn Excel dynamic filtering",
-      "url": "/excel/tracks/dynamic-filtering"
     }
   ],
-  "implementation_notes": [
-    "Use one H1 only. All tables and formulas should be HTML text, not images.",
-    "Add JSON-LD for BreadcrumbList, LearningResource, and FAQPage (the FAQ is visible on the page).",
-    "Check every formula and result in Excel 365 before publishing. The sample results (4 East rows, 2 East Pens rows, 7 East or West rows, 5 rows with sales of 100 or more, 3 Paper rows, and a SUM of 980) are based on the 8-row table above.",
-    "Spin-off pages to build later, each linking back to this pillar: /excel/how-to/filter-multiple-conditions, /excel/how-to/filter-contains-text, /excel/how-to/filter-sort-unique, /excel/errors/spill-error.",
-    "Replace the bracketed link placeholders once the linked pages exist, so you do not ship dead links."
-  ]
+  "published": true,
+  "cta": {
+    "label": "Browse available Excel practice lessons"
+  }
 }

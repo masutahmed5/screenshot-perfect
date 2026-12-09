@@ -46,7 +46,7 @@ export interface ExcelGuideItem {
   /** Short name used in buttons and headings, e.g. "VLOOKUP". Defaults from the title. */
   topic?: string;
   alternative?: RelatedRef;
-  cta?: { label: string; lessonId: string; trackId?: string; trackLabel?: string };
+  cta?: { label: string; lessonId?: string; trackId?: string; trackLabel?: string };
   keepLearning?: RelatedRef[];
   richContent?: {
     comparisonTable?: { headers: string[]; rows: string[][] };

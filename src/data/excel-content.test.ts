@@ -88,3 +88,42 @@ describe("VLOOKUP guide worked examples", () => {
     expect(v?.cta?.lessonId).toBe("L043");
   });
 });
+
+describe("new guide publishing checks", () => {
+  it("XLOOKUP Easy practice uses the price list in F2:G8 and returns 7.25 in B2", () => {
+    const guide = getPublishedGuide("functions", "xlookup");
+    const prompt = guide?.richContent?.practicePrompts?.[0];
+    if (!prompt) throw new Error("XLOOKUP practice missing");
+    expect(prompt.targetCell).toBe("B2");
+    expect(prompt.initialCells.A2).toBe("P-103");
+    expect(new Workbook({ ...prompt.initialCells, B2: prompt.expectedFormula }).get("B2")).toBe(7.25);
+    expect(guide?.cta).toMatchObject({ lessonId: "L050", trackId: "05" });
+  });
+  it("COUNTIF Easy practice counts four East rows and opens L085 in Module 08", () => {
+    const guide = getPublishedGuide("functions", "countif-countifs");
+    const prompt = guide?.richContent?.practicePrompts?.[0];
+    if (!prompt) throw new Error("COUNTIF practice missing");
+    expect(new Workbook({ ...prompt.initialCells, [prompt.targetCell]: prompt.expectedFormula }).get(prompt.targetCell)).toBe(4);
+    expect(guide?.cta).toMatchObject({ lessonId: "L085", trackId: "08" });
+  });
+  it("FILTER Easy practice totals the East sales from A2:C9 without inventing a lesson", () => {
+    const guide = getPublishedGuide("functions", "filter");
+    const prompt = guide?.richContent?.practicePrompts?.[0];
+    if (!prompt) throw new Error("FILTER practice missing");
+    expect(prompt.targetCell).toBe("E2");
+    expect(prompt.expectedFormula).toBe('=SUM(FILTER(C2:C9,A2:A9="East"))');
+    const workbook = new Workbook({ ...prompt.initialCells, E2: prompt.expectedFormula });
+    expect(workbook.get("E2")).toBe(980);
+    expect(guide?.cta?.lessonId).toBeUndefined();
+    expect(guide?.cta?.trackId).toBeUndefined();
+  });
+  it("registers only the clean slugs and retains exactly one Easy exercise per new guide", () => {
+    for (const slug of ["filter", "countif-countifs", "xlookup"]) {
+      const guide = getPublishedGuide("functions", slug);
+      expect(guide?.published).toBe(true);
+      expect(guide?.richContent?.practicePrompts).toHaveLength(1);
+      expect(guide?.richContent?.practicePrompts?.[0]?.difficulty).toBe("Easy");
+      expect(getPublishedGuide("functions", `${slug}-page`)).toBeUndefined();
+    }
+  });
+});

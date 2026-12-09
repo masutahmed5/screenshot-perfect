@@ -14,7 +14,7 @@ export function RichGuidePage({ guide }: { guide: ExcelGuideItem }) {
   const rc = guide.richContent;
   const topic = guide.topic ?? guide.title.replace(/ (function|formula) in Excel$/i, "").replace(/^How to /, "");
   const toc = [
-    ...(guide.sections ?? []).filter((s) => s.id && s.eyebrow).map((s) => ({ id: s.id!, label: s.heading })),
+    ...(guide.sections ?? []).flatMap((s) => s.id && s.eyebrow ? [{ id: s.id, label: s.heading }] : []),
     ...(rc?.comparisonTable ? [{ id: "compare", label: rc.comparisonTitle ?? "Comparison" }] : []),
     ...(rc?.practicePrompts?.length ? [{ id: "practice", label: "Practice (free)" }] : []),
     ...(guide.faqs?.length ? [{ id: "faq", label: "FAQ" }] : []),
@@ -34,7 +34,7 @@ export function RichGuidePage({ guide }: { guide: ExcelGuideItem }) {
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{guide.intro}</p>
           {guide.syntax && <pre className="mt-6 overflow-x-auto rounded-xl border bg-card px-4 py-3 font-mono text-sm text-foreground shadow-sm">{guide.syntax.formula}</pre>}
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            {guide.cta && <Button asChild size="lg"><Link to="/practice/$lessonId" params={{ lessonId: guide.cta.lessonId }}>Practice {topic} now<ArrowRight className="size-4" /></Link></Button>}
+            {guide.cta && <Button asChild size="lg" className="h-auto min-h-10 max-w-full whitespace-normal px-4 py-2 text-center">{guide.cta.lessonId ? <Link to="/practice/$lessonId" params={{ lessonId: guide.cta.lessonId }}>Practice {topic} now<ArrowRight className="size-4 shrink-0" /></Link> : <Link to="/learn">{guide.cta.label}<ArrowRight className="size-4 shrink-0" /></Link>}</Button>}
             {guide.alternative && <span className="text-sm text-muted-foreground">Looking for the modern alternative? See the <SafeExcelLink category={guide.alternative.category} slug={guide.alternative.slug}>{guide.alternative.label}</SafeExcelLink>.</span>}
           </div>
         </div>
@@ -48,7 +48,7 @@ export function RichGuidePage({ guide }: { guide: ExcelGuideItem }) {
           </nav>
         </aside>
 
-        <div className="min-w-0 space-y-8">
+        <div className="min-w-0 space-y-8 [overflow-wrap:anywhere]">
           {guide.sections?.map((s) => <RichSection key={s.heading} section={s} />)}
 
           {rc?.comparisonTable && (
@@ -73,7 +73,7 @@ export function RichGuidePage({ guide }: { guide: ExcelGuideItem }) {
               <p className="mt-3 text-muted-foreground">The fastest way to learn {topic} is to write it. Try this in the Gridwise practice grid. No account needed.</p>
               <div className="mt-6 space-y-6">{rc.practicePrompts.slice(0, 1).map((p) => <MiniPracticeWidget key={p.prompt} prompt={p} />)}</div>
               {guide.cta && <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Button asChild size="lg" className="h-auto min-h-10 max-w-full whitespace-normal px-4 py-2 text-center"><Link to="/practice/$lessonId" params={{ lessonId: guide.cta.lessonId }}>{guide.cta.label}<ArrowRight className="size-4" /></Link></Button>
+                <Button asChild size="lg" className="h-auto min-h-10 max-w-full whitespace-normal px-4 py-2 text-center">{guide.cta.lessonId ? <Link to="/practice/$lessonId" params={{ lessonId: guide.cta.lessonId }}>{guide.cta.label}<ArrowRight className="size-4 shrink-0" /></Link> : <Link to="/learn">{guide.cta.label}<ArrowRight className="size-4 shrink-0" /></Link>}</Button>
                 {guide.cta.trackId && <Button asChild variant="outline" size="lg" className="h-auto min-h-10 max-w-full whitespace-normal px-4 py-2 text-center"><Link to="/learn/track/$trackId" params={{ trackId: guide.cta.trackId }}>{guide.cta.trackLabel}</Link></Button>}
               </div>}
             </section>
@@ -82,15 +82,16 @@ export function RichGuidePage({ guide }: { guide: ExcelGuideItem }) {
           {guide.faqs?.length ? (
             <section id="faq" className="scroll-mt-24 grid gap-6 rounded-3xl border bg-card p-6 md:grid-cols-[1fr_2fr] md:p-10">
               <div><p className="text-xs font-semibold uppercase tracking-wider text-primary">FAQ</p><h2 className="mt-2 font-serif text-3xl">{topic} FAQ</h2></div>
-              <Accordion type="single" collapsible>{guide.faqs.map((f) => <AccordionItem key={f.question} value={f.question}><AccordionTrigger className="text-left">{f.question}</AccordionTrigger><AccordionContent forceMount className="leading-relaxed text-muted-foreground">{f.answer}</AccordionContent></AccordionItem>)}</Accordion>
+              <Accordion type="single" collapsible>{guide.faqs.map((f) => <AccordionItem key={f.question} value={f.question}><AccordionTrigger className="text-left">{f.question}</AccordionTrigger><AccordionContent forceMount className="leading-relaxed text-muted-foreground"><GuideProse text={f.answer} /></AccordionContent></AccordionItem>)}</Accordion>
             </section>
           ) : null}
 
           {guide.keepLearning?.length ? (
             <section className="rounded-3xl border p-6 md:p-10">
               <h2 className="font-serif text-2xl">Keep learning</h2>
-              <ul className="mt-5 grid gap-3 sm:grid-cols-2">{guide.keepLearning.slice(0, guide.cta?.trackId ? 2 : 3).map((r) => <li key={r.slug} className="flex items-center gap-3 rounded-xl bg-muted px-4 py-3 text-sm"><ArrowRight className="size-4 shrink-0 text-primary" /><SafeExcelLink category={r.category} slug={r.slug}>{r.label}</SafeExcelLink></li>)}
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">{guide.keepLearning.slice(0, guide.cta ? 2 : 3).map((r) => <li key={r.slug} className="flex items-center gap-3 rounded-xl bg-muted px-4 py-3 text-sm"><ArrowRight className="size-4 shrink-0 text-primary" /><SafeExcelLink category={r.category} slug={r.slug}>{r.label}</SafeExcelLink></li>)}
                 {guide.cta?.trackId && <li className="flex items-center gap-3 rounded-xl bg-muted px-4 py-3 text-sm"><ArrowRight className="size-4 shrink-0 text-primary" /><Link to="/learn/track/$trackId" params={{ trackId: guide.cta.trackId }} className="text-primary hover:underline">{moduleLabel(guide.cta.trackId)}</Link></li>}
+                {guide.cta && !guide.cta.trackId && <li className="flex items-center gap-3 rounded-xl bg-muted px-4 py-3 text-sm"><ArrowRight className="size-4 shrink-0 text-primary" /><Link to="/learn" className="text-primary hover:underline">Available Excel practice lessons</Link></li>}
               </ul>
             </section>
           ) : null}
@@ -120,7 +121,7 @@ function RichSection({ section: s }: { section: GuideSection }) {
           {s.steps && <ol className="mt-5 space-y-3">{s.steps.map((st, i) => <li key={st} className="flex gap-3"><span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">{i + 1}</span><span className="pt-0.5 leading-relaxed text-muted-foreground"><Mono text={st} /></span></li>)}</ol>}
           {s.result && <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-success-soft px-4 py-2 text-sm text-success"><Check className="size-4" />The result is <span className="font-mono font-semibold">{s.result}</span></p>}
         </div>
-        {hasAside && !s.subsections && s.table?.headers.length === 2 && <div className="space-y-4">{tables.map((t) => <SheetTable key={t.caption ?? t.headers.join()} table={t} />)}</div>}
+        {hasAside && !s.subsections && s.table?.headers.length === 2 && <div className="min-w-0 space-y-4">{tables.map((t) => <SheetTable key={t.caption ?? t.headers.join()} table={t} />)}</div>}
       </div>
       {s.table && s.table.headers.length > 2 && <ArgTable table={s.table} />}
 
@@ -167,9 +168,9 @@ function SheetTable({ table }: { table: GuideTable }) {
   return (
     <figure className="overflow-hidden rounded-xl border bg-background text-sm shadow-sm">
       <figcaption className="flex items-center justify-between border-b bg-muted px-3 py-2 text-xs"><span className="font-medium">{table.caption}</span>{table.range && <span className="font-mono text-muted-foreground">{table.range}</span>}</figcaption>
-      <table className="w-full">
+      <table className="w-full table-fixed break-words">
         <thead><tr className="border-b">{table.headers.map((h) => <th key={h} className="px-3 py-1.5 text-left text-xs font-semibold text-muted-foreground">{h}</th>)}</tr></thead>
-        <tbody>{table.rows.map((r) => <tr key={r.join()} className="border-b last:border-0 odd:bg-muted/40">{r.map((c, i) => <td key={i} className={`px-3 py-1.5 font-mono text-xs ${i ? "text-right" : ""}`}>{c}</td>)}</tr>)}</tbody>
+        <tbody>{table.rows.map((r, rowIndex) => <tr key={rowIndex} className="border-b last:border-0 odd:bg-muted/40">{r.map((c, i) => <td key={i} className={`break-all px-3 py-1.5 font-mono text-xs ${i ? "text-right" : ""}`}>{c}</td>)}</tr>)}</tbody>
       </table>
     </figure>
   );
@@ -178,8 +179,8 @@ function SheetTable({ table }: { table: GuideTable }) {
 function ArgTable({ table }: { table: GuideTable }) {
   return (
     <div className="mt-6 grid gap-3 sm:grid-cols-2">
-      {table.rows.map((r) => (
-        <div key={r[0]} className="rounded-2xl border bg-background p-4">
+      {table.rows.map((r, rowIndex) => (
+        <div key={rowIndex} className="min-w-0 break-words rounded-2xl border bg-background p-4">
           <div className="flex items-center justify-between gap-2"><span className="font-mono text-sm font-semibold text-primary">{r[0]}</span><span className="rounded-md bg-muted px-2 py-0.5 font-mono text-xs">{r[2]}</span></div>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{r[1]}</p>
         </div>

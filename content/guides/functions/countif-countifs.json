@@ -1,6 +1,6 @@
 {
   "page": {
-    "url": "gridwise.com/excel/functions/countif-countifs",
+    "url": "/excel/functions/countif-countifs",
     "title_tag": "COUNTIF & COUNTIFS in Excel: Examples & Practice | Gridwise",
     "title_tag_length": 58,
     "meta_description": "Learn COUNTIF and COUNTIFS in Excel: syntax, multiple criteria, wildcards, and fixes for common errors. Try free interactive practice problems.",
@@ -15,7 +15,7 @@
     "target_length_words": 1800,
     "h1": "COUNTIF and COUNTIFS in Excel: Syntax, Examples & Practice",
     "badge": "Works in Excel 2007 and later, including 365",
-    "last_updated": "[date]"
+    "last_updated": "2026-12-09"
   },
   "intro": "COUNTIF counts the cells in a range that meet one condition. COUNTIFS does the same with two or more conditions. The syntax is =COUNTIF(range, criteria) and =COUNTIFS(criteria_range1, criteria1, ...). Unlike SUMIFS, neither one needs a separate sum range, because they count cells instead of adding values.",
   "sections": [
@@ -72,7 +72,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Here is a small sales table in A1:C9. It is the same table used on the SUMIF and SUMIFS page (/excel/functions/sumif-sumifs)."
+          "text": "Here is a small sales table in A1:C9. [It is the same table used on the SUMIF and SUMIFS page](/excel/functions/sumif-sumifs)."
         },
         {
           "type": "table",
@@ -213,7 +213,7 @@
         },
         {
           "type": "paragraph",
-          "text": "See the full guide to wildcard characters in Excel (/excel/how-to/excel-wildcards)."
+          "text": "[See the full guide to wildcard characters in Excel](/excel/how-to/excel-wildcards)."
         }
       ]
     },
@@ -356,7 +356,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Unlike SUMIF and SUMIFS, the argument order does not change between the two, which makes switching easier. For the sum versions, see SUMIF and SUMIFS (/excel/functions/sumif-sumifs)."
+          "text": "Unlike SUMIF and SUMIFS, the argument order does not change between the two, which makes switching easier. For the sum versions, [see SUMIF and SUMIFS](/excel/functions/sumif-sumifs)."
         }
       ]
     },
@@ -398,7 +398,7 @@
         },
         {
           "type": "paragraph",
-          "text": "This counts the rows where the dates in column D fall in the first quarter of 2026. Building dates with the DATE function avoids regional date-format problems. See DATE function (/excel/functions/date)."
+          "text": "This counts the rows where the dates in column D fall in the first quarter of 2026. Building dates with the DATE function avoids regional date-format problems. [See DATE function](/excel/functions/date)."
         }
       ]
     },
@@ -417,7 +417,7 @@
         },
         {
           "type": "paragraph",
-          "text": "The formula returns TRUE when the value in A2 appears more than once in the list. Fill it down, then filter for TRUE. The dollar signs lock the range so it does not shift as you fill down. You can also use the same formula as a rule in conditional formatting (/excel/how-to/conditional-formatting) to highlight the duplicates. To delete them, see remove duplicates (/excel/how-to/remove-duplicates)."
+          "text": "The formula returns TRUE when the value in A2 appears more than once in the list. Fill it down, then filter for TRUE. The dollar signs lock the range so it does not shift as you fill down. [You can also use the same formula as a rule in conditional formatting](/excel/how-to/conditional-formatting) to highlight the duplicates. To delete them, [see remove duplicates](/excel/how-to/remove-duplicates)."
         }
       ]
     },
@@ -438,7 +438,7 @@
               "type": "list",
               "ordered": false,
               "items": [
-                "The condition has a stray space, such as \"East \" in the data. Clean the data with TRIM (/excel/functions/trim).",
+                "The condition has a stray space, such as \"East \" in the data. [Clean the data with TRIM](/excel/functions/trim).",
                 "The criteria does not match exactly. COUNTIF matches the whole cell unless you add wildcards.",
                 "An operator was typed without quotation marks, for example >100 instead of \">100\"."
               ]
@@ -451,7 +451,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "In COUNTIFS, the criteria ranges are different sizes, for example A2:A9 with B2:B10. Make every range cover the same rows. COUNTIF can also return #VALUE! when the criteria text is longer than 255 characters. See #VALUE! error (/excel/errors/value-error)."
+              "text": "In COUNTIFS, the criteria ranges are different sizes, for example A2:A9 with B2:B10. Make every range cover the same rows. COUNTIF can also return #VALUE! when the criteria text is longer than 255 characters. [See #VALUE! error](/excel/errors/value-error)."
             }
           ]
         },
@@ -461,7 +461,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Ranges shift when you fill a formula down. Lock them with dollar signs, for example =COUNTIF($A$2:$A$9,F2). See absolute vs relative references (/excel/how-to/absolute-vs-relative-references)."
+              "text": "Ranges shift when you fill a formula down. Lock them with dollar signs, for example =COUNTIF($A$2:$A$9,F2). [See absolute vs relative references](/excel/how-to/absolute-vs-relative-references)."
             }
           ]
         },
@@ -471,7 +471,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Check the criteria range, not just the criteria. A range that stops one row early or includes a header row is a very common cause. Use Formulas > Evaluate Formula to step through it. See show formulas and Evaluate Formula (/excel/how-to/evaluate-formula)."
+              "text": "Check the criteria range, not just the criteria. A range that stops one row early or includes a header row is a very common cause. Use Formulas > Evaluate Formula to step through it. [See show formulas and Evaluate Formula](/excel/how-to/evaluate-formula)."
             }
           ]
         },
@@ -481,7 +481,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "A typo in the function name, such as COUNTFIS. See #NAME? error (/excel/errors/name-error)."
+              "text": "A typo in the function name, such as COUNTFIS. [See #NAME? error](/excel/errors/name-error)."
             }
           ]
         }
@@ -519,34 +519,23 @@
         },
         {
           "type": "paragraph",
-          "text": "If you do not need a condition, one of the first three is simpler. If you do, use COUNTIF or COUNTIFS. See COUNT, COUNTA and COUNTBLANK (/excel/functions/count)."
+          "text": "If you do not need a condition, one of the first three is simpler. If you do, use COUNTIF or COUNTIFS. See COUNT, [COUNTA and COUNTBLANK](/excel/functions/count)."
         }
       ]
     }
   ],
   "practice": {
     "heading": "Practice COUNTIF and COUNTIFS (free)",
-    "intro": "The fastest way to learn conditional counts is to write them. Try these in the Gridwise practice grid. No account needed.",
+    "intro": "The fastest way to learn conditional counts is to write them. Try this in the Gridwise practice grid. No account needed.",
     "problems": [
       {
         "level": "Easy",
-        "prompt": "Column A holds regions for rows 2 to 20. Write a formula that counts the East rows.",
-        "answer": "=COUNTIF(A2:A20,\"East\")"
-      },
-      {
-        "level": "Medium",
-        "prompt": "Column B holds products. Count the rows that are East and Pens.",
-        "answer": "=COUNTIFS(A2:A20,\"East\",B2:B20,\"Pens\")"
-      },
-      {
-        "level": "Hard",
-        "prompt": "Column C holds sales. Count the East sales that are at least 100 and at most 500.",
-        "answer": "=COUNTIFS(A2:A20,\"East\",C2:C20,\">=100\",C2:C20,\"<=500\")"
+        "prompt": "Column A holds regions for rows 2 to 9. In E2, write a formula that counts the East rows.",
+        "answer": "=COUNTIF(A2:A9,\"East\")",
+        "targetCell": "E2"
       }
     ],
-    "cta": "Unlock all COUNTIF and COUNTIFS practice problems",
-    "cta_target": "conditional summaries track",
-    "dev_note": "render the problem prompts as HTML text and lazy-load the interactive grid."
+    "cta": "Unlock all COUNTIF and COUNTIFS practice problems"
   },
   "faq": [
     {
@@ -567,18 +556,10 @@
     },
     {
       "question": "How do I count unique values?",
-      "answer": "In Excel 365 or 2021, wrap UNIQUE in COUNTA: =COUNTA(UNIQUE(A2:A9)). In older versions, use =SUMPRODUCT(1/COUNTIF(A2:A9,A2:A9)). This works when there are no blank cells in the range. See UNIQUE function (/excel/functions/unique)."
+      "answer": "In Excel 365 or 2021, wrap UNIQUE in COUNTA: =COUNTA(UNIQUE(A2:A9)). In older versions, use =SUMPRODUCT(1/COUNTIF(A2:A9,A2:A9)). This works when there are no blank cells in the range. [See UNIQUE function](/excel/functions/unique)."
     }
   ],
   "related_links": [
-    {
-      "label": "Previous lesson",
-      "url": "[previous lesson in the track]"
-    },
-    {
-      "label": "Next lesson",
-      "url": "[next lesson in the track]"
-    },
     {
       "label": "SUMIF and SUMIFS",
       "url": "/excel/functions/sumif-sumifs"
@@ -598,17 +579,13 @@
     {
       "label": "Pivot tables for beginners",
       "url": "/excel/how-to/pivot-tables-for-beginners"
-    },
-    {
-      "label": "Track hub: Learn Excel conditional summaries",
-      "url": "/excel/tracks/conditional-summaries"
     }
   ],
-  "implementation_notes": [
-    "Use one H1 only. All tables and formulas should be HTML text, not images.",
-    "Add JSON-LD for BreadcrumbList, LearningResource, and FAQPage (the FAQ is visible on the page).",
-    "Check every formula and result in a real worksheet before publishing. The sample results (4, 2, 4, 5, 3, 7) are based on the 8-row table above.",
-    "Spin-off pages to build later, each linking back to this pillar: /excel/functions/countifs, /excel/how-to/count-if-multiple-criteria, /excel/how-to/find-duplicates-in-excel, /excel/compare/countif-vs-countifs.",
-    "Replace the bracketed link placeholders once the linked pages exist, so you do not ship dead links."
-  ]
+  "published": true,
+  "cta": {
+    "label": "Unlock all COUNTIF and COUNTIFS practice problems",
+    "lessonId": "L085",
+    "trackId": "08",
+    "trackLabel": "Browse all Module 08 conditional summaries lessons"
+  }
 }

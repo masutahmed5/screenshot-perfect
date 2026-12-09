@@ -1,6 +1,6 @@
 {
   "page": {
-    "url": "gridwise.com/excel/functions/xlookup",
+    "url": "/excel/functions/xlookup",
     "title_tag": "XLOOKUP in Excel: Syntax, Examples & Practice | Gridwise",
     "title_tag_length": 56,
     "meta_description": "Learn how to use XLOOKUP in Excel with clear syntax, step-by-step examples, and fixes for common errors. Try free interactive practice problems.",
@@ -15,7 +15,7 @@
     "target_length_words": 1800,
     "h1": "XLOOKUP in Excel: Syntax, Examples & Practice",
     "badge": "Excel 365, Excel 2021 and Excel for the web only. Not available in Excel 2019 or earlier",
-    "last_updated": "[date]"
+    "last_updated": "2026-12-09"
   },
   "intro": "XLOOKUP searches a range for a value and returns the matching value from another range. The syntax is =XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode]). It matches exactly by default, can look in any direction, and lets you choose what to show when nothing is found.",
   "sections": [
@@ -133,11 +133,12 @@
               "P-107",
               "15.00"
             ]
-          ]
+          ],
+          "range": "F1:G8"
         },
         {
           "type": "paragraph",
-          "text": "The IDs sit in F2:F8 and the prices in G2:G8. In cell C2, where A2 holds P-103, enter:"
+          "text": "The IDs sit in F2:F8 and the prices in G2:G8. In cell B2, where A2 holds P-103, enter:"
         },
         {
           "type": "code",
@@ -162,7 +163,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Now fill the formula down column C. The dollar signs lock both ranges so they do not shift as the formula moves, while A2 changes to A3, A4, and so on. If you are not sure why that works, read relative vs absolute references (/excel/how-to/absolute-vs-relative-references)."
+          "text": "Now fill the formula down column B. The dollar signs lock both ranges so they do not shift as the formula moves, while A2 changes to A3, A4, and so on. If you are not sure why that works, [read relative vs absolute references](/excel/how-to/absolute-vs-relative-references)."
         }
       ]
     },
@@ -291,7 +292,7 @@
             },
             {
               "type": "paragraph",
-              "text": "See XLOOKUP and wildcards (/excel/how-to/xlookup-wildcards) for more examples."
+              "text": "[See XLOOKUP and wildcards](/excel/how-to/xlookup-wildcards) for more examples."
             }
           ]
         }
@@ -331,7 +332,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Each comparison returns TRUE or FALSE, and multiplying them gives 1 only on rows where both are true. See XLOOKUP with multiple criteria (/excel/how-to/xlookup-multiple-criteria)."
+          "text": "Each comparison returns TRUE or FALSE, and multiplying them gives 1 only on rows where both are true. [See XLOOKUP with multiple criteria](/excel/how-to/xlookup-multiple-criteria)."
         }
       ]
     },
@@ -350,7 +351,7 @@
         },
         {
           "type": "paragraph",
-          "text": "For older Excel versions, the same result comes from INDEX with two MATCH functions. See INDEX MATCH (/excel/functions/index-match)."
+          "text": "For older Excel versions, the same result comes from INDEX with two MATCH functions. [See INDEX MATCH](/excel/functions/index-match)."
         }
       ]
     },
@@ -402,7 +403,7 @@
         },
         {
           "type": "paragraph",
-          "text": "If everyone who opens your file has Excel 365 or 2021, use XLOOKUP. If the file goes to people on older versions, INDEX MATCH is safer. Compare them in detail: VLOOKUP vs XLOOKUP (/excel/compare/vlookup-vs-xlookup), XLOOKUP vs INDEX MATCH (/excel/compare/xlookup-vs-index-match)."
+          "text": "If everyone who opens your file has Excel 365 or 2021, use XLOOKUP. If the file goes to people on older versions, INDEX MATCH is safer. Compare them in detail: [VLOOKUP vs XLOOKUP](/excel/compare/vlookup-vs-xlookup), [XLOOKUP vs INDEX MATCH](/excel/compare/xlookup-vs-index-match)."
         }
       ]
     },
@@ -424,8 +425,8 @@
               "ordered": false,
               "items": [
                 "The value really is not in the list. Add the if_not_found argument to handle this on purpose.",
-                "A stray space at the end of the value. Wrap the lookup value in TRIM (/excel/functions/trim).",
-                "Numbers stored as text on one side and real numbers on the other. See numbers stored as text (/excel/errors/numbers-stored-as-text).",
+                "A stray space at the end of the value. [Wrap the lookup value in TRIM](/excel/functions/trim).",
+                "Numbers stored as text on one side and real numbers on the other. [See numbers stored as text](/excel/how-to/numbers-stored-as-text).",
                 "A wildcard was used without match_mode 2."
               ]
             }
@@ -437,7 +438,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The lookup_array and return_array do not line up, for example F2:F8 with G2:G9. Make both ranges cover the same rows. See #VALUE! error (/excel/errors/value-error)."
+              "text": "The lookup_array and return_array do not line up, for example F2:F8 with G2:G9. Make both ranges cover the same rows. [See #VALUE! error](/excel/errors/value-error)."
             }
           ]
         },
@@ -447,7 +448,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "The result needs more cells than are free, usually because return_array has several columns and something is in the way. Clear the cells to the right or below the formula. See #SPILL! error (/excel/errors/spill-error)."
+              "text": "The result needs more cells than are free, usually because return_array has several columns and something is in the way. Clear the cells to the right or below the formula. [See #SPILL! error](/excel/errors/spill-error)."
             }
           ]
         },
@@ -457,7 +458,7 @@
           "blocks": [
             {
               "type": "paragraph",
-              "text": "Either a typo in the function name, or the file is open in a version of Excel that does not have XLOOKUP, such as Excel 2019. See #NAME? error (/excel/errors/name-error)."
+              "text": "Either a typo in the function name, or the file is open in a version of Excel that does not have XLOOKUP, such as Excel 2019. [See #NAME? error](/excel/errors/name-error)."
             }
           ]
         }
@@ -466,27 +467,39 @@
   ],
   "practice": {
     "heading": "Practice XLOOKUP (free)",
-    "intro": "The fastest way to learn XLOOKUP is to write it. Try these in the Gridwise practice grid. No account needed.",
+    "intro": "The fastest way to learn XLOOKUP is to write it. Try this in the Gridwise practice grid. No account needed.",
     "problems": [
       {
         "level": "Easy",
         "prompt": "Column A holds product IDs and F2:G8 holds the price list. Write the formula in B2 that returns the price for the ID in A2, then fill it down.",
-        "answer": "=XLOOKUP(A2,$F$2:$F$8,$G$2:$G$8)"
-      },
-      {
-        "level": "Medium",
-        "prompt": "Some IDs in column A are not in the price list. Show Not listed for those instead of an error.",
-        "answer": "=XLOOKUP(A2,$F$2:$F$8,$G$2:$G$8,\"Not listed\")"
-      },
-      {
-        "level": "Hard",
-        "prompt": "In this table the prices are in column F and the IDs are in column G. Return the price for the ID in A2.",
-        "answer": "=XLOOKUP(A2,$G$2:$G$8,$F$2:$F$8)"
+        "answer": "=XLOOKUP(A2,$F$2:$F$8,$G$2:$G$8)",
+        "initialCells": {
+          "A1": "Product ID",
+          "B1": "Price",
+          "A2": "P-103",
+          "F1": "Product ID",
+          "G1": "Price",
+          "F2": "P-101",
+          "G2": "4.50",
+          "F3": "P-102",
+          "G3": "12.00",
+          "F4": "P-103",
+          "G4": "7.25",
+          "F5": "P-104",
+          "G5": "19.99",
+          "F6": "P-105",
+          "G6": "3.10",
+          "F7": "P-106",
+          "G7": "8.75",
+          "F8": "P-107",
+          "G8": "15.00"
+        },
+        "targetCell": "B2",
+        "cols": 7,
+        "rows": 9
       }
     ],
-    "cta": "Unlock all XLOOKUP practice problems",
-    "cta_target": "lookups track",
-    "dev_note": "render the problem prompts as HTML text and lazy-load the interactive grid. Show the Excel 365 or 2021 badge near the practice section too."
+    "cta": "Unlock all XLOOKUP practice problems"
   },
   "faq": [
     {
@@ -499,7 +512,7 @@
     },
     {
       "question": "Can XLOOKUP return multiple values?",
-      "answer": "It can return several columns from the first matching row. It cannot return several matching rows. For that, use the FILTER function (/excel/functions/filter)."
+      "answer": "It can return several columns from the first matching row. It cannot return several matching rows. For that, [use the FILTER function](/excel/functions/filter)."
     },
     {
       "question": "Is XLOOKUP case-sensitive?",
@@ -507,18 +520,10 @@
     },
     {
       "question": "Should I still learn VLOOKUP?",
-      "answer": "Yes, because it is in millions of existing workbooks and works everywhere. But if your Excel supports it, XLOOKUP is the better formula to write today. See VLOOKUP (/excel/functions/vlookup)."
+      "answer": "Yes, because it is in millions of existing workbooks and works everywhere. But if your Excel supports it, XLOOKUP is the better formula to write today. [See VLOOKUP](/excel/functions/vlookup)."
     }
   ],
   "related_links": [
-    {
-      "label": "Previous lesson",
-      "url": "[previous lesson in the track]"
-    },
-    {
-      "label": "Next lesson",
-      "url": "[next lesson in the track]"
-    },
     {
       "label": "VLOOKUP function",
       "url": "/excel/functions/vlookup"
@@ -538,17 +543,13 @@
     {
       "label": "Absolute vs relative references",
       "url": "/excel/how-to/absolute-vs-relative-references"
-    },
-    {
-      "label": "Track hub: Learn Excel lookups",
-      "url": "/excel/tracks/lookups"
     }
   ],
-  "implementation_notes": [
-    "Use one H1 only. All tables and formulas should be HTML text, not images.",
-    "Add JSON-LD for BreadcrumbList, LearningResource, and FAQPage (the FAQ is visible on the page).",
-    "Check every formula and result in Excel 365 before publishing, including the 7.25 and B outputs and the two-way lookup.",
-    "Spin-off pages to build later, each linking back to this pillar: /excel/functions/xlookup-wildcards, /excel/how-to/xlookup-multiple-criteria, /excel/how-to/xlookup-return-multiple-columns, /excel/compare/xlookup-vs-index-match.",
-    "Replace the bracketed link placeholders once the linked pages exist, so you do not ship dead links."
-  ]
+  "published": true,
+  "cta": {
+    "label": "Unlock all XLOOKUP practice problems",
+    "lessonId": "L050",
+    "trackId": "05",
+    "trackLabel": "Browse all Module 05 lookups lessons"
+  }
 }
