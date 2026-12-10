@@ -1,0 +1,493 @@
+{
+  "page": {
+    "url": "gridwise.com/excel/compare/vlookup-vs-xlookup",
+    "title_tag": "VLOOKUP vs XLOOKUP: Which Should You Use? | Gridwise",
+    "title_tag_length": 51,
+    "meta_description": "VLOOKUP vs XLOOKUP compared side by side: differences, examples, and a clear verdict on which to use for your Excel version. Free practice included.",
+    "primary_keyword": "vlookup vs xlookup",
+    "secondary_keywords": [
+      "xlookup vs vlookup",
+      "difference between vlookup and xlookup",
+      "should i use xlookup instead of vlookup",
+      "convert vlookup to xlookup",
+      "xlookup better than vlookup"
+    ],
+    "target_length_words": 1500,
+    "h1": "VLOOKUP vs XLOOKUP: Which Should You Use?",
+    "badge": "XLOOKUP needs Excel 365, Excel 2021 or Excel for the web. VLOOKUP works in all versions",
+    "last_updated": "[date]"
+  },
+  "intro": "Use XLOOKUP if everyone who opens your file has Excel 365 or Excel 2021. It matches exactly by default, can return values from the left, does not break when you insert a column, and has a built-in message for no match. Use VLOOKUP when the file must work in Excel 2019 or earlier, because XLOOKUP will show a #NAME? error there.",
+  "sections": [
+    {
+      "id": "vlookup-vs-xlookup-at-a-glance",
+      "heading": "VLOOKUP vs XLOOKUP at a glance",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "",
+            "VLOOKUP",
+            "XLOOKUP"
+          ],
+          "rows": [
+            [
+              "Default match",
+              "Approximate (TRUE)",
+              "Exact"
+            ],
+            [
+              "Looks left of the lookup column",
+              "No",
+              "Yes"
+            ],
+            [
+              "Uses a column number",
+              "Yes, which can break",
+              "No, uses a return range"
+            ],
+            [
+              "Safe when columns are inserted",
+              "No",
+              "Yes"
+            ],
+            [
+              "Built-in message for no match",
+              "No, needs IFNA or IFERROR",
+              "Yes, the fourth argument"
+            ],
+            [
+              "Returns several columns at once",
+              "No",
+              "Yes, it spills"
+            ],
+            [
+              "Search from the bottom",
+              "No",
+              "Yes"
+            ],
+            [
+              "Looks across rows too",
+              "No, that needs HLOOKUP",
+              "Yes"
+            ],
+            [
+              "Wildcards",
+              "Work automatically with exact match",
+              "Need match_mode 2"
+            ],
+            [
+              "Needs a sorted table for approximate match",
+              "Yes",
+              "No"
+            ],
+            [
+              "Excel versions",
+              "All",
+              "365 and 2021+"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-same-lookup-in-both-formulas",
+      "heading": "The same lookup in both formulas",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Say you have a price list with the IDs in F2:F8 and the prices in G2:G8, and you want the price for the ID in A2."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Product ID",
+            "Price"
+          ],
+          "rows": [
+            [
+              "P-101",
+              "4.50"
+            ],
+            [
+              "P-102",
+              "12.00"
+            ],
+            [
+              "P-103",
+              "7.25"
+            ],
+            [
+              "P-104",
+              "19.99"
+            ],
+            [
+              "P-105",
+              "3.10"
+            ],
+            [
+              "P-106",
+              "8.75"
+            ],
+            [
+              "P-107",
+              "15.00"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "VLOOKUP:"
+        },
+        {
+          "type": "code",
+          "text": "=VLOOKUP(A2,$F$2:$G$8,2,FALSE)"
+        },
+        {
+          "type": "paragraph",
+          "text": "XLOOKUP:"
+        },
+        {
+          "type": "code",
+          "text": "=XLOOKUP(A2,$F$2:$F$8,$G$2:$G$8)"
+        },
+        {
+          "type": "paragraph",
+          "text": "For P-103, both return 7.25. The difference is in how they get there. VLOOKUP takes the whole table and a column number, and you must remember to add FALSE for an exact match. XLOOKUP takes the column to search and the column to return, and is exact unless you say otherwise."
+        },
+        {
+          "type": "paragraph",
+          "text": "Read each in full: VLOOKUP guide (/excel/functions/vlookup) and XLOOKUP guide (/excel/functions/xlookup)."
+        }
+      ]
+    },
+    {
+      "id": "differences-that-matter",
+      "heading": "Differences that matter",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "subsection",
+          "heading": "1. The default match type",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "If you leave out the last argument, VLOOKUP uses approximate match (TRUE). On unsorted data, that can return a wrong answer with no error at all. XLOOKUP is exact by default, so the safe behavior is the one you get without asking for it."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "2. Looking left",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "VLOOKUP can only return values from columns to the right of the lookup column. XLOOKUP has no such limit, because the search column and the return column are separate arguments. If the prices are in column F and the IDs in column G, =XLOOKUP(A2,G2:G8,F2:F8) works, while VLOOKUP would need a workaround such as INDEX MATCH (/excel/functions/index-match)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "3. Inserting or deleting columns",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "VLOOKUP stores the column as a number. If someone inserts a column between your lookup column and your answer column, the number now points to the wrong place, and the formula returns the wrong value with no error. XLOOKUP points at the return column itself, so it follows that column when the table changes."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "4. Handling a missing value",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "With VLOOKUP you wrap the formula to catch the #N/A:"
+            },
+            {
+              "type": "code",
+              "text": "=IFNA(VLOOKUP(A2,$F$2:$G$8,2,FALSE),\"Not listed\")"
+            },
+            {
+              "type": "paragraph",
+              "text": "XLOOKUP has the message built in as the fourth argument:"
+            },
+            {
+              "type": "code",
+              "text": "=XLOOKUP(A2,$F$2:$F$8,$G$2:$G$8,\"Not listed\")"
+            },
+            {
+              "type": "paragraph",
+              "text": "It is shorter, and it only reacts to a missing match, so it does not hide other kinds of errors by accident."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "5. Returning more than one column",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "VLOOKUP returns one column per formula. To get the price and the stock level you need two formulas. XLOOKUP can return a block of columns from one formula, spilling to the right: =XLOOKUP(A2,$F$2:$F$8,$G$2:$H$8)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "6. Approximate matches",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "For tiers such as grades, tax brackets, or commission rates, both work. The difference is that VLOOKUP needs the first column sorted from smallest to largest, while XLOOKUP does not."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "Score (min)",
+                "Grade"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "F"
+                ],
+                [
+                  "60",
+                  "D"
+                ],
+                [
+                  "70",
+                  "C"
+                ],
+                [
+                  "80",
+                  "B"
+                ],
+                [
+                  "90",
+                  "A"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "With this table in E2:F6:"
+            },
+            {
+              "type": "paragraph",
+              "text": "=VLOOKUP(85,$E$2:$F$6,2,TRUE) returns B."
+            },
+            {
+              "type": "paragraph",
+              "text": "=XLOOKUP(85,$E$2:$E$6,$F$2:$F$6,,-1) also returns B. The -1 means exact match or the next smaller value, and the two commas in a row skip the optional not-found argument."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "7. Finding the last match",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "If a value appears more than once, VLOOKUP returns the first one from the top and you cannot change that. XLOOKUP can search from the bottom with search_mode -1: =XLOOKUP(A2,F2:F8,G2:G8,,0,-1). This is handy for the latest entry in a list sorted by date."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "8. Wildcards",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "VLOOKUP accepts * and ? wildcards automatically when you use exact match. XLOOKUP needs match_mode 2 to turn them on, as in =XLOOKUP(\"P-1*\",F2:F8,G2:G8,,2). Without the 2, it looks for a literal asterisk. See XLOOKUP and wildcards (/excel/how-to/xlookup-wildcards)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "9. Rows as well as columns",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "VLOOKUP only searches down a column, which is why HLOOKUP exists for rows. XLOOKUP searches either way, so one function replaces both."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "when-vlookup-is-still-the-better-choice",
+      "heading": "When VLOOKUP is still the better choice",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "The file will be opened in Excel 2019 or earlier. XLOOKUP shows #NAME? there. VLOOKUP works everywhere.",
+            "You are working in an existing workbook full of VLOOKUPs. Matching the style the file already uses is often better than mixing both.",
+            "The lookup is simple and you know it will not change. A two-column list with an exact match is fine in VLOOKUP, as long as you type FALSE."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "If you need compatibility but also want to look left or survive inserted columns, use INDEX MATCH (/excel/functions/index-match), which works in every version. See also XLOOKUP vs INDEX MATCH (/excel/compare/xlookup-vs-index-match) and VLOOKUP vs INDEX MATCH (/excel/compare/vlookup-vs-index-match)."
+        }
+      ]
+    },
+    {
+      "id": "how-to-convert-vlookup-to-xlookup",
+      "heading": "How to convert VLOOKUP to XLOOKUP",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Take the VLOOKUP and split its table into two ranges:"
+        },
+        {
+          "type": "code",
+          "text": "=VLOOKUP(lookup_value, table, column_number, FALSE)"
+        },
+        {
+          "type": "paragraph",
+          "text": "becomes"
+        },
+        {
+          "type": "code",
+          "text": "=XLOOKUP(lookup_value, first_column_of_table, column_number_of_table)"
+        },
+        {
+          "type": "paragraph",
+          "text": "Step by step:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Keep the lookup value as it is.",
+            "Replace the table with only its first column. This is the search range.",
+            "Replace the column number with the range for that column. This is the return range.",
+            "Drop the FALSE, because XLOOKUP is exact by default.",
+            "If you wrapped the formula in IFNA or IFERROR only to show a message, move the message into the fourth argument.",
+            "If the VLOOKUP used TRUE, set match_mode to -1."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Example: =VLOOKUP(A2,$F$2:$G$8,2,FALSE) becomes =XLOOKUP(A2,$F$2:$F$8,$G$2:$G$8). Check the result against the old formula before you replace it everywhere."
+        }
+      ]
+    },
+    {
+      "id": "common-errors-when-switching",
+      "heading": "Common errors when switching",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "#NAME? The file is open in a version of Excel without XLOOKUP, or the name is misspelled. See #NAME? error (/excel/errors/name-error).",
+            "#VALUE! The search range and return range are different sizes. Make both cover the same rows. See #VALUE! error (/excel/errors/value-error).",
+            "#N/A The value is not in the list, often because of a stray space or a number stored as text. See #N/A error (/excel/errors/n-a-error).",
+            "#SPILL! You asked for several columns and something is blocking the cells to the right. See #SPILL! error (/excel/errors/spill-error)."
+          ]
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "heading": "Practice: VLOOKUP and XLOOKUP (free)",
+    "intro": "The fastest way to learn the difference is to convert formulas yourself. Try these in the Gridwise practice grid. No account needed.",
+    "problems": [
+      {
+        "level": "Easy",
+        "prompt": "Convert this to XLOOKUP: =VLOOKUP(A2,$F$2:$G$8,2,FALSE).",
+        "answer": "=XLOOKUP(A2,$F$2:$F$8,$G$2:$G$8)"
+      },
+      {
+        "level": "Medium",
+        "prompt": "Convert this to XLOOKUP and use the built-in message: =IFNA(VLOOKUP(A2,$F$2:$G$8,2,FALSE),\"Not listed\").",
+        "answer": "=XLOOKUP(A2,$F$2:$F$8,$G$2:$G$8,\"Not listed\")"
+      },
+      {
+        "level": "Hard",
+        "prompt": "The grade table is in E2:F6 and the score is in B2. Convert this to XLOOKUP: =VLOOKUP(B2,$E$2:$F$6,2,TRUE).",
+        "answer": "=XLOOKUP(B2,$E$2:$E$6,$F$2:$F$6,,-1)"
+      }
+    ],
+    "cta": "Unlock all lookup practice problems",
+    "cta_target": "lookups track",
+    "dev_note": "render the problem prompts as HTML text and lazy-load the interactive grid."
+  },
+  "faq": [
+    {
+      "question": "Is XLOOKUP better than VLOOKUP?",
+      "answer": "In most ways, yes. It matches exactly by default, can return values from the left, survives inserted columns, and has a built-in not-found message. The main reason to still use VLOOKUP is compatibility with older versions of Excel."
+    },
+    {
+      "question": "Is VLOOKUP going away?",
+      "answer": "VLOOKUP is still supported and works in every version of Excel, so existing workbooks that use it keep working. It is still worth learning because you will meet it in a lot of files."
+    },
+    {
+      "question": "Is XLOOKUP faster than VLOOKUP?",
+      "answer": "On everyday lists you will not notice a difference. On very large sorted tables, XLOOKUP's binary search modes can be faster, but choose between the two on flexibility and compatibility first."
+    },
+    {
+      "question": "Can XLOOKUP replace HLOOKUP too?",
+      "answer": "Yes. XLOOKUP searches rows as well as columns, so one function covers both VLOOKUP and HLOOKUP."
+    },
+    {
+      "question": "Why does XLOOKUP show #NAME? on another computer?",
+      "answer": "The other computer is probably using Excel 2019 or earlier, which does not have XLOOKUP. Use VLOOKUP or INDEX MATCH in files you share with those users."
+    },
+    {
+      "question": "Should I learn VLOOKUP or XLOOKUP first?",
+      "answer": "If your Excel has XLOOKUP, learn it first, because it is easier to get right. Learn VLOOKUP as well, so you can read and fix older workbooks."
+    }
+  ],
+  "related_links": [
+    {
+      "label": "VLOOKUP function",
+      "url": "/excel/functions/vlookup"
+    },
+    {
+      "label": "XLOOKUP function",
+      "url": "/excel/functions/xlookup"
+    },
+    {
+      "label": "INDEX MATCH",
+      "url": "/excel/functions/index-match"
+    },
+    {
+      "label": "XLOOKUP vs INDEX MATCH",
+      "url": "/excel/compare/xlookup-vs-index-match"
+    },
+    {
+      "label": "VLOOKUP vs INDEX MATCH",
+      "url": "/excel/compare/vlookup-vs-index-match"
+    },
+    {
+      "label": "IFNA function",
+      "url": "/excel/functions/ifna"
+    },
+    {
+      "label": "All comparisons: Excel function comparisons",
+      "url": "/excel/compare"
+    },
+    {
+      "label": "Track hub: Learn Excel lookups",
+      "url": "/excel/tracks/lookups"
+    }
+  ],
+  "implementation_notes": [
+    "Use one H1 only. Keep the verdict in the first 100 words and the at-a-glance table near the top, so the page can win featured snippets.",
+    "All tables and formulas should be HTML text, not images.",
+    "Add JSON-LD for BreadcrumbList (Home > Excel > Comparisons > VLOOKUP vs XLOOKUP), Article or LearningResource, and FAQPage (the FAQ is visible on the page).",
+    "Link both ways: from the VLOOKUP and XLOOKUP pages to this one, and from this page back to both, using descriptive anchor text such as \"VLOOKUP vs XLOOKUP\".",
+    "Check every formula and result in Excel 365 before publishing, including 7.25 and B.",
+    "Replace or remove the links to pages that are not live yet (/excel/compare/vlookup-vs-index-match, /excel/errors/n-a-error, /excel/functions/ifna, and the others) so you do not ship dead links."
+  ]
+}

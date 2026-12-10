@@ -1,0 +1,608 @@
+{
+  "page": {
+    "url": "gridwise.com/excel/functions/sort-sortby",
+    "title_tag": "SORT & SORTBY in Excel: Examples & Practice | Gridwise",
+    "title_tag_length": 54,
+    "meta_description": "Learn SORT and SORTBY in Excel: syntax, multi-level sorting, custom order, and fixes for common errors. Try free interactive practice problems.",
+    "primary_keyword": "sort function in excel",
+    "secondary_keywords": [
+      "sortby function excel",
+      "excel sort formula",
+      "sort multiple columns excel formula",
+      "sort descending formula excel",
+      "sort practice"
+    ],
+    "target_length_words": 1800,
+    "h1": "SORT and SORTBY in Excel: Syntax, Examples & Practice",
+    "badge": "Excel 365, Excel 2021 and Excel for the web only. Not available in Excel 2019 or earlier",
+    "last_updated": "[date]"
+  },
+  "intro": "SORT returns a range in sorted order. SORTBY does the same, but sorts by another range that you point to. The syntax is =SORT(array, [sort_index], [sort_order], [by_col]) and =SORTBY(array, by_array1, [sort_order1], [by_array2, sort_order2], ...). The results spill into the cells below the formula and update automatically when the source data changes.",
+  "sections": [
+    {
+      "id": "what-are-sort-and-sortby",
+      "heading": "What are SORT and SORTBY?",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Sort button on the Data tab rearranges your original data and has to be applied again each time the data changes. SORT and SORTBY work differently: they leave the source data alone and write a separate, live, sorted copy somewhere else. Add a row to the source, and the sorted list reorders itself."
+        },
+        {
+          "type": "paragraph",
+          "text": "Typical uses include a leaderboard ordered by score, a report with the biggest customers first, a sorted list of distinct items, and a table ordered by region and then by amount."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use SORT when you sort by a column inside the range you are returning. Use SORTBY when you sort by something else, such as a column you do not want to show, or a custom order."
+        }
+      ]
+    },
+    {
+      "id": "sort-syntax-explained",
+      "heading": "SORT syntax explained",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "code",
+          "text": "=SORT(array, [sort_index], [sort_order], [by_col])"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Argument",
+            "What it does",
+            "Example"
+          ],
+          "rows": [
+            [
+              "array",
+              "The range to sort and return",
+              "A2:C9"
+            ],
+            [
+              "sort_index",
+              "Optional. The number of the column inside the array to sort by. Default is 1",
+              "3"
+            ],
+            [
+              "sort_order",
+              "Optional. 1 for ascending (default), -1 for descending",
+              "-1"
+            ],
+            [
+              "by_col",
+              "Optional. FALSE (default) sorts rows. TRUE sorts columns",
+              "FALSE"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Tip: sort_index counts columns inside the array, not the worksheet. In A2:C9, column C is number 3, whatever its letter on the sheet."
+        }
+      ]
+    },
+    {
+      "id": "sort-example-step-by-step",
+      "heading": "SORT example: step by step",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Here is a small sales table in A1:C9. It is the same table used on the SUMIF and SUMIFS page (/excel/functions/sumif-sumifs)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Region",
+            "Product",
+            "Sales"
+          ],
+          "rows": [
+            [
+              "East",
+              "Pens",
+              "120"
+            ],
+            [
+              "East",
+              "Paper",
+              "300"
+            ],
+            [
+              "West",
+              "Pens",
+              "80"
+            ],
+            [
+              "East",
+              "Pens",
+              "150"
+            ],
+            [
+              "West",
+              "Paper",
+              "220"
+            ],
+            [
+              "North",
+              "Pens",
+              "95"
+            ],
+            [
+              "East",
+              "Paper",
+              "410"
+            ],
+            [
+              "West",
+              "Pens",
+              "60"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "To list every row with the biggest sales first, enter this in one cell, for example E2:"
+        },
+        {
+          "type": "code",
+          "text": "=SORT(A2:C9,3,-1)"
+        },
+        {
+          "type": "paragraph",
+          "text": "The parts:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "A2:C9 is the data to sort and return. All three columns come back.",
+            "3 means sort by the third column, which is Sales.",
+            "-1 means descending, so the largest comes first."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The result is a block of eight rows and three columns starting at E2. It begins with East Paper 410, then East Paper 300, West Paper 220, East Pens 150, and ends with West Pens 60. You typed one formula and Excel filled twenty-four cells. This is called a spill."
+        },
+        {
+          "type": "paragraph",
+          "text": "To sort A to Z instead, use =SORT(A2:C9,1) or just =SORT(A2:C9), because the defaults are the first column and ascending."
+        }
+      ]
+    },
+    {
+      "id": "sort-by-more-than-one-column",
+      "heading": "Sort by more than one column",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To sort by region first and then by sales within each region, give SORT two column numbers and two orders as array constants in curly braces:"
+        },
+        {
+          "type": "code",
+          "text": "=SORT(A2:C9,{1,3},{1,-1})"
+        },
+        {
+          "type": "paragraph",
+          "text": "This sorts by column 1 (Region) ascending, then by column 3 (Sales) descending. East comes first with 410, 300, 150, and 120, then North with 95, then West with 220, 80, and 60. The first number in each list belongs together, as does the second."
+        }
+      ]
+    },
+    {
+      "id": "sort-a-single-column",
+      "heading": "SORT a single column",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When the array is one column, you do not need sort_index:"
+        },
+        {
+          "type": "code",
+          "text": "=SORT(A2:A9)"
+        },
+        {
+          "type": "paragraph",
+          "text": "This returns the region names in alphabetical order, repeats included. To remove the repeats, wrap it around UNIQUE: =SORT(UNIQUE(A2:A9)) returns East, North, and West. See UNIQUE function (/excel/functions/unique)."
+        }
+      ]
+    },
+    {
+      "id": "sort-left-to-right",
+      "heading": "Sort left to right",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Set by_col to TRUE to sort columns instead of rows. If headings run across a row, this sorts them from left to right:"
+        },
+        {
+          "type": "code",
+          "text": "=SORT(A1:F1,,,TRUE)"
+        },
+        {
+          "type": "paragraph",
+          "text": "The three commas skip sort_index and sort_order and use their defaults."
+        }
+      ]
+    },
+    {
+      "id": "sortby-syntax-explained",
+      "heading": "SORTBY syntax explained",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "code",
+          "text": "=SORTBY(array, by_array1, [sort_order1], [by_array2, sort_order2], ...)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Argument",
+            "What it does",
+            "Example"
+          ],
+          "rows": [
+            [
+              "array",
+              "The range to return",
+              "A2:B9"
+            ],
+            [
+              "by_array1",
+              "The range to sort by. It must have the same number of rows as array",
+              "C2:C9"
+            ],
+            [
+              "sort_order1",
+              "Optional. 1 for ascending (default), -1 for descending",
+              "-1"
+            ],
+            [
+              "by_array2, sort_order2",
+              "Optional. More ranges and orders for tie-breaks",
+              "B2:B9, 1"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The big difference from SORT is that the sort range is a separate argument. It does not have to be inside the range you return."
+        }
+      ]
+    },
+    {
+      "id": "sortby-example-step-by-step",
+      "heading": "SORTBY example: step by step",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To return only the region and product, sorted by sales from largest to smallest, enter:"
+        },
+        {
+          "type": "code",
+          "text": "=SORTBY(A2:B9,C2:C9,-1)"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "A2:B9 is the data to return. Sales is not included.",
+            "C2:C9 is the column to sort by.",
+            "-1 means descending."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The result is two columns and eight rows. The first row is East Paper (410), then East Paper (300), and the last is West Pens (60). The sales figures are used to order the rows but do not appear in the output. SORT cannot do this, because it can only sort by a column it returns."
+        },
+        {
+          "type": "paragraph",
+          "text": "To sort by two things, add another pair. This puts regions in A to Z order, then the biggest sales first within each region:"
+        },
+        {
+          "type": "code",
+          "text": "=SORTBY(A2:C9,A2:A9,1,C2:C9,-1)"
+        }
+      ]
+    },
+    {
+      "id": "sort-in-a-custom-order",
+      "heading": "Sort in a custom order",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Not everything sorts well alphabetically. If you want North first, then East, then West, use MATCH to give each region a rank, and sort by that:"
+        },
+        {
+          "type": "code",
+          "text": "=SORTBY(A2:C9,MATCH(A2:A9,{\"North\",\"East\",\"West\"},0))"
+        },
+        {
+          "type": "paragraph",
+          "text": "MATCH turns each region into 1, 2, or 3 based on its position in the list, and SORTBY sorts by those numbers. This works for months, priorities, status levels, and any order that is not alphabetical. See MATCH function (/excel/functions/match)."
+        }
+      ]
+    },
+    {
+      "id": "show-the-top-3-rows",
+      "heading": "Show the top 3 rows",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Wrap SORT in TAKE to keep only the first few rows:"
+        },
+        {
+          "type": "code",
+          "text": "=TAKE(SORT(A2:C9,3,-1),3)"
+        },
+        {
+          "type": "paragraph",
+          "text": "This returns the three largest sales: East Paper 410, East Paper 300, and West Paper 220. TAKE is available in Microsoft 365 only, not in Excel 2021. In Excel 2021, use the LARGE function instead. See MIN, MAX, LARGE and SMALL (/excel/functions/large-small)."
+        }
+      ]
+    },
+    {
+      "id": "put-rows-in-random-order",
+      "heading": "Put rows in random order",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "SORTBY can shuffle a list by sorting on random numbers:"
+        },
+        {
+          "type": "code",
+          "text": "=SORTBY(A2:A9,RANDARRAY(ROWS(A2:A9)))"
+        },
+        {
+          "type": "paragraph",
+          "text": "The order changes every time the sheet recalculates. This is useful for drawing winners or mixing a quiz."
+        }
+      ]
+    },
+    {
+      "id": "sort-filtered-or-unique-results",
+      "heading": "Sort filtered or unique results",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "SORT and SORTBY work on the results of other dynamic array functions, which is where they are most useful."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "You want",
+            "Formula"
+          ],
+          "rows": [
+            [
+              "East rows, largest sales first",
+              "=SORT(FILTER(A2:C9,A2:A9=\"East\"),3,-1)"
+            ],
+            [
+              "A sorted list of distinct regions",
+              "=SORT(UNIQUE(A2:A9))"
+            ],
+            [
+              "Distinct products sold in the East, sorted",
+              "=SORT(UNIQUE(FILTER(B2:B9,A2:A9=\"East\")))"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "See FILTER function (/excel/functions/filter) and FILTER + SORT + UNIQUE together (/excel/how-to/filter-sort-unique)."
+        }
+      ]
+    },
+    {
+      "id": "sort-vs-sortby-vs-the-sort-button",
+      "heading": "SORT vs SORTBY vs the Sort button",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "",
+            "SORT",
+            "SORTBY",
+            "Data tab Sort"
+          ],
+          "rows": [
+            [
+              "Changes the source data",
+              "No",
+              "No",
+              "Yes"
+            ],
+            [
+              "Updates automatically",
+              "Yes",
+              "Yes",
+              "No, reapply when data changes"
+            ],
+            [
+              "Sort by a column you do not return",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Custom order",
+              "No",
+              "Yes, with MATCH",
+              "Yes, with custom lists"
+            ],
+            [
+              "Excel versions",
+              "365 and 2021+",
+              "365 and 2021+",
+              "All"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "If you only need to reorder a table once, the Sort button is quicker. If the sorted list feeds a report that must stay current, use SORT or SORTBY. See Sort & Filter basics (/excel/how-to/sort-and-filter-basics)."
+        }
+      ]
+    },
+    {
+      "id": "common-sort-and-sortby-errors-and-how-to-fix-them",
+      "heading": "Common SORT and SORTBY errors and how to fix them",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "subsection",
+          "heading": "#SPILL!",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Something is blocking the cells where the results want to go. Another value, a merged cell, or a table in the way will all cause it. Clear the cells below and to the right of the formula. See #SPILL! error (/excel/errors/spill-error)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "#VALUE!",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "In SORT, the sort_index is larger than the number of columns in the array, or the sort_order is something other than 1 or -1. In SORTBY, the sort range does not have the same number of rows as the array, for example A2:B9 with C2:C10. Make both cover the same rows. See #VALUE! error (/excel/errors/value-error)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "#NAME?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Either a typo in the function name, or the file is open in a version of Excel that does not have SORT, such as Excel 2019. See #NAME? error (/excel/errors/name-error)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "The wrong column is sorted",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "sort_index counts from the first column of the array, not from column A of the sheet. If the array starts in column B, column B is number 1."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "Numbers sort in the wrong order",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Numbers stored as text sort as text, so 100 comes before 20. Convert them to real numbers first. See numbers stored as text (/excel/errors/numbers-stored-as-text)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "heading": "Practice SORT and SORTBY (free)",
+    "intro": "The fastest way to learn SORT and SORTBY is to write them. Try these in the Gridwise practice grid. No account needed.",
+    "problems": [
+      {
+        "level": "Easy",
+        "prompt": "Column A holds names for rows 2 to 50. Return them in alphabetical order.",
+        "answer": "=SORT(A2:A50)"
+      },
+      {
+        "level": "Medium",
+        "prompt": "The table is in A2:D50 and column D holds the amount. Return every row with the largest amount first.",
+        "answer": "=SORT(A2:D50,4,-1)"
+      },
+      {
+        "level": "Hard",
+        "prompt": "Column B holds the region. Return the table sorted by region from A to Z, and by amount from largest to smallest within each region.",
+        "answer": "=SORTBY(A2:D50,B2:B50,1,D2:D50,-1)"
+      }
+    ],
+    "cta": "Unlock all SORT and SORTBY practice problems",
+    "cta_target": "dynamic filtering track",
+    "dev_note": "render the problem prompts as HTML text and lazy-load the interactive grid. Show the Excel 365 or 2021 badge near the practice section too."
+  },
+  "faq": [
+    {
+      "question": "Which Excel versions have SORT and SORTBY?",
+      "answer": "Excel 365, Excel 2021, and Excel for the web. They are not in Excel 2019, 2016, or earlier. In those versions the formula shows #NAME?."
+    },
+    {
+      "question": "What is the difference between SORT and SORTBY?",
+      "answer": "SORT sorts by a column number inside the range it returns. SORTBY sorts by a separate range, so you can sort by a column you do not show, or by a custom order. SORTBY is also easier to read when you sort by several columns."
+    },
+    {
+      "question": "How do I sort descending with a formula?",
+      "answer": "Set the sort order to -1. For example, =SORT(A2:C9,3,-1) sorts by the third column from largest to smallest."
+    },
+    {
+      "question": "How do I sort by multiple columns with a formula?",
+      "answer": "Use array constants in SORT, as in =SORT(A2:C9,{1,3},{1,-1}), or add more pairs to SORTBY, as in =SORTBY(A2:C9,A2:A9,1,C2:C9,-1)."
+    },
+    {
+      "question": "Does SORT change my original data?",
+      "answer": "No. The original range stays exactly as it is, and the sorted copy is a live formula result."
+    },
+    {
+      "question": "Is SORT case-sensitive?",
+      "answer": "No. SORT treats uppercase and lowercase text as the same when ordering."
+    }
+  ],
+  "related_links": [
+    {
+      "label": "Previous lesson",
+      "url": "[previous lesson in the track]"
+    },
+    {
+      "label": "Next lesson",
+      "url": "[next lesson in the track]"
+    },
+    {
+      "label": "FILTER function",
+      "url": "/excel/functions/filter"
+    },
+    {
+      "label": "UNIQUE function",
+      "url": "/excel/functions/unique"
+    },
+    {
+      "label": "FILTER + SORT + UNIQUE together",
+      "url": "/excel/how-to/filter-sort-unique"
+    },
+    {
+      "label": "Spill ranges and the # operator",
+      "url": "/excel/how-to/spill-ranges"
+    },
+    {
+      "label": "Sort & Filter basics",
+      "url": "/excel/how-to/sort-and-filter-basics"
+    },
+    {
+      "label": "Track hub: Learn Excel dynamic filtering",
+      "url": "/excel/tracks/dynamic-filtering"
+    }
+  ],
+  "implementation_notes": [
+    "Use one H1 only. All tables and formulas should be HTML text, not images.",
+    "Add JSON-LD for BreadcrumbList, LearningResource, and FAQPage (the FAQ is visible on the page).",
+    "Check every formula and result in Excel 365 before publishing, including the order of the sorted rows in the 8-row table, the multi-level sort, the custom-order SORTBY, and TAKE.",
+    "Spin-off pages to build later, each linking back to this pillar: /excel/how-to/sort-multiple-columns-formula, /excel/how-to/sort-custom-order, /excel/how-to/top-n-values, /excel/compare/sort-vs-sortby.",
+    "Replace the bracketed link placeholders once the linked pages exist, so you do not ship dead links."
+  ]
+}

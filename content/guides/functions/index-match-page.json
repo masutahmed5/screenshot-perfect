@@ -1,0 +1,629 @@
+{
+  "page": {
+    "url": "gridwise.com/excel/functions/index-match",
+    "title_tag": "INDEX MATCH in Excel: Syntax, Examples & Practice | Gridwise",
+    "title_tag_length": 60,
+    "meta_description": "Learn how to use INDEX MATCH in Excel with clear syntax, step-by-step examples, and fixes for common errors. Try free interactive practice problems.",
+    "primary_keyword": "index match in excel",
+    "secondary_keywords": [
+      "index match formula",
+      "index match example",
+      "how to use index match",
+      "index match vs vlookup",
+      "index match multiple criteria"
+    ],
+    "target_length_words": 1800,
+    "h1": "INDEX MATCH in Excel: Syntax, Examples & Practice",
+    "badge": "Works in all Excel versions",
+    "last_updated": "[date]"
+  },
+  "intro": "INDEX MATCH is a pair of functions that look up a value in a list and return a related value from another list. The syntax is =INDEX(return_range, MATCH(lookup_value, lookup_range, 0)). MATCH finds the position of the value, and INDEX returns the item at that position. It works in every version of Excel and can look in any direction.",
+  "sections": [
+    {
+      "id": "what-is-index-match",
+      "heading": "What is INDEX MATCH?",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "INDEX MATCH is not one function. It is two functions combined into a single formula, and the combination is the classic answer to VLOOKUP's biggest limits. It can return values from columns to the left of the lookup column, it does not break when someone inserts a column, and it works in older versions of Excel that do not have XLOOKUP."
+        },
+        {
+          "type": "paragraph",
+          "text": "Typical uses include pulling a price from a product ID, finding an employee's department, reading one cell out of a grid by row and column headings, and matching a score to a grade band."
+        }
+      ]
+    },
+    {
+      "id": "how-index-and-match-work-on-their-own",
+      "heading": "How INDEX and MATCH work on their own",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "It is easier to understand the pair once you know what each part does alone."
+        },
+        {
+          "type": "subsection",
+          "heading": "INDEX returns the item at a position",
+          "blocks": [
+            {
+              "type": "code",
+              "text": "=INDEX(array, row_num, [column_num])"
+            },
+            {
+              "type": "paragraph",
+              "text": "Given a range and a position, INDEX hands back the value there. If the prices sit in G2:G8, then =INDEX(G2:G8,3) returns the third price. For a range with several columns, add a column number: =INDEX(F2:G8,3,2) returns the cell in the third row and second column of that range."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "MATCH returns the position of a value",
+          "blocks": [
+            {
+              "type": "code",
+              "text": "=MATCH(lookup_value, lookup_array, [match_type])"
+            },
+            {
+              "type": "paragraph",
+              "text": "Given a value and a range, MATCH tells you where the value sits. If the IDs are in F2:F8 and the third one is P-103, then =MATCH(\"P-103\",F2:F8,0) returns 3."
+            },
+            {
+              "type": "table",
+              "headers": [
+                "match_type",
+                "What it does",
+                "When to use it"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "Finds an exact match",
+                  "IDs, names, codes. Use this most of the time"
+                ],
+                [
+                  "1",
+                  "Finds the largest value that is less than or equal to the lookup value. The list must be sorted ascending",
+                  "Grade bands, tax brackets, commission tiers"
+                ],
+                [
+                  "-1",
+                  "Finds the smallest value that is greater than or equal to the lookup value. The list must be sorted descending",
+                  "Rare"
+                ]
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Tip: if you leave out match_type, Excel uses 1 (approximate match). Type 0 every time you want an exact match."
+            },
+            {
+              "type": "paragraph",
+              "text": "See the individual lessons: INDEX function (/excel/functions/index) and MATCH function (/excel/functions/match)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "index-match-syntax-explained",
+      "heading": "INDEX MATCH syntax explained",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Put MATCH inside INDEX, as the row number:"
+        },
+        {
+          "type": "code",
+          "text": "=INDEX(return_range, MATCH(lookup_value, lookup_range, 0))"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Part",
+            "What it does",
+            "Example"
+          ],
+          "rows": [
+            [
+              "return_range",
+              "The column that holds the answer you want",
+              "$G$2:$G$8"
+            ],
+            [
+              "lookup_value",
+              "The value you are searching for",
+              "A2"
+            ],
+            [
+              "lookup_range",
+              "The column to search",
+              "$F$2:$F$8"
+            ],
+            [
+              "0",
+              "Requires an exact match",
+              "0"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The two ranges must start and end on the same rows. Otherwise the position that MATCH finds will point to the wrong row in INDEX."
+        }
+      ]
+    },
+    {
+      "id": "index-match-example-step-by-step",
+      "heading": "INDEX MATCH example: step by step",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Say you have an order list in columns A and B, and a price list in columns F and G."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Product ID",
+            "Price"
+          ],
+          "rows": [
+            [
+              "P-101",
+              "4.50"
+            ],
+            [
+              "P-102",
+              "12.00"
+            ],
+            [
+              "P-103",
+              "7.25"
+            ],
+            [
+              "P-104",
+              "19.99"
+            ],
+            [
+              "P-105",
+              "3.10"
+            ],
+            [
+              "P-106",
+              "8.75"
+            ],
+            [
+              "P-107",
+              "15.00"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The IDs sit in F2:F8 and the prices in G2:G8. In cell C2, where A2 holds P-103, enter:"
+        },
+        {
+          "type": "code",
+          "text": "=INDEX($G$2:$G$8,MATCH(A2,$F$2:$F$8,0))"
+        },
+        {
+          "type": "paragraph",
+          "text": "Excel works from the inside out:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "MATCH(A2,$F$2:$F$8,0) looks for P-103 in the ID column and returns 3, because it is the third item.",
+            "INDEX($G$2:$G$8,3) returns the third item in the price column."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The result is 7.25."
+        },
+        {
+          "type": "paragraph",
+          "text": "Now fill the formula down column C. The dollar signs lock both ranges so they do not shift as the formula moves, while A2 changes to A3, A4, and so on. If you are not sure why that works, read relative vs absolute references (/excel/how-to/absolute-vs-relative-references)."
+        }
+      ]
+    },
+    {
+      "id": "index-match-can-look-left",
+      "heading": "INDEX MATCH can look left",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "VLOOKUP can only return values from columns to the right of the lookup column. INDEX MATCH has no such limit, because the two ranges are separate arguments. If the prices are in column F and the IDs are in column G, this still works:"
+        },
+        {
+          "type": "code",
+          "text": "=INDEX($F$2:$F$8,MATCH(A2,$G$2:$G$8,0))"
+        },
+        {
+          "type": "paragraph",
+          "text": "It also keeps working when someone inserts a column in the table, because the formula points at whole ranges and not at a column number."
+        }
+      ]
+    },
+    {
+      "id": "two-way-lookup-with-index-match",
+      "heading": "Two-way lookup with INDEX MATCH",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "So far INDEX had only one column to read from. If you give INDEX a full grid, you can use one MATCH to pick the row and a second MATCH to pick the column. This is the formula to use when you have to read a value out of a table by both its row heading and its column heading."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Product",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "rows": [
+            [
+              "Pens",
+              "120",
+              "135",
+              "150",
+              "160"
+            ],
+            [
+              "Paper",
+              "300",
+              "280",
+              "310",
+              "295"
+            ],
+            [
+              "Ink",
+              "80",
+              "95",
+              "90",
+              "110"
+            ],
+            [
+              "Tape",
+              "45",
+              "50",
+              "55",
+              "60"
+            ],
+            [
+              "Glue",
+              "30",
+              "35",
+              "28",
+              "40"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Put the table in F1:J6, the product name in A2, and the quarter in B1. The formula is:"
+        },
+        {
+          "type": "code",
+          "text": "=INDEX(G2:J6,MATCH(A2,F2:F6,0),MATCH(B1,G1:J1,0))"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "MATCH(A2,F2:F6,0) finds the product's row. For Ink it returns 3.",
+            "MATCH(B1,G1:J1,0) finds the quarter's column. For Q3 it returns 3.",
+            "INDEX(G2:J6,3,3) returns the cell where that row and column meet."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The result is 90, the Ink figure for Q3. See two-way lookup with INDEX MATCH (/excel/how-to/index-match-two-way)."
+        }
+      ]
+    },
+    {
+      "id": "index-match-with-approximate-match",
+      "heading": "INDEX MATCH with approximate match",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use match_type 1 when you are matching a number to a band, such as a score to a grade."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Score (min)",
+            "Grade"
+          ],
+          "rows": [
+            [
+              "0",
+              "F"
+            ],
+            [
+              "60",
+              "D"
+            ],
+            [
+              "70",
+              "C"
+            ],
+            [
+              "80",
+              "B"
+            ],
+            [
+              "90",
+              "A"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "With this table in E2:F6, the formula =INDEX($F$2:$F$6,MATCH(85,$E$2:$E$6,1)) returns B, because 80 is the largest score band that does not go over 85."
+        },
+        {
+          "type": "paragraph",
+          "text": "Warning: approximate match only works when the lookup column is sorted in ascending order. On unsorted data, MATCH can return a wrong position with no error at all."
+        }
+      ]
+    },
+    {
+      "id": "index-match-with-multiple-criteria",
+      "heading": "INDEX MATCH with multiple criteria",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To look up a value that depends on two columns, multiply the conditions inside MATCH and search for 1:"
+        },
+        {
+          "type": "code",
+          "text": "=INDEX(C2:C20,MATCH(1,INDEX((A2:A20=F1)*(B2:B20=G1),0),0))"
+        },
+        {
+          "type": "paragraph",
+          "text": "The inner (A2:A20=F1)*(B2:B20=G1) gives 1 on rows where both conditions are true and 0 elsewhere. MATCH finds the first 1 and INDEX returns the value from that row. The extra INDEX wrapped around the test forces Excel to calculate it as an array, so you do not need to press Ctrl+Shift+Enter in older versions."
+        },
+        {
+          "type": "paragraph",
+          "text": "See INDEX MATCH with multiple criteria (/excel/how-to/index-match-multiple-criteria)."
+        }
+      ]
+    },
+    {
+      "id": "index-match-with-wildcards",
+      "heading": "INDEX MATCH with wildcards",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "With match_type 0, MATCH accepts * for any number of characters and ? for one. For example, =INDEX($G$2:$G$8,MATCH(\"P-1*\",$F$2:$F$8,0)) returns the price of the first ID that starts with P-1."
+        }
+      ]
+    },
+    {
+      "id": "index-match-vs-vlookup-vs-xlookup",
+      "heading": "INDEX MATCH vs VLOOKUP vs XLOOKUP",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "",
+            "VLOOKUP",
+            "INDEX MATCH",
+            "XLOOKUP"
+          ],
+          "rows": [
+            [
+              "Looks left",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Safe when columns are inserted",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            [
+              "Default match",
+              "Approximate",
+              "Approximate (use 0 for exact)",
+              "Exact"
+            ],
+            [
+              "Easy to read and write",
+              "Yes",
+              "Takes practice",
+              "Yes"
+            ],
+            [
+              "Excel versions",
+              "All",
+              "All",
+              "365 and 2021+"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "INDEX MATCH is more work to type than XLOOKUP, but it is the safest choice when a file will be opened on older versions of Excel. If everyone has Excel 365 or 2021, XLOOKUP is shorter and easier to read. Compare them in detail: VLOOKUP vs XLOOKUP (/excel/compare/vlookup-vs-xlookup), XLOOKUP vs INDEX MATCH (/excel/compare/xlookup-vs-index-match)."
+        }
+      ]
+    },
+    {
+      "id": "common-index-match-errors-and-how-to-fix-them",
+      "heading": "Common INDEX MATCH errors and how to fix them",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "subsection",
+          "heading": "#N/A",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "MATCH could not find the lookup value. The usual causes:"
+            },
+            {
+              "type": "list",
+              "ordered": false,
+              "items": [
+                "The value really is not in the list.",
+                "A stray space at the end of the value. Wrap the lookup value in TRIM (/excel/functions/trim): =INDEX($G$2:$G$8,MATCH(TRIM(A2),$F$2:$F$8,0)).",
+                "Numbers stored as text on one side and real numbers on the other. See numbers stored as text (/excel/errors/numbers-stored-as-text).",
+                "The last argument of MATCH was left out or set to 1 on an unsorted list."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "To show your own message instead, use IFNA, which only catches #N/A: =IFNA(INDEX($G$2:$G$8,MATCH(A2,$F$2:$F$8,0)),\"Not found\"). See IFNA function (/excel/functions/ifna)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "#REF!",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The row or column number is larger than the range INDEX was given. This happens when MATCH is searching a taller range than the one INDEX is returning from. Make the two ranges the same size. See #REF! error (/excel/errors/ref-error)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "#VALUE!",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The formula received the wrong kind of input, such as text where a number is expected, or a multi-cell range where a single value is needed. Check the arguments one by one with Formulas > Evaluate Formula. See #VALUE! error (/excel/errors/value-error)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "#NAME?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "A typo in a function name, such as INDX or MACTH. See #NAME? error (/excel/errors/name-error)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "A wrong result with no error",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The most dangerous case. Check that the return range and the lookup range start on the same row (both on row 2, for example) and that match_type is 0 for an exact lookup. If the ranges start on different rows, MATCH counts from one row and INDEX counts from another, and the answer is shifted."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "heading": "Practice INDEX MATCH (free)",
+    "intro": "The fastest way to learn INDEX MATCH is to write it. Try these in the Gridwise practice grid. No account needed.",
+    "problems": [
+      {
+        "level": "Easy",
+        "prompt": "Column A holds product IDs and F2:G8 holds the price list. Write the formula in B2 that returns the price for the ID in A2, then fill it down.",
+        "answer": "=INDEX($G$2:$G$8,MATCH(A2,$F$2:$F$8,0))"
+      },
+      {
+        "level": "Medium",
+        "prompt": "In this table the prices are in column F and the IDs are in column G. Return the price for the ID in A2.",
+        "answer": "=INDEX($F$2:$F$8,MATCH(A2,$G$2:$G$8,0))"
+      },
+      {
+        "level": "Hard",
+        "prompt": "The table is in F1:J6 with products in F2:F6 and quarters in G1:J1. Return the value for the product in A2 and the quarter in B1.",
+        "answer": "=INDEX(G2:J6,MATCH(A2,F2:F6,0),MATCH(B1,G1:J1,0))"
+      }
+    ],
+    "cta": "Unlock all INDEX MATCH practice problems",
+    "cta_target": "lookups track",
+    "dev_note": "render the problem prompts as HTML text and lazy-load the interactive grid."
+  },
+  "faq": [
+    {
+      "question": "Why use INDEX MATCH instead of VLOOKUP?",
+      "answer": "It can look left, it does not break when columns are inserted, and it defaults to nothing hard-coded. It also tends to calculate faster on very large tables. VLOOKUP is shorter to write, so it is fine for simple lookups where none of those issues apply."
+    },
+    {
+      "question": "Which Excel versions support INDEX MATCH?",
+      "answer": "All of them. INDEX and MATCH have been in Excel for decades, so the formula works in every version, on every platform."
+    },
+    {
+      "question": "What does the 0 in MATCH do?",
+      "answer": "It tells MATCH to find an exact match. Without it, MATCH assumes 1 and does an approximate match, which only gives the right answer on a sorted list."
+    },
+    {
+      "question": "Can INDEX MATCH return multiple values?",
+      "answer": "It returns one value, from the first match. To return every matching row, use the FILTER function (/excel/functions/filter) in Excel 365 or 2021."
+    },
+    {
+      "question": "Is INDEX MATCH case-sensitive?",
+      "answer": "No. MATCH treats uppercase and lowercase text as the same."
+    },
+    {
+      "question": "Should I learn INDEX MATCH or XLOOKUP?",
+      "answer": "If your Excel supports XLOOKUP and you share files only with people who have it, learn XLOOKUP first. Learn INDEX MATCH too: you will meet it in a lot of existing workbooks, and it is the version-proof option. See XLOOKUP function (/excel/functions/xlookup)."
+    }
+  ],
+  "related_links": [
+    {
+      "label": "Previous lesson",
+      "url": "[previous lesson in the track]"
+    },
+    {
+      "label": "Next lesson",
+      "url": "[next lesson in the track]"
+    },
+    {
+      "label": "VLOOKUP function",
+      "url": "/excel/functions/vlookup"
+    },
+    {
+      "label": "XLOOKUP function",
+      "url": "/excel/functions/xlookup"
+    },
+    {
+      "label": "IFNA function",
+      "url": "/excel/functions/ifna"
+    },
+    {
+      "label": "FILTER function",
+      "url": "/excel/functions/filter"
+    },
+    {
+      "label": "Absolute vs relative references",
+      "url": "/excel/how-to/absolute-vs-relative-references"
+    },
+    {
+      "label": "Track hub: Learn Excel lookups",
+      "url": "/excel/tracks/lookups"
+    }
+  ],
+  "implementation_notes": [
+    "Use one H1 only. All tables and formulas should be HTML text, not images.",
+    "Add JSON-LD for BreadcrumbList, LearningResource, and FAQPage (the FAQ is visible on the page).",
+    "Check every formula and result in a real worksheet before publishing, including 7.25, 90, and B, and the multiple-criteria formula.",
+    "Spin-off pages to build later, each linking back to this pillar: /excel/how-to/index-match-multiple-criteria, /excel/how-to/index-match-two-way, /excel/functions/match, /excel/functions/index.",
+    "Replace the bracketed link placeholders once the linked pages exist, so you do not ship dead links."
+  ]
+}

@@ -1,0 +1,482 @@
+{
+  "page": {
+    "url": "gridwise.com/excel/functions/unique",
+    "title_tag": "UNIQUE Function in Excel: Examples & Practice | Gridwise",
+    "title_tag_length": 56,
+    "meta_description": "Learn the UNIQUE function in Excel: syntax, distinct values, counting unique items, exactly-once mode, and fixes for common errors. Try free practice.",
+    "primary_keyword": "unique function in excel",
+    "secondary_keywords": [
+      "excel unique values",
+      "extract unique values excel",
+      "count unique values excel",
+      "unique with sort",
+      "unique practice"
+    ],
+    "target_length_words": 1700,
+    "h1": "UNIQUE Function in Excel: Syntax, Examples & Practice",
+    "badge": "Excel 365, Excel 2021 and Excel for the web only. Not available in Excel 2019 or earlier",
+    "last_updated": "[date]"
+  },
+  "intro": "UNIQUE returns the distinct values from a range, with the repeats removed. The syntax is =UNIQUE(array, [by_col], [exactly_once]). The results spill into the cells below the formula and update automatically when the source data changes.",
+  "sections": [
+    {
+      "id": "what-is-the-unique-function",
+      "heading": "What is the UNIQUE function?",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Remove Duplicates command on the Data tab deletes repeated rows from your data. UNIQUE works differently: it leaves the source data alone and writes a separate, live list of the distinct values somewhere else. When someone adds a new row to the source, a new distinct value appears in the list on its own."
+        },
+        {
+          "type": "paragraph",
+          "text": "Typical uses include listing every region or product in a data set, building a drop-down list that stays current, counting how many different customers you have, and finding the items that appear only once."
+        }
+      ]
+    },
+    {
+      "id": "unique-syntax-explained",
+      "heading": "UNIQUE syntax explained",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "code",
+          "text": "=UNIQUE(array, [by_col], [exactly_once])"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Argument",
+            "What it does",
+            "Example"
+          ],
+          "rows": [
+            [
+              "array",
+              "The range to pull distinct values from",
+              "A2:A9"
+            ],
+            [
+              "by_col",
+              "Optional. FALSE (default) compares rows. TRUE compares columns",
+              "FALSE"
+            ],
+            [
+              "exactly_once",
+              "Optional. FALSE (default) returns every distinct value. TRUE returns only values that appear exactly once",
+              "FALSE"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Tip: most of the time you only need the first argument."
+        }
+      ]
+    },
+    {
+      "id": "unique-example-step-by-step",
+      "heading": "UNIQUE example: step by step",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Here is a small sales table in A1:C9. It is the same table used on the SUMIF and SUMIFS page (/excel/functions/sumif-sumifs)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Region",
+            "Product",
+            "Sales"
+          ],
+          "rows": [
+            [
+              "East",
+              "Pens",
+              "120"
+            ],
+            [
+              "East",
+              "Paper",
+              "300"
+            ],
+            [
+              "West",
+              "Pens",
+              "80"
+            ],
+            [
+              "East",
+              "Pens",
+              "150"
+            ],
+            [
+              "West",
+              "Paper",
+              "220"
+            ],
+            [
+              "North",
+              "Pens",
+              "95"
+            ],
+            [
+              "East",
+              "Paper",
+              "410"
+            ],
+            [
+              "West",
+              "Pens",
+              "60"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "To list each region once, enter this in one cell, for example E2:"
+        },
+        {
+          "type": "code",
+          "text": "=UNIQUE(A2:A9)"
+        },
+        {
+          "type": "paragraph",
+          "text": "The result spills down three cells: East, West, and North. The values come back in the order they first appear in the data, not in alphabetical order. You typed one formula and Excel filled three cells. This is called a spill."
+        },
+        {
+          "type": "paragraph",
+          "text": "The same idea works on the product column. =UNIQUE(B2:B9) returns Pens and Paper."
+        }
+      ]
+    },
+    {
+      "id": "unique-on-more-than-one-column",
+      "heading": "UNIQUE on more than one column",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "When the array has several columns, UNIQUE compares whole rows and returns the distinct combinations:"
+        },
+        {
+          "type": "code",
+          "text": "=UNIQUE(A2:B9)"
+        },
+        {
+          "type": "paragraph",
+          "text": "This returns five rows: East Pens, East Paper, West Pens, West Paper, and North Pens. A row only counts as a repeat when every column matches. This is a quick way to see which region and product pairings exist in the data."
+        }
+      ]
+    },
+    {
+      "id": "return-values-that-appear-only-once",
+      "heading": "Return values that appear only once",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Set the third argument to TRUE to keep only the values that appear a single time:"
+        },
+        {
+          "type": "code",
+          "text": "=UNIQUE(A2:A9,,TRUE)"
+        },
+        {
+          "type": "paragraph",
+          "text": "East appears four times and West three, so the result is just North. The two commas in a row skip the optional by_col argument. This is handy for finding one-time customers, items that have never been repeated, or entries that are missing a partner."
+        }
+      ]
+    },
+    {
+      "id": "unique-across-columns",
+      "heading": "UNIQUE across columns",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "If your list runs across a row instead of down a column, set by_col to TRUE:"
+        },
+        {
+          "type": "code",
+          "text": "=UNIQUE(A1:F1,TRUE)"
+        },
+        {
+          "type": "paragraph",
+          "text": "This compares columns and returns the distinct values in a row, spilling to the right."
+        }
+      ]
+    },
+    {
+      "id": "sort-the-unique-values",
+      "heading": "Sort the unique values",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "UNIQUE keeps the order of first appearance. To put the list in order, wrap it in SORT:"
+        },
+        {
+          "type": "code",
+          "text": "=SORT(UNIQUE(A2:A9))"
+        },
+        {
+          "type": "paragraph",
+          "text": "This returns East, North, and West in alphabetical order. See SORT and SORTBY (/excel/functions/sort-sortby)."
+        }
+      ]
+    },
+    {
+      "id": "count-unique-values",
+      "heading": "Count unique values",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Wrap UNIQUE in ROWS or COUNTA to count how many distinct items there are:"
+        },
+        {
+          "type": "paragraph",
+          "text": "=ROWS(UNIQUE(A2:A9)) returns 3."
+        },
+        {
+          "type": "paragraph",
+          "text": "=COUNTA(UNIQUE(A2:A9)) also returns 3, but note that it counts a blank as an item if the range has empty cells."
+        },
+        {
+          "type": "paragraph",
+          "text": "If the range might have blanks, filter them out first: =ROWS(UNIQUE(FILTER(A2:A9,A2:A9<>\"\"))). See FILTER function (/excel/functions/filter)."
+        }
+      ]
+    },
+    {
+      "id": "use-unique-with-sumif-to-build-a-summary",
+      "heading": "Use UNIQUE with SUMIF to build a summary",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Put the distinct regions in E2 with =UNIQUE(A2:A9), then total each region next to it. In F2, enter:"
+        },
+        {
+          "type": "code",
+          "text": "=SUMIF(A2:A9,E2#,C2:C9)"
+        },
+        {
+          "type": "paragraph",
+          "text": "The hash after E2 refers to the whole spilled list, so the formula spills too: East 980, West 360, and North 95. When a new region appears in the data, both lists grow on their own. See SUMIF and SUMIFS (/excel/functions/sumif-sumifs) and spill ranges and the # operator (/excel/how-to/spill-ranges)."
+        }
+      ]
+    },
+    {
+      "id": "build-a-drop-down-list-from-unique",
+      "heading": "Build a drop-down list from UNIQUE",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Place =UNIQUE(A2:A9) in E2. Select the cell where you want the drop-down, open Data > Data Validation, choose List, and enter =E2# as the source. The drop-down now shows every distinct region and updates when the data does."
+        }
+      ]
+    },
+    {
+      "id": "what-unique-treats-as-a-repeat",
+      "heading": "What UNIQUE treats as a repeat",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "UNIQUE is not case-sensitive. East, east, and EAST count as the same value, and the first version it finds is the one returned.",
+            "An extra space makes a different value. \"East\" and \"East \" are two items. Clean the data with TRIM (/excel/functions/trim) first.",
+            "Empty cells in a single-column range come back as 0. Filter them out before using UNIQUE if that matters."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unique-vs-remove-duplicates-vs-advanced-filter",
+      "heading": "UNIQUE vs Remove Duplicates vs Advanced Filter",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "",
+            "UNIQUE function",
+            "Remove Duplicates",
+            "Advanced Filter (unique records)"
+          ],
+          "rows": [
+            [
+              "Changes the source data",
+              "No",
+              "Yes, deletes rows",
+              "No, copies to a new place"
+            ],
+            [
+              "Updates automatically",
+              "Yes",
+              "No",
+              "No"
+            ],
+            [
+              "Excel versions",
+              "365 and 2021+",
+              "All",
+              "All"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "If you only need to clean a list once, Remove Duplicates is quick. If the list feeds a report that must stay current, UNIQUE is the better tool. See remove duplicates (/excel/how-to/remove-duplicates)."
+        },
+        {
+          "type": "paragraph",
+          "text": "On an older version, you can count distinct values with =SUMPRODUCT(1/COUNTIF(A2:A9,A2:A9)). It works as long as the range has no blank cells."
+        }
+      ]
+    },
+    {
+      "id": "common-unique-errors-and-how-to-fix-them",
+      "heading": "Common UNIQUE errors and how to fix them",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "subsection",
+          "heading": "#SPILL!",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Something is blocking the cells where the results want to go. Another value, a merged cell, or a table in the way will all cause it. Clear the cells below and to the right of the formula. See #SPILL! error (/excel/errors/spill-error)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "#CALC!",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "UNIQUE found nothing to return, which can happen with exactly_once set to TRUE when every value repeats. Wrap the formula to show a message instead: =IFERROR(UNIQUE(A2:A9,,TRUE),\"None\"). See IFERROR function (/excel/functions/iferror)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "#NAME?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Either a typo in the function name, or the file is open in a version of Excel that does not have UNIQUE, such as Excel 2019. See #NAME? error (/excel/errors/name-error)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "The list has duplicates that look the same",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Usually a stray space or a non-breaking space in the data. Clean the text with TRIM (/excel/functions/trim) first: =UNIQUE(TRIM(A2:A9))."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "heading": "Practice UNIQUE (free)",
+    "intro": "The fastest way to learn UNIQUE is to write it. Try these in the Gridwise practice grid. No account needed.",
+    "problems": [
+      {
+        "level": "Easy",
+        "prompt": "Column A holds customer names for rows 2 to 50. List each customer once.",
+        "answer": "=UNIQUE(A2:A50)"
+      },
+      {
+        "level": "Medium",
+        "prompt": "Count how many different customers there are.",
+        "answer": "=ROWS(UNIQUE(A2:A50))"
+      },
+      {
+        "level": "Hard",
+        "prompt": "Column A holds the region and column B holds the product. Return a sorted list of the distinct products sold in the East region.",
+        "answer": "=SORT(UNIQUE(FILTER(B2:B50,A2:A50=\"East\")))"
+      }
+    ],
+    "cta": "Unlock all UNIQUE practice problems",
+    "cta_target": "dynamic filtering track",
+    "dev_note": "render the problem prompts as HTML text and lazy-load the interactive grid. Show the Excel 365 or 2021 badge near the practice section too."
+  },
+  "faq": [
+    {
+      "question": "Which Excel versions have the UNIQUE function?",
+      "answer": "Excel 365, Excel 2021, and Excel for the web. It is not in Excel 2019, 2016, or earlier. In those versions the formula shows #NAME?."
+    },
+    {
+      "question": "How do I get unique values in Excel without the UNIQUE function?",
+      "answer": "Use Data > Remove Duplicates on a copy of the list, or the Advanced Filter with the unique records only option. Both work in every version, but neither updates on its own."
+    },
+    {
+      "question": "How do I count unique values in Excel?",
+      "answer": "In Excel 365 or 2021, use =ROWS(UNIQUE(range)). In older versions, use =SUMPRODUCT(1/COUNTIF(range,range)) on a range with no blanks."
+    },
+    {
+      "question": "What is the difference between distinct and unique?",
+      "answer": "In UNIQUE, the default returns each distinct value once, even if it repeats in the data. Setting exactly_once to TRUE returns only the values that never repeat, which is what many people mean by unique."
+    },
+    {
+      "question": "Is UNIQUE case-sensitive?",
+      "answer": "No. UNIQUE treats uppercase and lowercase text as the same value."
+    },
+    {
+      "question": "Can UNIQUE return results from another sheet?",
+      "answer": "Yes. Put the sheet name before the range, for example =UNIQUE(Data!A2:A9). The formula can live on a different sheet from the data."
+    }
+  ],
+  "related_links": [
+    {
+      "label": "Previous lesson",
+      "url": "[previous lesson in the track]"
+    },
+    {
+      "label": "Next lesson",
+      "url": "[next lesson in the track]"
+    },
+    {
+      "label": "FILTER function",
+      "url": "/excel/functions/filter"
+    },
+    {
+      "label": "SORT and SORTBY",
+      "url": "/excel/functions/sort-sortby"
+    },
+    {
+      "label": "Remove duplicates",
+      "url": "/excel/how-to/remove-duplicates"
+    },
+    {
+      "label": "Spill ranges and the # operator",
+      "url": "/excel/how-to/spill-ranges"
+    },
+    {
+      "label": "COUNTIF and COUNTIFS",
+      "url": "/excel/functions/countif-countifs"
+    },
+    {
+      "label": "Track hub: Learn Excel dynamic filtering",
+      "url": "/excel/tracks/dynamic-filtering"
+    }
+  ],
+  "implementation_notes": [
+    "Use one H1 only. All tables and formulas should be HTML text, not images.",
+    "Add JSON-LD for BreadcrumbList, LearningResource, and FAQPage (the FAQ is visible on the page).",
+    "Check every formula and result in Excel 365 before publishing. The sample results (3 regions, 2 products, 5 region and product pairs, North only, and a SUMIF spill of 980, 360 and 95) are based on the 8-row table above.",
+    "Spin-off pages to build later, each linking back to this pillar: /excel/how-to/count-unique-values, /excel/how-to/extract-unique-values, /excel/how-to/dropdown-from-unique-list, /excel/how-to/unique-values-only-once.",
+    "Replace the bracketed link placeholders once the linked pages exist, so you do not ship dead links."
+  ]
+}
