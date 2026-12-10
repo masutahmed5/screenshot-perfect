@@ -1,20 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ExcelLayout } from "@/components/excel/ExcelChrome";
-import { SITE_URL, isPublished } from "@/data/excel-content";
+import { FUNCTION_GUIDE_CARDS as CARDS, SITE_URL, isPublished } from "@/data/excel-content";
 
 const TITLE = "Excel Functions: Syntax, Examples & Practice | Gridwise";
 const DESC = "Free guides to VLOOKUP, XLOOKUP, INDEX MATCH, SUMIFS, COUNTIFS, FILTER, UNIQUE and SORT with worked examples and interactive practice.";
-
-const CARDS = [
-  { slug: "vlookup", title: "VLOOKUP in Excel: Syntax, Examples & Practice", badge: "All Excel versions", desc: "Pull a price, name, or category from a table by matching the first column. Learn exact vs approximate match and how to fix #N/A." },
-  { slug: "xlookup", title: "XLOOKUP in Excel: Syntax, Examples & Practice", badge: "Excel 365 / 2021+", desc: "The modern lookup that matches exactly, looks left, and shows your own message when nothing is found. Includes wildcards and multiple criteria." },
-  { slug: "index-match", title: "INDEX MATCH in Excel: Syntax, Examples & Practice", badge: "All Excel versions", desc: "Combine two functions for a lookup that works in every version, looks in any direction, and reads a cell from a grid by row and column." },
-  { slug: "sumif-sumifs", title: "SUMIF and SUMIFS in Excel: Syntax, Examples & Practice", badge: "Excel 2007+", desc: "Total only the rows that meet your conditions, such as one region, one product, or sales above a limit. Covers wildcards, dates, and OR logic." },
-  { slug: "countif-countifs", title: "COUNTIF and COUNTIFS in Excel: Syntax, Examples & Practice", badge: "Excel 2007+", desc: "Count how many rows meet one or more conditions, find duplicates, and tell blank cells from non-blank ones." },
-  { slug: "filter", title: "FILTER Function in Excel: Syntax, Examples & Practice", badge: "Excel 365 / 2021+", desc: "Pull every matching row into a live list that updates itself. Learn AND and OR conditions, no-match messages, and combining with SORT." },
-  { slug: "unique", title: "UNIQUE Function in Excel: Syntax, Examples & Practice", badge: "Excel 365 / 2021+", desc: "List each value once, count distinct items, or find values that appear only once, without deleting anything from your data." },
-  { slug: "sort-sortby", title: "SORT and SORTBY in Excel: Syntax, Examples & Practice", badge: "Excel 365 / 2021+", desc: "Return your data in order with a formula, sort by several columns, use a custom order, and rank the top rows." },
-];
 
 export const Route = createFileRoute("/excel/functions/")({
   head: () => ({

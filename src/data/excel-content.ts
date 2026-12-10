@@ -1,5 +1,35 @@
 export type GuideCategory = "functions" | "errors" | "how-to" | "compare";
-export type ExcelVersion = "All Excel versions" | "Excel 365 / 2021+" | "Excel 2019+" | "Excel 2007+";
+export type ExcelVersion = "All Excel versions" | "Excel 365 / 2021+" | "Excel 2019+" | "Excel 2013+" | "Excel 2007+";
+
+export interface FunctionGuideCard {
+  slug: string;
+  title: string;
+  badge: ExcelVersion;
+  desc: string;
+}
+
+/** Curated hub copy stays separate from each guide's longer introductory prose. */
+export const FUNCTION_GUIDE_CARDS: FunctionGuideCard[] = [
+  { slug: "vlookup", title: "VLOOKUP in Excel: Syntax, Examples & Practice", badge: "All Excel versions", desc: "Pull a price, name, or category from a table by matching the first column. Learn exact vs approximate match and how to fix #N/A." },
+  { slug: "xlookup", title: "XLOOKUP in Excel: Syntax, Examples & Practice", badge: "Excel 365 / 2021+", desc: "The modern lookup that matches exactly, looks left, and shows your own message when nothing is found. Includes wildcards and multiple criteria." },
+  { slug: "index-match", title: "INDEX MATCH in Excel: Syntax, Examples & Practice", badge: "All Excel versions", desc: "Combine two functions for a lookup that works in every version, looks in any direction, and reads a cell from a grid by row and column. Use it as a flexible alternative to VLOOKUP without rearranging your data." },
+  { slug: "sumif-sumifs", title: "SUMIF and SUMIFS in Excel: Syntax, Examples & Practice", badge: "Excel 2007+", desc: "Total only the rows that meet your conditions, such as one region, one product, or sales above a limit. Covers wildcards, dates, and OR logic." },
+  { slug: "countif-countifs", title: "COUNTIF and COUNTIFS in Excel: Syntax, Examples & Practice", badge: "Excel 2007+", desc: "Count how many rows meet one or more conditions. Spot duplicates quickly and tell blank cells from non-blank ones." },
+  { slug: "filter", title: "FILTER Function in Excel: Syntax, Examples & Practice", badge: "Excel 365 / 2021+", desc: "Pull every matching row into a live list that updates itself. Learn AND and OR conditions, no-match messages, and combining with SORT." },
+  { slug: "unique", title: "UNIQUE Function in Excel: Syntax, Examples & Practice", badge: "Excel 365 / 2021+", desc: "List each value once, count distinct items, or find values that appear only once, without deleting anything from your data. Use it for dynamic dropdowns, summaries, and duplicate checks." },
+  { slug: "sort-sortby", title: "SORT and SORTBY in Excel: Syntax, Examples & Practice", badge: "Excel 365 / 2021+", desc: "Return your data in order with a formula, sort by several columns, use a custom order, and rank the top rows. Keep the original table unchanged while the sorted results update automatically." },
+];
+
+const IFNA_GUIDE_CARD: FunctionGuideCard = {
+  slug: "ifna",
+  title: "IFNA Function in Excel: Syntax, Examples & Practice",
+  badge: "Excel 2013+",
+  desc: "Replace only #N/A errors with a message or value you choose. Leave other errors visible so broken formulas remain easy to spot.",
+};
+
+export const FUNCTION_CARD_COPY: Record<string, FunctionGuideCard> = Object.fromEntries(
+  [...FUNCTION_GUIDE_CARDS, IFNA_GUIDE_CARD].map((card) => [card.slug, card]),
+);
 
 export interface PracticePrompt {
   difficulty: "Easy" | "Medium" | "Hard";
@@ -34,6 +64,8 @@ export interface ExcelGuideItem {
   metaDescription: string;
   excelVersion: ExcelVersion;
   intro: string;
+  /** Concise hub copy; the full introduction remains on the guide page. */
+  cardBlurb?: string;
   targetLessonId?: string;
   fastAnswer?: string;
   syntax?: { formula: string; args: Array<{ name: string; description: string }> };
@@ -308,7 +340,8 @@ export function normalizeGuide(path: string, raw: Partial<ExcelGuideItem>): Exce
     title, intro, h1, topic,
     metaTitle: raw.metaTitle ?? text(page.title_tag) ?? `${title} | Gridwise`,
     metaDescription: raw.metaDescription ?? text(page.meta_description) ?? intro,
-    excelVersion: derivedVersion(raw, page),
+    excelVersion: FUNCTION_CARD_COPY[slug]?.badge ?? derivedVersion(raw, page),
+    cardBlurb: raw.cardBlurb ?? text(page.card_blurb) ?? FUNCTION_CARD_COPY[slug]?.desc,
     sections,
     syntax: raw.syntax ?? derivedSyntax(sections),
     faqs: raw.faqs ?? (Array.isArray(source.faq) ? source.faq as ExcelGuideItem["faqs"] : undefined),

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ExcelLayout } from "@/components/excel/ExcelChrome";
 import { SafeExcelLink } from "@/components/excel/SafeExcelLink";
-import { CATEGORY_LABELS, SITE_URL, publishedGuides, type GuideCategory } from "@/data/excel-content";
+import { CATEGORY_LABELS, FUNCTION_CARD_COPY, SITE_URL, publishedGuides, type GuideCategory } from "@/data/excel-content";
 
 const TITLE = "Excel Guides: Functions, Errors & How-To | Gridwise";
 const DESC = "Free Excel guides with syntax, worked examples and interactive practice: lookup and summary functions, error fixes, how-to guides and comparisons.";
@@ -30,7 +30,16 @@ function Hub() {
       {ORDER.map((c) => { const items = publishedGuides(c); if (!items.length) return null; return (
         <section key={c} id={c} className="mt-12 scroll-mt-8">
           <h2 className="text-2xl font-semibold">{CATEGORY_LABELS[c]}</h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2">{items.map((g) => <li key={g.slug} className="rounded-xl bg-card p-4"><SafeExcelLink category={g.category} slug={g.slug} className="font-medium hover:text-primary">{g.title}</SafeExcelLink><p className="mt-1 text-sm text-muted-foreground">{g.intro}</p><span className="mt-2 inline-block text-xs text-muted-foreground">{g.excelVersion}</span></li>)}</ul>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">{items.map((g) => {
+            const card = g.category === "functions" ? FUNCTION_CARD_COPY[g.slug] : undefined;
+            return (
+              <li key={g.slug} className="rounded-xl border bg-card p-4">
+                <span className="inline-block rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground">{card?.badge ?? g.excelVersion}</span>
+                <h3 className="mt-2 font-medium"><SafeExcelLink category={g.category} slug={g.slug} className="hover:text-primary">{card?.title ?? g.title}</SafeExcelLink></h3>
+                <p className="mt-1 text-sm text-muted-foreground">{g.cardBlurb ?? g.intro}</p>
+              </li>
+            );
+          })}</ul>
         </section>); })}
     </ExcelLayout>
   );
