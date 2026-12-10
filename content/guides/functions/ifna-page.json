@@ -1,0 +1,500 @@
+{
+  "page": {
+    "url": "gridwise.com/excel/functions/ifna",
+    "title_tag": "IFNA Function in Excel: Examples & Practice | Gridwise",
+    "title_tag_length": 54,
+    "meta_description": "Learn the IFNA function in Excel: catch only #N/A errors, show custom messages for lookups, and see how it differs from IFERROR. Free practice included.",
+    "primary_keyword": "ifna function in excel",
+    "secondary_keywords": [
+      "ifna vs iferror",
+      "ifna vlookup",
+      "ifna example",
+      "excel handle #n/a error",
+      "ifna practice"
+    ],
+    "target_length_words": 1500,
+    "h1": "IFNA Function in Excel: Syntax, Examples & Practice",
+    "badge": "Excel 2013 and later, including 365",
+    "last_updated": "[date]"
+  },
+  "intro": "IFNA returns a value you choose when a formula results in #N/A, and returns the normal result otherwise. The syntax is =IFNA(value, value_if_na). It only catches #N/A, which is the error a lookup gives when it cannot find a value, so every other error still shows and you do not hide real mistakes by accident.",
+  "sections": [
+    {
+      "id": "what-is-ifna",
+      "heading": "What is IFNA?",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The #N/A error means a value is not available, and it is the most common result of a lookup that finds no match. That is often a perfectly correct answer, for example when a product ID is not in your price list. But a column full of #N/A is ugly and breaks any total that includes it."
+        },
+        {
+          "type": "paragraph",
+          "text": "IFNA lets you replace just that one error with something useful, such as the text Not found, a zero, or a blank. Unlike IFERROR, it leaves #REF!, #VALUE!, #DIV/0!, and #NAME? alone, so a typo or a broken reference still shows up instead of being hidden."
+        }
+      ]
+    },
+    {
+      "id": "ifna-syntax-explained",
+      "heading": "IFNA syntax explained",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "code",
+          "text": "=IFNA(value, value_if_na)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Argument",
+            "What it does",
+            "Example"
+          ],
+          "rows": [
+            [
+              "value",
+              "The formula to run. If it returns #N/A, the second argument is used",
+              "VLOOKUP(A2,$F$2:$G$8,2,FALSE)"
+            ],
+            [
+              "value_if_na",
+              "What to return when value is #N/A. Required",
+              "\"Not found\""
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Tip: both arguments are required. If you want a blank result, use two quotation marks with nothing between them: \"\"."
+        }
+      ]
+    },
+    {
+      "id": "ifna-example-step-by-step",
+      "heading": "IFNA example: step by step",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Say you have an order list in column A and a price list in columns F and G."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Product ID",
+            "Price"
+          ],
+          "rows": [
+            [
+              "P-101",
+              "4.50"
+            ],
+            [
+              "P-102",
+              "12.00"
+            ],
+            [
+              "P-103",
+              "7.25"
+            ],
+            [
+              "P-104",
+              "19.99"
+            ],
+            [
+              "P-105",
+              "3.10"
+            ],
+            [
+              "P-106",
+              "8.75"
+            ],
+            [
+              "P-107",
+              "15.00"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The price list sits in F2:G8. Without IFNA, a VLOOKUP for an ID that is not in the list, such as P-999, shows #N/A. Wrap it like this in B2:"
+        },
+        {
+          "type": "code",
+          "text": "=IFNA(VLOOKUP(A2,$F$2:$G$8,2,FALSE),\"Not found\")"
+        },
+        {
+          "type": "paragraph",
+          "text": "The parts:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "VLOOKUP(A2,$F$2:$G$8,2,FALSE) is the formula that might produce #N/A.",
+            "\"Not found\" is what to show if it does."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For P-103, the VLOOKUP works, so IFNA passes the result through and the cell shows 7.25. For P-999, the VLOOKUP gives #N/A, so IFNA replaces it and the cell shows Not found."
+        },
+        {
+          "type": "paragraph",
+          "text": "Fill the formula down. The dollar signs lock the price list so it does not shift. See absolute vs relative references (/excel/how-to/absolute-vs-relative-references) and VLOOKUP (/excel/functions/vlookup)."
+        }
+      ]
+    },
+    {
+      "id": "what-to-return-text-zero-or-blank",
+      "heading": "What to return: text, zero, or blank",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "You return",
+            "Formula ending",
+            "Best for"
+          ],
+          "rows": [
+            [
+              "Text",
+              "\"Not found\"",
+              "Lists that people read"
+            ],
+            [
+              "Zero",
+              "0",
+              "Columns that feed totals or calculations"
+            ],
+            [
+              "Blank",
+              "\"\"",
+              "A clean look, when nothing should show"
+            ],
+            [
+              "Another lookup",
+              "A second IFNA or lookup",
+              "Searching more than one list"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Be careful with text. If a later formula multiplies or adds the cell, the text will cause a #VALUE! error. For anything that feeds a calculation, return 0 instead."
+        }
+      ]
+    },
+    {
+      "id": "ifna-with-index-match",
+      "heading": "IFNA with INDEX MATCH",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "INDEX MATCH gives #N/A when MATCH finds nothing, so wrap the whole formula:"
+        },
+        {
+          "type": "code",
+          "text": "=IFNA(INDEX($G$2:$G$8,MATCH(A2,$F$2:$F$8,0)),\"Not found\")"
+        },
+        {
+          "type": "paragraph",
+          "text": "See INDEX MATCH (/excel/functions/index-match)."
+        }
+      ]
+    },
+    {
+      "id": "search-a-second-list-if-the-first-one-fails",
+      "heading": "Search a second list if the first one fails",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "IFNA can chain lookups. If the ID is not in the first list, try the second, and only then give up:"
+        },
+        {
+          "type": "code",
+          "text": "=IFNA(VLOOKUP(A2,$F$2:$G$8,2,FALSE),IFNA(VLOOKUP(A2,$J$2:$K$8,2,FALSE),\"Not found\"))"
+        },
+        {
+          "type": "paragraph",
+          "text": "The inner IFNA handles the second list. This is a clean way to look in a main price list and then an archive list."
+        }
+      ]
+    },
+    {
+      "id": "count-the-values-that-were-not-found",
+      "heading": "Count the values that were not found",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To count how many IDs in A2:A20 are missing from the price list, use ISNA with MATCH:"
+        },
+        {
+          "type": "code",
+          "text": "=SUMPRODUCT(--ISNA(MATCH(A2:A20,$F$2:$F$8,0)))"
+        },
+        {
+          "type": "paragraph",
+          "text": "MATCH gives #N/A for each missing ID, ISNA turns those into TRUE, and the double minus turns TRUE into 1 so SUMPRODUCT can add them up. It works in every version of Excel. See SUMPRODUCT (/excel/functions/sumproduct)."
+        }
+      ]
+    },
+    {
+      "id": "ifna-vs-iferror",
+      "heading": "IFNA vs IFERROR",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "",
+            "IFNA",
+            "IFERROR"
+          ],
+          "rows": [
+            [
+              "Catches",
+              "Only #N/A",
+              "Every error type"
+            ],
+            [
+              "Best for",
+              "Lookups where a missing value is expected",
+              "Cases where any error should show a fallback"
+            ],
+            [
+              "Risk",
+              "Low. Other errors still show",
+              "Higher. It can hide a typo, a broken reference, or a division by zero"
+            ],
+            [
+              "Excel versions",
+              "2013 and later",
+              "2007 and later"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Prefer IFNA for lookups. If you use IFERROR on a lookup and someone later deletes a column, the resulting #REF! is hidden too, and the sheet quietly shows the fallback for every row. Read the full comparison: IFERROR vs IFNA (/excel/compare/iferror-vs-ifna)."
+        }
+      ]
+    },
+    {
+      "id": "ifna-vs-if-with-isna",
+      "heading": "IFNA vs IF with ISNA",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before IFNA existed, people used IF with ISNA, which works in every version:"
+        },
+        {
+          "type": "code",
+          "text": "=IF(ISNA(VLOOKUP(A2,$F$2:$G$8,2,FALSE)),\"Not found\",VLOOKUP(A2,$F$2:$G$8,2,FALSE))"
+        },
+        {
+          "type": "paragraph",
+          "text": "It does the same job, but it repeats the lookup, so the formula is longer and calculates twice. IFNA is shorter and easier to read."
+        }
+      ]
+    },
+    {
+      "id": "ifna-and-xlookup",
+      "heading": "IFNA and XLOOKUP",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "XLOOKUP has a built-in fourth argument for a missing match, so you do not need IFNA around it:"
+        },
+        {
+          "type": "code",
+          "text": "=XLOOKUP(A2,$F$2:$F$8,$G$2:$G$8,\"Not found\")"
+        },
+        {
+          "type": "paragraph",
+          "text": "You can still use IFNA with XLOOKUP, for example to catch a #N/A that comes from somewhere else in the formula, but for the lookup itself the built-in argument is shorter. See XLOOKUP (/excel/functions/xlookup)."
+        }
+      ]
+    },
+    {
+      "id": "before-you-hide-a-n-a",
+      "heading": "Before you hide a #N/A",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A #N/A can be correct, or it can be a clue to a data problem. Check these before you cover it up:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "A stray space. \"P-103 \" does not match \"P-103\". Wrap the lookup value in TRIM (/excel/functions/trim).",
+            "Numbers stored as text. A number on one side and text on the other will not match. See numbers stored as text (/excel/errors/numbers-stored-as-text).",
+            "A real gap. The value genuinely is not in the list. In that case a message such as Not found is the right result."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "If you hide a #N/A that was caused by a stray space, the sheet will say Not found for items that are actually there. See #N/A error (/excel/errors/n-a-error)."
+        }
+      ]
+    },
+    {
+      "id": "common-ifna-problems-and-how-to-fix-them",
+      "heading": "Common IFNA problems and how to fix them",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "subsection",
+          "heading": "I still see an error",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "IFNA only catches #N/A. If you see #REF!, #VALUE!, #DIV/0!, or #NAME?, the problem is something else. Fix the cause, or use IFERROR if you genuinely want to catch every error type. See Excel errors (/excel/errors)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "#NAME?",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Either a typo in the function name, or the file is open in Excel 2010 or earlier, which does not have IFNA. See #NAME? error (/excel/errors/name-error)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "The wrong rows say Not found",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The lookup is failing on items that are in the list. Check for stray spaces, numbers stored as text, and an approximate match used by mistake. Make sure the last argument of VLOOKUP is FALSE."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "A later formula shows #VALUE!",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The fallback was text, and a formula downstream tried to use it as a number. Change the fallback to 0, or wrap the later formula so it skips the text."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "Excel says there are too few arguments",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "IFNA needs both arguments. For a blank fallback, write \"\" as the second one."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "heading": "Practice IFNA (free)",
+    "intro": "The fastest way to learn IFNA is to write it. Try these in the Gridwise practice grid. No account needed.",
+    "problems": [
+      {
+        "level": "Easy",
+        "prompt": "Column A holds product IDs and F2:G8 holds the price list. Show Not found when an ID is missing.",
+        "answer": "=IFNA(VLOOKUP(A2,$F$2:$G$8,2,FALSE),\"Not found\")"
+      },
+      {
+        "level": "Medium",
+        "prompt": "Use INDEX MATCH instead, and return 0 for a missing ID so the column can be totaled.",
+        "answer": "=IFNA(INDEX($G$2:$G$8,MATCH(A2,$F$2:$F$8,0)),0)"
+      },
+      {
+        "level": "Hard",
+        "prompt": "Count how many IDs in A2:A20 are not in the price list in F2:F8.",
+        "answer": "=SUMPRODUCT(--ISNA(MATCH(A2:A20,$F$2:$F$8,0)))"
+      }
+    ],
+    "cta": "Unlock all IFNA practice problems",
+    "cta_target": "error trapping track",
+    "dev_note": "render the problem prompts as HTML text and lazy-load the interactive grid."
+  },
+  "faq": [
+    {
+      "question": "What does the IFNA function do?",
+      "answer": "It checks a formula, and if the result is #N/A it returns a value you choose instead. If the formula returns anything else, including a different error, IFNA returns that result unchanged."
+    },
+    {
+      "question": "What is the difference between IFNA and IFERROR?",
+      "answer": "IFNA catches only #N/A. IFERROR catches every error type, which makes it easier to use but also able to hide real mistakes such as a typo or a broken reference."
+    },
+    {
+      "question": "Which Excel versions have IFNA?",
+      "answer": "Excel 2013 and later, including Excel 365 and Excel for the web. In Excel 2010 and earlier the formula shows #NAME?, and you can use IF with ISNA instead."
+    },
+    {
+      "question": "Can IFNA catch #VALUE! or #REF!?",
+      "answer": "No. It only catches #N/A. To catch other errors use IFERROR, but fix the cause where you can."
+    },
+    {
+      "question": "How do I make IFNA return a blank cell?",
+      "answer": "Use two quotation marks as the second argument, as in =IFNA(VLOOKUP(A2,$F$2:$G$8,2,FALSE),\"\"). The cell looks empty, though it technically holds empty text."
+    },
+    {
+      "question": "Do I need IFNA with XLOOKUP?",
+      "answer": "Usually not. XLOOKUP has a built-in not-found argument, which is shorter and does the same job for the lookup itself."
+    }
+  ],
+  "related_links": [
+    {
+      "label": "IFERROR function",
+      "url": "/excel/functions/iferror"
+    },
+    {
+      "label": "VLOOKUP function",
+      "url": "/excel/functions/vlookup"
+    },
+    {
+      "label": "XLOOKUP function",
+      "url": "/excel/functions/xlookup"
+    },
+    {
+      "label": "INDEX MATCH",
+      "url": "/excel/functions/index-match"
+    },
+    {
+      "label": "IFERROR vs IFNA",
+      "url": "/excel/compare/iferror-vs-ifna"
+    },
+    {
+      "label": "#N/A error",
+      "url": "/excel/errors/n-a-error"
+    },
+    {
+      "label": "Absolute vs relative references",
+      "url": "/excel/how-to/absolute-vs-relative-references"
+    },
+    {
+      "label": "Track hub: Learn Excel error trapping",
+      "url": "/excel/tracks/error-trapping"
+    }
+  ],
+  "implementation_notes": [
+    "Use one H1 only. All tables and formulas should be HTML text, not images.",
+    "Add JSON-LD for BreadcrumbList (Home > Excel > Functions > IFNA), LearningResource, and FAQPage (the FAQ is visible on the page).",
+    "Check every formula and result in a real worksheet before publishing, including 7.25, the Not found result for P-999, the second-list fallback, and the SUMPRODUCT count.",
+    "Link both ways between this page, the IFERROR page, and the IFERROR vs IFNA comparison, using descriptive anchor text.",
+    "Link to this page from the VLOOKUP, XLOOKUP, and INDEX MATCH pages, and from the #N/A error page, since they all point readers here.",
+    "Spin-off pages to build later, each linking back to this pillar: /excel/how-to/count-not-found-values, /excel/how-to/lookup-in-multiple-lists, /excel/compare/iferror-vs-ifna.",
+    "Replace or remove the links to pages that are not live yet (/excel/functions/iferror, /excel/errors/n-a-error, /excel/compare/iferror-vs-ifna, and the others) so you do not ship dead links."
+  ]
+}
