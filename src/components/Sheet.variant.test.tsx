@@ -3,6 +3,19 @@ import { describe, expect, it, vi } from "vitest";
 import { Sheet } from "./Sheet";
 
 describe("spreadsheet variants", () => {
+  it("preserves an explicitly supplied whole-range selection for worksheet naming", async () => {
+    const interaction=vi.fn();
+    const view=render(<Sheet cells={{}} onChange={()=>undefined} cols={8} rows={10} initialSelected="B2" initialRange="B2:B7" variant="practice" onInteraction={interaction}/>);
+    await waitFor(()=>expect(interaction).toHaveBeenLastCalledWith("B2","B2:B7"));
+    view.rerender(<Sheet cells={{}} onChange={()=>undefined} cols={8} rows={10} initialSelected="B1" initialRange="B1:D5" variant="practice" onInteraction={interaction}/>);
+    await waitFor(()=>expect(interaction).toHaveBeenLastCalledWith("B1","B1:D5"));
+  });
+  it("uses the actual selected range when dragging a worksheet-operation fill handle", () => {
+    const setData=vi.fn();
+    render(<Sheet cells={{A2:"1",A3:"2"}} onChange={()=>undefined} cols={8} rows={10} initialSelected="A2" initialRange="A2:A3" variant="practice" onFillHandle={()=>undefined}/>);
+    fireEvent.dragStart(screen.getByRole("button",{name:"Drag fill handle"}),{dataTransfer:{setData}});
+    expect(setData).toHaveBeenCalledWith("application/gridwise-fill","A2:A3");
+  });
   it("releases keyboard capture on two Escapes within 600ms",()=>{
     render(<Sheet cells={{}} onChange={()=>undefined} cols={8} rows={10} variant="practice" workspaceCapture />);
     const grid=screen.getByRole("grid"); fireEvent.focus(grid);

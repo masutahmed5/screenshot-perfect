@@ -10,7 +10,10 @@ type Props = {
   cols: number;
   rows: number;
   initialSelected?: string;
+  initialRange?: string;
   highlight?: string[];
+  cellAppearance?: Record<string, { display?: string; className?: string }>;
+  onFillHandle?: () => void;
   flash?: { cell: string; kind: "correct" | "wrong"; key: number } | null;
   onEnterCheck?: (cells?: CellMap) => void;
   enterChecks?: boolean;
@@ -73,7 +76,7 @@ export function cycleReference(formula: string, caret: number) {
   };
 }
 
-export function Sheet({ cells, onChange, cols, rows, initialSelected = "A1", highlight = [], flash, onEnterCheck, enterChecks, compact, ghost, scale, editableCells, variant = "standard", onInteraction, onShortcutKey, shortcutPractice, workspaceCapture, allowDoubleEscape = true, onKeys }: Props) {
+export function Sheet({ cells, onChange, cols, rows, initialSelected = "A1", initialRange, highlight = [], cellAppearance, onFillHandle, flash, onEnterCheck, enterChecks, compact, ghost, scale, editableCells, variant = "standard", onInteraction, onShortcutKey, shortcutPractice, workspaceCapture, allowDoubleEscape = true, onKeys }: Props) {
   const [captureOn, setCaptureOn] = useState(false);
   const sheetRoot = useRef<HTMLDivElement>(null);
   const releaseRef = useRef<HTMLButtonElement>(null);
@@ -81,7 +84,7 @@ export function Sheet({ cells, onChange, cols, rows, initialSelected = "A1", hig
   const recentKeys = useRef<string[]>([]);
   const releaseKeyboard = () => { setCaptureOn(false); releaseRef.current?.focus(); };
   const [sel, setSel] = useState(initialSelected);
-  const [selection, setSelection] = useState<Selection>(() => ({ anchor: parseCell(initialSelected), end: parseCell(initialSelected), kind: "cells" }));
+  const [selection, setSelection] = useState<Selection>(() => (initialRange ? readSelection(initialRange, cols, rows) : null) ?? ({ anchor: parseCell(initialSelected), end: parseCell(initialSelected), kind: "cells" }));
   const [selectionDrag, setSelectionDrag] = useState(false);
   const [lastKey, setLastKey] = useState("");
   const [goTo, setGoTo] = useState<string | null>(null);
@@ -100,7 +103,7 @@ export function Sheet({ cells, onChange, cols, rows, initialSelected = "A1", hig
   const activeInputRef = useRef<HTMLInputElement | null>(null);
   const wb = useMemo(() => new Workbook(cells), [cells]);
 
-  useEffect(() => { setSel(initialSelected); setSelection({ anchor: parseCell(initialSelected), end: parseCell(initialSelected), kind: "cells" }); }, [initialSelected]);
+  useEffect(() => { setSel(initialSelected); setSelection((initialRange ? readSelection(initialRange, cols, rows) : null) ?? { anchor: parseCell(initialSelected), end: parseCell(initialSelected), kind: "cells" }); }, [initialSelected, initialRange]);
   const range = selectionLabel(selection);
   const bounds = selectionBounds(selection, cols, rows);
   useEffect(() => { onInteraction?.(sel, range); }, [sel, range, onInteraction]);
@@ -439,6 +442,7 @@ export function Sheet({ cells, onChange, cols, rows, initialSelected = "A1", hig
                         inSelection && c === bounds.right && "border-r-2 border-r-primary",
                         inSelection && r === bounds.top && "border-t-2 border-t-primary",
                         inSelection && r === bounds.bottom && "border-b-2 border-b-primary",
+                        cellAppearance?.[a]?.className,
                         format?.bold && "font-bold", format?.italic && "italic", format?.underline && "underline", format?.strike && "line-through",
                         isSel && "relative outline outline-2 -outline-offset-2 outline-primary",
                         fl?.kind === "correct" && "animate-correct",
@@ -462,10 +466,10 @@ export function Sheet({ cells, onChange, cols, rows, initialSelected = "A1", hig
                       ) : ghostHere ? (
                         <span className={cn(ghost?.text.startsWith("=") ? "font-mono text-[13px]" : "tabular-nums font-medium text-primary")}>{ghost?.text}{ghost?.text.startsWith("=") && <span className="ml-px inline-block h-3.5 w-px translate-y-0.5 animate-pulse bg-foreground" />}</span>
                       ) : (
-                        format?.number === "currency" && typeof v === "number" ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(v) : format?.number === "percent" && typeof v === "number" ? `${(v * 100).toFixed(0)}%` : format?.number === "number" && typeof v === "number" ? v.toFixed(2) : format?.number === "date" && typeof v === "number" ? new Date(Date.UTC(1899, 11, 30) + v * 86400000).toLocaleDateString() : formatValue(v)
+                        cellAppearance?.[a]?.display ?? (format?.number === "currency" && typeof v === "number" ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(v) : format?.number === "percent" && typeof v === "number" ? `${(v * 100).toFixed(0)}%` : format?.number === "number" && typeof v === "number" ? v.toFixed(2) : format?.number === "date" && typeof v === "number" ? new Date(Date.UTC(1899, 11, 30) + v * 86400000).toLocaleDateString() : formatValue(v))
                       )}
                       {isSel && !editing && (
-                        <span aria-hidden className="pointer-events-none absolute -bottom-[3px] -right-[3px] z-10 size-1.5 bg-primary ring-1 ring-card" />
+                        onFillHandle ? <Button draggable aria-label="Drag fill handle" title="Drag to the last cell; double-click to fill beside adjacent data" onMouseDown={event=>event.stopPropagation()} onDragStart={event=>event.dataTransfer.setData("application/gridwise-fill",range)} onDoubleClick={event=>{event.stopPropagation();onFillHandle();}} className="absolute -bottom-[3px] -right-[3px] z-10 size-2 min-w-0 rounded-none bg-primary p-0 ring-1 ring-card" /> : <span aria-hidden className="pointer-events-none absolute -bottom-[3px] -right-[3px] z-10 size-1.5 bg-primary ring-1 ring-card" />
                       )}
                     </td>
                   );

@@ -17,6 +17,9 @@ import { KeycapCombo, SegmentedControl, type ShortcutPlatform } from "./lesson-p
 import { allowsDoubleEscape, shortcutChecklist } from "@/lib/lesson-player-presentation";
 import { checkIntroSheetStep, isIntroSheetStep } from "@/lib/intro-sheet";
 
+import { checkWorksheetOperation, isWorksheetOperation, type OperationState } from "@/lib/worksheet-operations";
+import { WorksheetOperations } from "./lesson-player/WorksheetOperations";
+
 type Props = { lesson: LessonContent; legacyLesson?: Lesson };
 type InteractionAnswers = Record<string, unknown>;
 
@@ -357,6 +360,7 @@ export function ContentLessonPlayer({ lesson, legacyLesson }: Props) {
   const targetCells = [...new Set([...step.target_cells, ...validationTargets])];
   const sheetStep = isSpreadsheetStep(step);
   const introSheetStep = isIntroSheetStep(lesson.id, step);
+  const operationStep = isWorksheetOperation(lesson.id, step);
   const size = useMemo(() => dimensions({ ...step, target_cells: targetCells }, cells), [step, cells, targetCells.join("|")]);
   const unavailableFunctions = missingEngineFunctions(step);
   const supported = sheetStep && unavailableFunctions.length === 0;
@@ -409,6 +413,8 @@ export function ContentLessonPlayer({ lesson, legacyLesson }: Props) {
     if (legacyStep) {
       const legacyResult = checkStep(legacyStep, submittedCells);
       checked = { status: legacyResult.ok ? "correct" : "incorrect", feedbackKey: legacyResult.ok ? "correct" : "legacy-check", message: legacyResult.ok ? legacyResult.message : [legacyResult.message, legacyResult.diagnosis].filter(Boolean).join(" ") };
+    } else if (operationStep && interaction.workspace) {
+      checked = checkWorksheetOperation(step, interaction.workspace as OperationState);
     } else if (introSheetStep) {
       checked = checkIntroSheetStep(step, submittedCells, sheetInteraction.current.range);
     } else if (sheetStep) {
@@ -522,10 +528,10 @@ export function ContentLessonPlayer({ lesson, legacyLesson }: Props) {
       {hintsUsed>0 && <div className="lp-hints">{hintsUsed>1 && <details><summary>Previous hints</summary>{step.hints.slice(0,hintsUsed-1).map((h,i)=><p key={i}><ShortcutText text={h} platform={platform}/></p>)}</details>}<p><strong>Hint {hintsUsed}:</strong> <ShortcutText text={step.hints[hintsUsed-1] ?? ""} platform={platform}/></p></div>}
       {!!unavailableFunctions.length && <p className="lp-feedback lp-feedback-error">Preview mode: {unavailableFunctions.join(", ")} is not supported yet.</p>}
       <p className="lp-keyboard-notice">Shortcut practice works best with a physical keyboard.</p>
-      {step.workbook.sheets.length>1 && <SegmentedControl label="Workbook sheets" value={activeSheet.name} onValueChange={setSelectedSheet} options={step.workbook.sheets.map(s=>({value:s.name,label:s.name}))}/>}
+      {step.workbook.sheets.length>1 && !operationStep && <SegmentedControl label="Workbook sheets" value={activeSheet.name} onValueChange={setSelectedSheet} options={step.workbook.sheets.map(s=>({value:s.name,label:s.name}))}/>}
       {step.type==="mcq" && step.validation.mode==="mcq" && <fieldset className="lp-choice-list"><legend>Choose one answer</legend>{step.validation.choices.map(choice=><label key={choice.id}><input type="radio" name={step.id} checked={interaction.choice===choice.id} onChange={()=>setInteractionAnswers(current=>({...current,[step.id]:{choice:choice.id}}))}/>{choice.label}</label>)}</fieldset>}
-      {isMenuActionStep(step) && !introSheetStep && step.validation.mode==="state" && <MenuActionControl key={`${step.id}:${resetKey}`} step={step} expected={step.validation.expect} answers={interaction} onChange={(key,value)=>setInteractionAnswers(current=>({...current,[step.id]:{...(current[step.id]??{}),[key]:value}}))}/>}
-      <div className="lp-live-sheet">{step.type==="shortcut" && step.validation.mode==="shortcut" ? <ShortcutControl key={`${step.id}:${platform}:${resetKey}`} accepted={step.validation.accepted_sequences[platform]} onChange={sequence=>setInteractionAnswers(current=>({...current,[step.id]:{...(current[step.id]??{}),sequence}}))} cells={cells} onCellsChange={updateCells} cols={size.cols} rows={size.rows} startCell={step.validation.start_cell} onInteraction={(active,range)=>{sheetInteraction.current={active,range};}} platform={platform} onKeys={setKeys} allowEscape={allowsDoubleEscape(step,platform)} flash={flash}/> : <Sheet key={`${step.id}:${activeSheet.name}:${resetKey}`} cells={cells} onChange={sheetStep || introSheetStep?updateCells:()=>undefined} cols={size.cols} rows={size.rows} initialSelected={introSheetStep?"A1":targetCells[0] ?? "A1"} {...(introSheetStep?{onInteraction:onIntroInteraction}:{editableCells:sheetStep?targetCells:[]})} highlight={targetCells} flash={flash} variant="practice" scale={1} onEnterCheck={submit} enterChecks workspaceCapture onKeys={setKeys}/> }</div>
+      {isMenuActionStep(step) && !introSheetStep && !operationStep && step.validation.mode==="state" && <MenuActionControl key={`${step.id}:${resetKey}`} step={step} expected={step.validation.expect} answers={interaction} onChange={(key,value)=>setInteractionAnswers(current=>({...current,[step.id]:{...(current[step.id]??{}),[key]:value}}))}/>}
+      <div className="lp-live-sheet">{operationStep ? <WorksheetOperations key={`${step.id}:${resetKey}`} step={step} onChange={workspace=>{setInteractionAnswers(current=>({...current,[step.id]:{workspace}}));setResult(current=>current?.status==="correct"?current:null);}}/> : step.type==="shortcut" && step.validation.mode==="shortcut" ? <ShortcutControl key={`${step.id}:${platform}:${resetKey}`} accepted={step.validation.accepted_sequences[platform]} onChange={sequence=>setInteractionAnswers(current=>({...current,[step.id]:{...(current[step.id]??{}),sequence}}))} cells={cells} onCellsChange={updateCells} cols={size.cols} rows={size.rows} startCell={step.validation.start_cell} onInteraction={(active,range)=>{sheetInteraction.current={active,range};}} platform={platform} onKeys={setKeys} allowEscape={allowsDoubleEscape(step,platform)} flash={flash}/> : <Sheet key={`${step.id}:${activeSheet.name}:${resetKey}`} cells={cells} onChange={sheetStep || introSheetStep?updateCells:()=>undefined} cols={size.cols} rows={size.rows} initialSelected={introSheetStep?"A1":targetCells[0] ?? "A1"} {...(introSheetStep?{onInteraction:onIntroInteraction}:{editableCells:sheetStep?targetCells:[]})} highlight={targetCells} flash={flash} variant="practice" scale={1} onEnterCheck={submit} enterChecks workspaceCapture onKeys={setKeys}/> }</div>
       <div className="lp-keys-strip" role="status" aria-live="polite"><span>Keys pressed</span><div>{keys.slice(-4).map((key,i)=><KeycapCombo key={`${key}-${i}`} keys={key.split("+")} platform={platform}/>)}</div><Button variant="ghost" size="sm" onClick={()=>setKeys([])} disabled={!keys.length}>Clear</Button></div>
       <div className="lp-feedback-slot" aria-live="polite" aria-atomic="true">{result && <div className={`lp-feedback ${result.status==="correct"?"lp-feedback-success":"lp-feedback-error"}`}>{result.status==="correct"?<Check aria-hidden/>:<AlertCircle aria-hidden/>}<div><strong>{result.status==="correct"?"Correct":null}</strong><p><ShortcutText text={result.message} platform={platform}/></p></div></div>}</div>
     </div>

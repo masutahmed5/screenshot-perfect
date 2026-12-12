@@ -76,3 +76,20 @@
 - [x] Replace Hard practice with the supplied SUMIFS wildcard formula; clean metadata, notes and related links; retain the combined slug.
 - [x] Render inline guide references safely and accept the explicit L082 CTA without changing lesson behavior.
 - [x] Verify reference answers, safe links, page metadata, hub/sitemap and desktop/mobile practice in the browser — 14 tests pass; Hard returns 980 and Correct; CTA opens SUMIFS Function; no raw paths, runtime errors or mobile overflow; VLOOKUP remains available.
+
+## Sequential worksheet-operation repairs
+- [x] L013: worksheet tabs, add and rename.
+- [x] L016: Paste Special.
+- [x] L017: fill-series steps 3–5; preserve shortcuts.
+- [x] L019: named-range steps 1, 3 and 5.
+- [x] L025 and L029: AutoSum menu steps.
+- [x] L071: Text to Columns and Flash Fill.
+- [x] L089 and L090: PivotTable fields.
+- [x] L094: duplicate removal.
+- [x] L095: conditional formatting.
+- [x] L097: formula display and evaluation menu steps.
+- [x] L098: tracing arrows.
+- [x] L107: data validation.
+- [x] Verify repaired operations sequentially in the live player and run regression tests — all 56 requested tasks show Correct and save successful attempts in desktop browser checks; 112 task and regression tests pass; current build is clean.
+
+Scope checked: practice entry and the structured player, the L001 intro adapter, legacy Player/checkStep, read-only LearnPane examples, landing Sheet, and guide MiniPracticeWidget. Only the listed menu-action steps receive the new workspace; default Sheet controls, other graders, permissions, settings and authored example data remain unchanged.

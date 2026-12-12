@@ -27,3 +27,5 @@
 - Render authored inline guide links through GuideProse and SafeExcelLink, not raw HTML or arbitrary anchors, so unpublished destinations remain readable text.
 - Guide CTAs without an existing lesson target open the available lesson catalog; never invent lesson IDs or link to empty modules, to avoid dead practice destinations.
 - Scope introductory worksheet-state controls and grading to L001 through the intro-sheet adapter; retain all other menu, shortcut and formula graders to avoid changing unrelated lessons.
+- Route only the explicitly repaired menu-action lessons through the worksheet-operations workspace; grade actual workbook cells and operation settings, preserve canonical expectations, and leave all other lesson types and graders unchanged.
+- Optional Sheet appearance, initial ranges and fill handles are supplied exclusively by worksheet-operations; keep default spreadsheet display, selection and keyboard behavior unchanged.
