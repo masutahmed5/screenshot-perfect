@@ -90,6 +90,6 @@
 - [x] L097: formula display and evaluation menu steps.
 - [x] L098: tracing arrows.
 - [x] L107: data validation.
-- [x] Verify repaired operations sequentially in the live player and run regression tests — all 56 requested tasks show Correct and save successful attempts in desktop browser checks; 112 task and regression tests pass; current build is clean.
+- [x] Verify repaired operations sequentially in the live player and run regression tests — all 56 requested tasks show Correct and save successful attempts in desktop browser checks; 112 task and regression tests pass; phone checks pass for worksheet tabs, conditional formatting and data validation after correcting an operation-only overlap; current build is clean.
 
 Scope checked: practice entry and the structured player, the L001 intro adapter, legacy Player/checkStep, read-only LearnPane examples, landing Sheet, and guide MiniPracticeWidget. Only the listed menu-action steps receive the new workspace; default Sheet controls, other graders, permissions, settings and authored example data remain unchanged.

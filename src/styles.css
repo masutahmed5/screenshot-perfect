@@ -515,6 +515,7 @@
 .lp-hints summary { cursor: pointer; }
 .lp-hints p + p { margin-top: 8px; }
 .lp-live-sheet { flex: 1; min-height: 440px; margin-top: 8px; }
+.lp-live-sheet[data-worksheet-operations="true"] { flex: 0 0 auto; min-height: 0; }
 .lp-live-sheet .gw-sheet-practice { --primary: var(--lp-accent); --row-height: 32px; --font-size-grid: 14px; --font-size-header: 12px; border-radius: 8px; }
 .lp-live-sheet td.animate-shake { outline: 2px solid var(--lp-danger); outline-offset: -2px; }
 .lp-live-sheet td.animate-correct { animation: lp-cell-success 600ms ease-out; }
