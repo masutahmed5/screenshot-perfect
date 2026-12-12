@@ -1,0 +1,458 @@
+{
+  "page": {
+    "url": "gridwise.com/excel/errors/numbers-stored-as-text",
+    "title_tag": "Numbers Stored as Text in Excel: How to Fix It | Gridwise",
+    "title_tag_length": 57,
+    "meta_description": "Fix numbers stored as text in Excel: spot the green triangle, convert with one click, Text to Columns, VALUE, or Paste Special, and stop SUM returning 0.",
+    "primary_keyword": "numbers stored as text excel",
+    "secondary_keywords": [
+      "convert text to number excel",
+      "excel number stored as text fix",
+      "sum not working text numbers",
+      "green triangle excel",
+      "value function excel"
+    ],
+    "target_length_words": 1700,
+    "h1": "Numbers Stored as Text in Excel: How to Spot and Fix It",
+    "badge": "Works in all Excel versions",
+    "last_updated": "[date]"
+  },
+  "intro": "Numbers stored as text look like numbers but Excel treats them as words, so SUM ignores them, lookups fail, and sorting goes wrong. The quickest fix is to select the cells, click the yellow warning icon, and choose Convert to Number. If there is no icon, use Data > Text to Columns > Finish, or multiply the cells by 1 with Paste Special.",
+  "sections": [
+    {
+      "id": "how-to-tell-if-numbers-are-stored-as-text",
+      "heading": "How to tell if numbers are stored as text",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Look for these signs:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "A small green triangle in the top-left corner of the cell. Hover over it and Excel says Number Stored as Text.",
+            "Left-aligned numbers. Real numbers align to the right by default, and text aligns to the left.",
+            "A SUM that returns 0 or a total that is too small.",
+            "A status bar that shows Count but not Sum when you select the cells.",
+            "A leading apostrophe in the formula bar, such as '120."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "To test a cell, use =ISNUMBER(B2). It returns FALSE for a number stored as text and TRUE for a real number."
+        }
+      ]
+    },
+    {
+      "id": "why-it-happens",
+      "heading": "Why it happens",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Imported data. CSV files, web pages, and exports from other systems often bring numbers in as text.",
+            "Cells formatted as Text before typing. Anything typed into them stays text.",
+            "A leading apostrophe. Typing '120 forces text, on purpose or by accident.",
+            "Extra spaces. A trailing space, or a non-breaking space from a web page, makes the cell text.",
+            "Different regional settings. A file that uses a comma as the decimal separator may not convert on a computer set to use a period."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-a-sum-that-returns-0",
+      "heading": "Example: a SUM that returns 0",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Here are five amounts in B2:B6, all stored as text."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Order",
+            "Amount"
+          ],
+          "rows": [
+            [
+              "1001",
+              "120"
+            ],
+            [
+              "1002",
+              "300"
+            ],
+            [
+              "1003",
+              "80"
+            ],
+            [
+              "1004",
+              "150"
+            ],
+            [
+              "1005",
+              "220"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "=SUM(B2:B6) returns 0, because Excel skips text. The correct total is 870. After you convert the cells, the same formula returns 870."
+        }
+      ]
+    },
+    {
+      "id": "how-to-fix-numbers-stored-as-text",
+      "heading": "How to fix numbers stored as text",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "subsection",
+          "heading": "Fix 1: Convert to Number",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Select the cells with green triangles.",
+                "Click the yellow warning icon that appears next to the selection.",
+                "Choose Convert to Number."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "This is the fastest fix. It only appears when Excel's error checking is on."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "Fix 2: Text to Columns",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Select the column.",
+                "Go to Data > Text to Columns.",
+                "Click Finish on the first screen. You do not need to change any options."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Excel re-reads every cell and turns the text into numbers. It works on one column at a time. If the cells are formatted as Text, change the format to General first."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "Fix 3: Paste Special with Multiply",
+          "blocks": [
+            {
+              "type": "list",
+              "ordered": true,
+              "items": [
+                "Type 1 in an empty cell and copy it.",
+                "Select the cells with the text numbers.",
+                "Go to Home > Paste > Paste Special, choose Values and Multiply, then click OK."
+              ]
+            },
+            {
+              "type": "paragraph",
+              "text": "Multiplying by 1 does not change the value, but it forces Excel to treat it as a number. Delete the helper cell afterwards."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "Fix 4: A formula",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "In a spare column, convert each cell with one of these:"
+            },
+            {
+              "type": "code",
+              "text": "=VALUE(B2)"
+            },
+            {
+              "type": "code",
+              "text": "=--B2"
+            },
+            {
+              "type": "code",
+              "text": "=B2*1"
+            },
+            {
+              "type": "paragraph",
+              "text": "All three do the same job. Copy the results, paste them over the originals as values, and delete the helper column. If the cells also contain spaces, clean them first: =VALUE(TRIM(B2)). If they contain non-breaking spaces from the web, use =VALUE(SUBSTITUTE(B2,CHAR(160),\"\")). See TRIM (/excel/functions/trim)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "Fix 5: Change the format and re-enter",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Changing the cell format from Text to General or Number does not convert text that is already in the cell. After you change the format, you must re-enter each value: click the cell, press F2, then Enter. For more than a few cells, use one of the other fixes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "add-up-text-numbers-without-converting-them",
+      "heading": "Add up text numbers without converting them",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "If you only need a total and do not want to change the data, use SUMPRODUCT:"
+        },
+        {
+          "type": "code",
+          "text": "=SUMPRODUCT(--B2:B6)"
+        },
+        {
+          "type": "paragraph",
+          "text": "The double minus turns each text value into a number as the formula runs. For the example above, it returns 870. If any cell holds text that is not a number, the formula returns #VALUE!. See SUMPRODUCT (/excel/functions/sumproduct)."
+        }
+      ]
+    },
+    {
+      "id": "text-numbers-break-lookups",
+      "heading": "Text numbers break lookups",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A lookup compares values exactly, and the text 101 does not equal the number 101. That is a common cause of #N/A in VLOOKUP, XLOOKUP, and INDEX MATCH."
+        },
+        {
+          "type": "paragraph",
+          "text": "If your lookup value is text and the table holds numbers, convert the lookup value:"
+        },
+        {
+          "type": "code",
+          "text": "=VLOOKUP(VALUE(A2),$F$2:$G$8,2,FALSE)"
+        },
+        {
+          "type": "paragraph",
+          "text": "If your lookup value is a number and the table holds text, turn it into text instead:"
+        },
+        {
+          "type": "code",
+          "text": "=VLOOKUP(A2&\"\",$F$2:$G$8,2,FALSE)"
+        },
+        {
+          "type": "paragraph",
+          "text": "The better long-term fix is to make both sides the same type. See #N/A error (/excel/errors/n-a-error) and VLOOKUP (/excel/functions/vlookup)."
+        }
+      ]
+    },
+    {
+      "id": "when-text-is-correct-leading-zeros",
+      "heading": "When text is correct: leading zeros",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Some values should stay text: ZIP and postal codes, phone numbers, account numbers, and IDs such as 00123. Converting them to numbers drops the leading zeros. If you converted them by mistake, restore them with the TEXT function:"
+        },
+        {
+          "type": "code",
+          "text": "=TEXT(A2,\"00000\")"
+        },
+        {
+          "type": "paragraph",
+          "text": "This shows 123 as 00123. Change the number of zeros to match the length you need. Do not run Convert to Number on columns of identifiers."
+        }
+      ]
+    },
+    {
+      "id": "dates-stored-as-text",
+      "heading": "Dates stored as text",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dates can be stored as text too. They are left-aligned and do not sort or calculate correctly. Convert them with DATEVALUE, for example =DATEVALUE(A2), then format the result as a date. See DATE functions (/excel/functions/date)."
+        }
+      ]
+    },
+    {
+      "id": "how-to-prevent-it",
+      "heading": "How to prevent it",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Set the column format first. Format the destination column as General or Number before you paste or import.",
+            "Use Get Data (Power Query) to import. It lets you set each column's type once, and it keeps the setting on every refresh.",
+            "Avoid typing an apostrophe before numbers.",
+            "Clean imports straight away. Run Text to Columns or TRIM on new data before building formulas on it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "common-problems-and-how-to-fix-them",
+      "heading": "Common problems and how to fix them",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "subsection",
+          "heading": "The Convert to Number option is missing",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Error checking is probably off. Go to File > Options > Formulas and tick Enable background error checking and the rule Numbers formatted as text or preceded by an apostrophe. Or use another fix above."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "The numbers are still left-aligned after converting",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The alignment may have been set to Left manually. Select the cells and choose Home > Align Text Left again to turn it off, or pick General alignment."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "Text to Columns changed my values into dates",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Excel guessed that values like 3-4 were dates. On the Text to Columns screens, set the column data format to General before you click Finish, or use the VALUE formula instead."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "Paste Special Multiply gave #VALUE!",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Some cells contain spaces or other hidden characters. Clean them first with TRIM, or with SUBSTITUTE to remove non-breaking spaces."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "SUM still returns 0 after converting",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Check that every cell was converted, and that Excel is not set to Manual calculation. Go to Formulas > Calculation Options and choose Automatic."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "heading": "Practice: numbers stored as text (free)",
+    "intro": "The fastest way to learn this is to fix it yourself. Try these in the Gridwise practice grid. No account needed.",
+    "problems": [
+      {
+        "level": "Easy",
+        "prompt": "The amounts in B2:B6 are stored as text. Write a formula that returns their total without converting them.",
+        "answer": "=SUMPRODUCT(--B2:B6)"
+      },
+      {
+        "level": "Medium",
+        "prompt": "Cell A2 holds a number stored as text with a space at the end. Return it as a real number.",
+        "answer": "=VALUE(TRIM(A2))"
+      },
+      {
+        "level": "Hard",
+        "prompt": "Column A holds employee numbers stored as text. F2:G8 holds numeric employee numbers and names. Return the name for the employee number in A2.",
+        "answer": "=VLOOKUP(VALUE(A2),$F$2:$G$8,2,FALSE)"
+      }
+    ],
+    "cta": "Unlock all debug and clean practice problems",
+    "cta_target": "debug and clean track",
+    "dev_note": "render the problem prompts as HTML text and lazy-load the interactive grid."
+  },
+  "faq": [
+    {
+      "question": "Why does my SUM formula return 0?",
+      "answer": "The cells hold numbers stored as text, and SUM ignores text. Convert them to real numbers, or use SUMPRODUCT with a double minus to add them without converting."
+    },
+    {
+      "question": "What does the green triangle in Excel mean?",
+      "answer": "It is an error-checking flag. On numbers, it usually means Number Stored as Text. Hover over the cell, then click the yellow icon to see the options."
+    },
+    {
+      "question": "Does changing the cell format to Number fix it?",
+      "answer": "Not by itself. The format only affects what you type next. For cells that are already text, use Convert to Number, Text to Columns, or Paste Special, or re-enter each value."
+    },
+    {
+      "question": "How do I convert a whole column at once?",
+      "answer": "Select the column, then use Data > Text to Columns > Finish. It converts every cell in the column in one step."
+    },
+    {
+      "question": "How do I keep leading zeros?",
+      "answer": "Leave the cells as text, or format them with a custom format such as 00000. Do not convert identifier columns to numbers."
+    },
+    {
+      "question": "What is the difference between VALUE and the double minus?",
+      "answer": "They give the same result. VALUE is easier to read, and the double minus is shorter. Both turn text that looks like a number into a number, and both return #VALUE! if the text is not a number."
+    }
+  ],
+  "related_links": [
+    {
+      "label": "VLOOKUP function",
+      "url": "/excel/functions/vlookup"
+    },
+    {
+      "label": "SUMIF and SUMIFS",
+      "url": "/excel/functions/sumif-sumifs"
+    },
+    {
+      "label": "#N/A error",
+      "url": "/excel/errors/n-a-error"
+    },
+    {
+      "label": "#VALUE! error",
+      "url": "/excel/errors/value-error"
+    },
+    {
+      "label": "TRIM function",
+      "url": "/excel/functions/trim"
+    },
+    {
+      "label": "Remove duplicates",
+      "url": "/excel/how-to/remove-duplicates"
+    },
+    {
+      "label": "Excel errors",
+      "url": "/excel/errors"
+    },
+    {
+      "label": "Track hub: Learn Excel debug and clean",
+      "url": "/excel/tracks/debug-and-clean"
+    }
+  ],
+  "implementation_notes": [
+    "Use one H1 only. Put the answer in the first 100 words, which targets the featured snippet for how to convert text to numbers in Excel.",
+    "Add screenshots of the green triangle, the warning icon menu, and the Paste Special dialog, with descriptive alt text. Keep the written steps as HTML text too, so they are indexable.",
+    "Add JSON-LD for BreadcrumbList (Home > Excel > Errors > Numbers stored as text), Article or LearningResource, and FAQPage (the FAQ is visible on the page).",
+    "Check every step, menu name, and formula in a real copy of Excel before publishing, including the SUM returning 0 and the SUMPRODUCT returning 870, on Windows, Mac, and Excel for the web.",
+    "Link to this page from the VLOOKUP, XLOOKUP, INDEX MATCH, IFNA, SUMIF, and pivot table pages, and from the #N/A and #VALUE! error pages. It is a common root cause for all of them.",
+    "Spin-off pages to build later, each linking back to this one: /excel/how-to/text-to-columns, /excel/how-to/convert-text-to-date, /excel/how-to/keep-leading-zeros.",
+    "Replace or remove the links to pages that are not live yet so you do not ship dead links."
+  ]
+}

@@ -1,0 +1,547 @@
+{
+  "page": {
+    "url": "gridwise.com/excel/how-to/pivot-tables-for-beginners",
+    "title_tag": "Pivot Tables for Beginners: Step-by-Step Guide | Gridwise",
+    "title_tag_length": 57,
+    "meta_description": "Learn how to create a pivot table in Excel step by step: pick your fields, summarize with sum or count, group dates, and refresh. Free practice included.",
+    "primary_keyword": "pivot tables for beginners",
+    "secondary_keywords": [
+      "how to create a pivot table in excel",
+      "excel pivot table tutorial",
+      "pivot table example",
+      "refresh pivot table",
+      "pivot table vs sumifs"
+    ],
+    "target_length_words": 1800,
+    "h1": "Pivot Tables for Beginners: Step-by-Step Guide",
+    "badge": "Works in all versions of Excel",
+    "last_updated": "[date]"
+  },
+  "intro": "A pivot table summarizes a long list of data in seconds, without writing a single formula. To create one, click inside your data, go to Insert > PivotTable, click OK, then drag fields into the Rows, Columns, and Values areas. For example, dragging Region to Rows and Sales to Values gives you the total sales for each region.",
+  "sections": [
+    {
+      "id": "what-is-a-pivot-table",
+      "heading": "What is a pivot table?",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A pivot table is a tool that groups the rows of a data list and summarizes each group: totals, counts, averages, minimums, or maximums. You do not type the results. You choose which fields to group by and which numbers to summarize, and Excel builds the report. If you change your mind, you drag the fields to a new place and the report rebuilds itself, which is where the name pivot comes from."
+        },
+        {
+          "type": "paragraph",
+          "text": "Typical uses include total sales by region or product, the number of orders per customer, the average score per class, and monthly totals."
+        }
+      ]
+    },
+    {
+      "id": "get-your-data-ready",
+      "heading": "Get your data ready",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A pivot table is only as good as the list behind it. Before you start, check that your data:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Has a single header row, with a unique name above every column. A blank header causes an error.",
+            "Has one record per row, with no subtotals or totals mixed in.",
+            "Has no completely empty rows or columns in the middle of the list.",
+            "Has numbers stored as real numbers, not text. See numbers stored as text (/excel/errors/numbers-stored-as-text).",
+            "Is ideally an Excel Table (click in the data and press Ctrl+T). A Table grows when you add rows, so the pivot table can include new data."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-create-a-pivot-table-step-by-step",
+      "heading": "How to create a pivot table: step by step",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Here is a small sales list in A1:C9. It is the same table used on the SUMIF and SUMIFS page (/excel/functions/sumif-sumifs)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Region",
+            "Product",
+            "Sales"
+          ],
+          "rows": [
+            [
+              "East",
+              "Pens",
+              "120"
+            ],
+            [
+              "East",
+              "Paper",
+              "300"
+            ],
+            [
+              "West",
+              "Pens",
+              "80"
+            ],
+            [
+              "East",
+              "Pens",
+              "150"
+            ],
+            [
+              "West",
+              "Paper",
+              "220"
+            ],
+            [
+              "North",
+              "Pens",
+              "95"
+            ],
+            [
+              "East",
+              "Paper",
+              "410"
+            ],
+            [
+              "West",
+              "Pens",
+              "60"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Click any cell inside the data.",
+            "Go to Insert > PivotTable.",
+            "In the dialog, check that the range is correct, and leave New Worksheet selected as the place to put the pivot table.",
+            "Click OK. Excel opens a blank pivot table and a PivotTable Fields pane on the right.",
+            "Drag Region into the Rows area.",
+            "Drag Sales into the Values area."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The pivot table now shows the total sales for each region:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Region",
+            "Sum of Sales"
+          ],
+          "rows": [
+            [
+              "East",
+              "980"
+            ],
+            [
+              "North",
+              "95"
+            ],
+            [
+              "West",
+              "360"
+            ],
+            [
+              "Grand Total",
+              "1435"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "You built a report with two drags. The regions are listed alphabetically by default."
+        }
+      ]
+    },
+    {
+      "id": "the-four-areas-of-a-pivot-table",
+      "heading": "The four areas of a pivot table",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Area",
+            "What it does",
+            "In the example"
+          ],
+          "rows": [
+            [
+              "Rows",
+              "Lists each item down the left side",
+              "Region"
+            ],
+            [
+              "Columns",
+              "Lists each item across the top",
+              "Product (added next)"
+            ],
+            [
+              "Values",
+              "The numbers that get summarized",
+              "Sales"
+            ],
+            [
+              "Filters",
+              "Lets you show part of the data at a time",
+              "Not used yet"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "add-a-second-dimension",
+      "heading": "Add a second dimension",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Drag Product into the Columns area. The pivot table now has regions down the side and products across the top:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Sum of Sales",
+            "Paper",
+            "Pens",
+            "Grand Total"
+          ],
+          "rows": [
+            [
+              "East",
+              "710",
+              "270",
+              "980"
+            ],
+            [
+              "North",
+              "",
+              "95",
+              "95"
+            ],
+            [
+              "West",
+              "220",
+              "140",
+              "360"
+            ],
+            [
+              "Grand Total",
+              "930",
+              "505",
+              "1435"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "North has no paper sales, so that cell is empty. To get this table with formulas you would need a SUMIFS in every cell. See SUMIF and SUMIFS (/excel/functions/sumif-sumifs)."
+        }
+      ]
+    },
+    {
+      "id": "change-how-the-numbers-are-summarized",
+      "heading": "Change how the numbers are summarized",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "By default, Excel adds up numbers and counts text. To change that:"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Click any value in the pivot table, or the field in the Values area.",
+            "Choose Value Field Settings.",
+            "Pick a different calculation, such as Count, Average, Max, or Min."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "With Region in Rows, Average of Sales gives East 245, North 95, and West 120. Count of Sales gives East 4, North 1, and West 3."
+        },
+        {
+          "type": "paragraph",
+          "text": "On the same screen, Show Values As can turn totals into a percentage of the grand total, which is useful for finding each region's share of the sales. Click OK when you are done."
+        }
+      ]
+    },
+    {
+      "id": "filter-the-pivot-table",
+      "heading": "Filter the pivot table",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To look at one product at a time, drag Product into the Filters area. A drop-down appears above the pivot table. Pick Pens, and every number updates to show Pens only."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a clickable version, select the pivot table and go to PivotTable Analyze > Insert Slicer, then tick a field. A slicer is a set of buttons that filters the pivot table when you click them. The tab is called Analyze in older versions of Excel."
+        }
+      ]
+    },
+    {
+      "id": "group-dates-by-month-quarter-or-year",
+      "heading": "Group dates by month, quarter, or year",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "If your data has a date column, drag it into Rows. In recent versions of Excel it is often grouped for you into months and years. If it is not, right-click a date in the pivot table, choose Group, and pick Months, Quarters, or Years. This turns hundreds of daily rows into a short monthly summary."
+        },
+        {
+          "type": "paragraph",
+          "text": "Grouping only works when every cell in the date column holds a real date. A blank cell or a date stored as text will stop it with a Cannot group that selection message."
+        }
+      ]
+    },
+    {
+      "id": "refresh-the-pivot-table-when-your-data-changes",
+      "heading": "Refresh the pivot table when your data changes",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A pivot table does not update by itself. After you change the source data, click inside the pivot table and choose PivotTable Analyze > Refresh, or press Alt+F5. To refresh every pivot table in the workbook, use Refresh All or press Ctrl+Alt+F5."
+        },
+        {
+          "type": "paragraph",
+          "text": "If you added new rows and they still do not appear, the pivot table is probably pointing at the old range. Change the source under PivotTable Analyze > Change Data Source, or turn your data into a Table so the range grows by itself."
+        }
+      ]
+    },
+    {
+      "id": "add-a-pivot-chart",
+      "heading": "Add a pivot chart",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Click inside the pivot table and choose PivotTable Analyze > PivotChart. Pick a chart type, and the chart will follow the pivot table: filtering or pivoting the table changes the chart too. See chart basics (/excel/how-to/charts-basics)."
+        }
+      ]
+    },
+    {
+      "id": "pivot-table-vs-sumifs",
+      "heading": "Pivot table vs SUMIFS",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "",
+            "Pivot table",
+            "SUMIFS"
+          ],
+          "rows": [
+            [
+              "Best for",
+              "Totals for every category at once",
+              "One specific total, inside a fixed report layout"
+            ],
+            [
+              "Updates automatically",
+              "No, you refresh it",
+              "Yes"
+            ],
+            [
+              "Setup",
+              "Drag and drop",
+              "Write a formula per cell"
+            ],
+            [
+              "Rearranging",
+              "Drag fields to a new place",
+              "Rewrite the formulas"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "If you find yourself writing a SUMIFS for every region, product, and month, a pivot table will do the same work in seconds. If you need a single number that updates the moment the data does, use SUMIFS (/excel/functions/sumif-sumifs). See SUMIFS vs SUMPRODUCT vs pivot table (/excel/compare/sumifs-vs-sumproduct-vs-pivot-table)."
+        }
+      ]
+    },
+    {
+      "id": "common-pivot-table-problems-and-how-to-fix-them",
+      "heading": "Common pivot table problems and how to fix them",
+      "level": 2,
+      "blocks": [
+        {
+          "type": "subsection",
+          "heading": "The pivot table counts instead of adding",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Excel counts a column when it holds text, or when some cells are blank or numbers stored as text. Fix the data, then refresh. Convert the numbers, or fill the blanks with zeros. See numbers stored as text (/excel/errors/numbers-stored-as-text)."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "The PivotTable field name is not valid",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "One of your column headers is blank. Give every column a heading and create the pivot table again."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "New rows are missing",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The pivot table was not refreshed, or its range stops at the old last row. Refresh it, or change the data source. Turning the data into a Table avoids this."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "Cannot group that selection",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "The date column holds blanks or text. Make sure every cell has a real date, then try again."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "Cannot change part of a PivotTable report",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "You tried to type over a value in the pivot table. The results come from the source data, so change the numbers there and refresh."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "Items show as (blank)",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Some rows in the source have an empty cell in that column. Fill them in, or filter out (blank) in the pivot table."
+            }
+          ]
+        },
+        {
+          "type": "subsection",
+          "heading": "The Grand Total is wrong",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Check that the source list has no total or subtotal rows of its own. Excel would add them to the sum, which double-counts them. See debug SUM formulas (/excel/how-to/debug-sum-formula)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "practice": {
+    "heading": "Practice pivot tables (free)",
+    "intro": "Pivot tables are a menu skill, so the best practice is to build them. Use the sales list from this page, and check each answer against the numbers above.",
+    "problems": [
+      {
+        "level": "Easy",
+        "prompt": "Show the total sales for each region.",
+        "answer": "Rows: Region. Values: Sum of Sales. The result is East 980, North 95, West 360, and a Grand Total of 1435."
+      },
+      {
+        "level": "Medium",
+        "prompt": "Show regions down the side and products across the top, with total sales in each cell.",
+        "answer": "Rows: Region. Columns: Product. Values: Sum of Sales. East has 710 for Paper and 270 for Pens."
+      },
+      {
+        "level": "Hard",
+        "prompt": "Show the average sale for each region, and also each region's share of total sales.",
+        "answer": "Rows: Region. Values: Average of Sales, plus Sum of Sales set to Show Values As, % of Grand Total. East averages 245 and has about 68.3% of total sales."
+      }
+    ],
+    "cta": "Unlock all pivot table practice problems",
+    "cta_target": "conditional summaries track",
+    "dev_note": "pivot tables need menu-action steps, not formula entry. Use the menu-action step type in the practice grid, and render the prompts as HTML text."
+  },
+  "faq": [
+    {
+      "question": "What is a pivot table used for?",
+      "answer": "To summarize and explore a large list of data without writing formulas. You can total, count, or average by category, then rearrange the report by dragging fields."
+    },
+    {
+      "question": "Do pivot tables update automatically?",
+      "answer": "No. After you change the source data, refresh the pivot table with Alt+F5 or PivotTable Analyze > Refresh. Using an Excel Table as the source means new rows are included when you refresh."
+    },
+    {
+      "question": "Do I need Excel 365 to make a pivot table?",
+      "answer": "No. Pivot tables work in all versions of Excel. The ribbon tab is called PivotTable Analyze in newer versions and Analyze in older ones."
+    },
+    {
+      "question": "Why does my pivot table show Count instead of Sum?",
+      "answer": "The column contains text, blanks, or numbers stored as text. Fix the data and refresh, or change the calculation in Value Field Settings."
+    },
+    {
+      "question": "How do I delete a pivot table?",
+      "answer": "Select the whole pivot table and press Delete. Your source data is not affected."
+    },
+    {
+      "question": "Pivot table or formulas: which should I use?",
+      "answer": "Use a pivot table for a quick overview of many categories. Use SUMIFS or COUNTIFS when you need a specific number that updates by itself inside a fixed layout."
+    }
+  ],
+  "related_links": [
+    {
+      "label": "SUMIF and SUMIFS",
+      "url": "/excel/functions/sumif-sumifs"
+    },
+    {
+      "label": "COUNTIF and COUNTIFS",
+      "url": "/excel/functions/countif-countifs"
+    },
+    {
+      "label": "UNIQUE function",
+      "url": "/excel/functions/unique"
+    },
+    {
+      "label": "Numbers stored as text",
+      "url": "/excel/errors/numbers-stored-as-text"
+    },
+    {
+      "label": "Remove duplicates",
+      "url": "/excel/how-to/remove-duplicates"
+    },
+    {
+      "label": "SUMIFS vs SUMPRODUCT vs pivot table",
+      "url": "/excel/compare/sumifs-vs-sumproduct-vs-pivot-table"
+    },
+    {
+      "label": "Chart basics",
+      "url": "/excel/how-to/charts-basics"
+    },
+    {
+      "label": "Track hub: Learn Excel conditional summaries",
+      "url": "/excel/tracks/conditional-summaries"
+    }
+  ],
+  "implementation_notes": [
+    "Use one H1 only. Put the answer in the first 100 words, which targets the featured snippet for how to create a pivot table.",
+    "Add screenshots of the Insert tab, the PivotTable Fields pane, and the finished table, with descriptive alt text. Keep the written steps and result tables as HTML text too, so they are indexable.",
+    "Add JSON-LD for BreadcrumbList (Home > Excel > How-to guides > Pivot tables for beginners), Article or LearningResource, and FAQPage (the FAQ is visible on the page). HowTo markup is optional, because Google no longer shows rich results for it.",
+    "Check every step, menu name, and result in a real copy of Excel before publishing, including the pivot totals (980, 95, 360, 1435), the cross-tab, the averages (245, 95, 120), and the share of 68.3%, on Windows, Mac, and Excel for the web.",
+    "Spin-off pages to build later, each linking back to this one: /excel/how-to/pivot-table-group-dates, /excel/how-to/pivot-table-slicers, /excel/how-to/refresh-pivot-table, /excel/how-to/pivot-table-percentage.",
+    "Replace or remove the links to pages that are not live yet (/excel/how-to/charts-basics, /excel/compare/sumifs-vs-sumproduct-vs-pivot-table, and the others) so you do not ship dead links."
+  ]
+}
