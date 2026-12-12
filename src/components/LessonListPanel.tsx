@@ -62,7 +62,7 @@ export function LessonListPanel({ currentId, onNavigate, className }: { currentI
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search lessons"
             aria-label="Search lessons"
-            className="w-full rounded-md border bg-background py-1.5 pl-8 pr-2 text-sm outline-none focus:border-primary"
+            className="w-full rounded-md border bg-background py-1.5 pl-8 pr-2 text-sm outline-none"
           />
         </div>
         <div className="mt-2.5 flex items-center gap-2">

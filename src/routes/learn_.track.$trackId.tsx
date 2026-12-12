@@ -36,7 +36,7 @@ function TrackLessons() {
     <h1 className="mt-3 font-serif text-4xl">{track.title}</h1>
     <p className="mt-3 text-muted-foreground">{track.summary}</p>
     <div className="mt-7 flex flex-wrap items-center justify-between gap-4"><p className="text-sm text-muted-foreground">{track.lessons.length} {track.lessons.length === 1 ? "lesson" : "lessons"} · <span className="capitalize">{track.level}</span></p>
-      {track.lessons.length > 0 && <div className="relative w-full sm:w-64"><Search aria-hidden className="absolute left-3 top-3 size-4 text-muted-foreground" /><Input aria-label="Search module lessons" placeholder="Search lessons" value={query} onChange={(event) => setQuery(event.target.value)} className="pl-9" /></div>}
+      {track.lessons.length > 0 && <div className="relative w-full sm:w-64"><Search aria-hidden className="absolute left-3 top-3 size-4 text-muted-foreground" /><Input aria-label="Search module lessons" placeholder="Search lessons" value={query} onChange={(event) => setQuery(event.target.value)} className="pl-9 focus-visible:ring-0 focus-visible:ring-offset-0" /></div>}
     </div>
     <div className="mt-4 divide-y border-y">
       {lessons.map((lesson) => <Button key={lesson.id} asChild variant="ghost" className="h-auto w-full justify-start gap-4 whitespace-normal rounded-none px-3 py-5 text-left">
