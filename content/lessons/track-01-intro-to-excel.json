@@ -86,7 +86,7 @@
         "type": "menu_action",
         "surface": "sheet",
         "difficulty": "guided",
-        "prompt": "You run a market stall. Wednesday's takings of 150 are missing from the table. Click the cell where column B meets Wednesday's row, type 150, and press Enter.",
+        "prompt": "Click cell B4 (where column B meets row 4 for Wednesday), type 150, and press Enter.",
         "workbook": {
           "sheets": [
             {

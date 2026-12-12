@@ -1,5 +1,9 @@
 # Tasks
 
+## Lesson 01 worksheet fix
+- [x] Enable direct entry and range selection for all five L001 tasks, remove its ribbon simulator, and simplify only Step 1’s prompt.
+- [x] Verify all five tasks, wrong answers, reset and saved progress, plus unchanged formula and menu controls — 39 tests pass; desktop completes all five tasks, phone B4 entry shows Correct, and no runtime errors or phone overflow occur.
+
 ## Publish FILTER, COUNTIF/COUNTIFS and XLOOKUP guides
 - [x] Clean the five checklist issues in the three guide files, retaining one Easy practice problem and valid existing destinations; FILTER uses available lessons because its full module has no content yet.
 - [x] Verify reference answers, guide links, search metadata and desktop/mobile rendering without changing lesson behavior — 18 tests passed; all three Easy exercises show Correct, valid CTAs open, clean slugs appear in the hub/sitemap, and mobile overflow/runtime checks pass.

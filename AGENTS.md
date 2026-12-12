@@ -26,3 +26,4 @@
 - Public Excel guides live in the `src/data/excel-content.ts` registry; only `published` entries resolve, list, or enter sitemaps, and cross-links go through `SafeExcelLink` so drafts never produce internal 404s. Practice routes stay `noindex, follow`.
 - Render authored inline guide links through GuideProse and SafeExcelLink, not raw HTML or arbitrary anchors, so unpublished destinations remain readable text.
 - Guide CTAs without an existing lesson target open the available lesson catalog; never invent lesson IDs or link to empty modules, to avoid dead practice destinations.
+- Scope introductory worksheet-state controls and grading to L001 through the intro-sheet adapter; retain all other menu, shortcut and formula graders to avoid changing unrelated lessons.

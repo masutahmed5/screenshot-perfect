@@ -5,6 +5,8 @@ import { ContentLessonPlayer } from "./ContentLessonPlayer";
 import { formulaLesson } from "@/test/fixtures/formula-lessons";
 import type { LessonContent, LessonContentStep } from "@/lib/lesson-schema";
 import { resetProgress } from "@/lib/progress";
+import introTrack from "../../content/lessons/track-01-intro-to-excel.json";
+import { adaptTrackLesson } from "@/lib/track-json";
 
 vi.mock("@tanstack/react-router", () => ({
   Link: ({ children, to, params }: { children: ReactNode; to: string; params?: { lessonId?: string } }) =>
@@ -308,6 +310,50 @@ describe("full structured lesson flow", () => {
     fireEvent.change(screen.getByRole("spinbutton", { name: "Rows" }), { target: { value: "1" } });
     fireEvent.click(screen.getByRole("button", { name: "Check" }));
     expect(await screen.findByText("Correct")).toBeInTheDocument();
+  });
+
+  it("completes all five real Intro to Excel worksheet tasks and saves progress", async () => {
+    const intro = adaptTrackLesson(introTrack[0], "Intro to Excel player test");
+    if (!intro) throw new Error("Lesson 01 must load");
+    render(<ContentLessonPlayer lesson={intro} />);
+    await answerFormula("B4", "149");
+    expect(await screen.findByText(/B4 shows 149/)).toBeInTheDocument();
+    await answerFormula("B4", "150");
+    await screen.findByText("Correct");
+    fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(screen.getByRole("button", { name: "Check" })).toBeDisabled();
+    await answerFormula("B4", "150");
+    await screen.findByText("Correct");
+    fireEvent.click(screen.getByRole("button", { name: "Next step" }));
+    const jump = (range: string) => {
+      const nameBox = screen.getByRole("textbox", { name: "Name box" });
+      fireEvent.focus(nameBox);
+      fireEvent.change(nameBox, { target: { value: range } });
+      fireEvent.keyDown(nameBox, { key: "Enter" });
+    };
+    jump("D3");
+    await answerFormula("D3", "Paid");
+    await screen.findByText("Correct");
+    fireEvent.click(screen.getByRole("button", { name: "Next step" }));
+    jump("B3");
+    fireEvent.click(screen.getByRole("button", { name: "Check" }));
+    expect(await screen.findByText(/Selected B3\. Select B3:D3/)).toBeInTheDocument();
+    jump("B3:D3");
+    fireEvent.click(screen.getByRole("button", { name: "Check" }));
+    await screen.findByText("Correct");
+    fireEvent.click(screen.getByRole("button", { name: "Next step" }));
+    await answerFormula("A9", "Total");
+    await screen.findByText("Correct");
+    fireEvent.click(screen.getByRole("button", { name: "Next step" }));
+    await answerFormula("B3", "6");
+    await screen.findByText("Correct");
+    fireEvent.click(screen.getByRole("button", { name: "Finish lesson" }));
+    expect(await screen.findByText("Lesson complete")).toBeInTheDocument();
+    await waitFor(() => {
+      const saved = JSON.parse(storage.getItem("gridwise.progress.v1") ?? "{}");
+      expect(saved.lessonRuns.L001.status).toBe("completed");
+      expect(Object.keys(saved.lessonRuns.L001.steps)).toHaveLength(5);
+    });
   });
 
   it("renders workbook tabs and edits the selected sheet", async () => {
